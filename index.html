@@ -567,6 +567,134 @@ tbody tr:nth-child(even) { background: #FAFBFD; }
   padding: 0;
 }
 
+/* Top Picks Recommendation Cards */
+.pick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 14px 0 12px;
+}
+.pick-card {
+  border: 1.5px solid var(--border-soft);
+  border-radius: 13px;
+  padding: 16px 16px 14px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pick-card.best {
+  border: 2px solid var(--primary);
+  background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 42%);
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.08);
+}
+.pick-card.alt-green {
+  border-top: 3px solid var(--accent);
+}
+.pick-card.alt-slate {
+  border-top: 3px solid #64748B;
+}
+.pick-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  color: #334155;
+}
+.pick-card.best .pick-badge {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+.pick-card.alt-green .pick-badge {
+  background: var(--accent-soft);
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+.pick-when {
+  font-size: 12.2px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.pick-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.3;
+}
+.pick-price {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.pick-desc {
+  font-size: 13.2px;
+  color: #334155;
+  margin: 2px 0 4px;
+  line-height: 1.62;
+  flex: 1;
+}
+.pick-links {
+  font-size: 12.2px;
+  font-weight: 700;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pick-subnote {
+  background: #F8FAFC;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 13px;
+  color: #334155;
+  margin-bottom: 18px;
+}
+.tool-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+  vertical-align: middle;
+  background: #F1F5F9;
+  color: #334155;
+  border: 1px solid #CBD5E1;
+}
+.tool-tag.top {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+.tool-tag.green {
+  background: var(--accent-soft);
+  color: #065F46;
+  border-color: #A7F3D0;
+}
+.tool-card.featured {
+  border: 2px solid #93C5FD;
+  background: linear-gradient(180deg, #F8FAFF 0%, #FFFFFF 35%);
+}
+.tool-points {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.2px;
+  color: #334155;
+}
+.tool-points li {
+  margin-bottom: 6px;
+  padding-left: 0;
+  line-height: 1.62;
+}
+.tool-points li:last-child { margin-bottom: 0; }
+.pt-ok { color: #065F46; font-weight: 700; }
+.pt-ng { color: #B45309; font-weight: 700; }
+.pt-tip { color: #1D4ED8; font-weight: 700; }
+
 /* Badges & Tool cards */
 .badge-free {
   display: inline-block; font-size: 11px; font-weight: 700;
@@ -683,7 +811,7 @@ footer {
   }
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-links a { flex-shrink: 0; }
-  .hero-points, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .hero-points, .grid-2, .grid-3, .pick-grid { grid-template-columns: 1fr; }
   .ba-row { grid-template-columns: 1fr; }
   .ba-arrow { transform: rotate(90deg); }
   .wrap { padding: 14px 12px 56px; }
@@ -728,7 +856,7 @@ footer {
     font-size: 10pt;
     min-height: 44px;
   }
-  .diagram-card, .tip-card, .idea-card, .tool-card, .safety-card, .mini-card, .column-box, .callout { break-inside: avoid; }
+  .diagram-card, .tip-card, .idea-card, .tool-card, .safety-card, .mini-card, .pick-card, .pick-subnote, .column-box, .callout { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
 }
 </style>
@@ -866,6 +994,42 @@ footer {
   <div class="callout warn">
     <strong>最初に知っておきたい費用のリアル：「無料枠だけ」で実力を判断しない</strong><br>
     多くのツールにお試し用の無料枠がありますが、<strong>無料プランはAIの頭脳（モデル）が軽量版になったり、作業の途中で回数制限に当たったりしやすい</strong>のが実情です。無料枠で試して「思ったより頭が良くないな…」と感じてやめてしまうのはもったいないため、無料枠はあくまで<strong>画面の雰囲気を掴む味見用</strong>と考え、実務で手応えを確かめるなら<strong>まず1ヶ月だけ月額 約3,000円前後の有料プランを試す</strong>のがおすすめです。
+  </div>
+
+  <h3>迷ったらまずコレ！目的別・本音のおすすめ結論</h3>
+  <div class="pick-grid">
+    <div class="pick-card best">
+      <span class="pick-badge">★ 非エンジニア一押し（迷ったらこれ一択）</span>
+      <div class="pick-when">PCにアプリを入れられる・一番失敗したくない</div>
+      <div class="pick-name">Claude Cowork</div>
+      <div class="pick-price">Pro 月 約3,000円〜</div>
+      <div class="pick-desc">最初から非エンジニアの資料・ファイル作業向けに設計されており、<strong>日本語の自然さ・Office（Word/Excel/パワポ）の扱いやすさ・挫折しにくさ</strong>が頭一つ抜けています。英語エラーで止まりにくいのが最大の安心点。</div>
+      <div class="pick-links"><a href="#tool-cowork">詳しい本音評価 ↓</a><a href="https://claude.com/product/cowork" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+    </div>
+
+    <div class="pick-card alt-green">
+      <span class="pick-badge">会社PCでアプリNGなら本命</span>
+      <div class="pick-when">インストール権限がない・まずWeb調査〜初稿を出したい</div>
+      <div class="pick-name">Manus（2.0）</div>
+      <div class="pick-price">Pro 月 約3,000円〜推奨（お試し枠あり）</div>
+      <div class="pick-desc">ブラウザを開くだけで仮想PCが裏側で動き、<strong>広いWeb調査からスライド・資料の初稿（0→80点）</strong>を一気に作ってくれます。ポイント消費の読みにくさと細かい仕上げはアプリ版に一歩譲ります。</div>
+      <div class="pick-links"><a href="#tool-manus">詳しい本音評価 ↓</a><a href="https://manus.im/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+    </div>
+
+    <div class="pick-card alt-slate">
+      <span class="pick-badge">既存ユーザーなら追加費用ゼロ</span>
+      <div class="pick-when">すでに ChatGPT Plus（月約3,000円）を契約している</div>
+      <div class="pick-name">ChatGPTアプリ（Work機能）</div>
+      <div class="pick-price">契約中の Plus のまま利用可</div>
+      <div class="pick-desc">いつものアカウント・画面の延長でフォルダ参照や資料づくりへ進めます。日本語のまとまりは Claude Cowork に一歩譲る場面もありますが、<strong>乗り換えコストゼロで今日から試せる</strong>のが強みです。</div>
+      <div class="pick-links"><a href="#tool-chatgpt">詳しい本音評価 ↓</a><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+    </div>
+  </div>
+  <div class="pick-subnote">
+    <strong>＋αの使い分け（当てはまる方はこちらも有力）</strong><br>
+    ・<strong>大量のPDF・社内規程を読む入口</strong> → <a href="#tool-notebooklm"><strong>NotebookLM</strong></a>（無料のままでも飛び抜けて優秀。全員入れておいて損なし）<br>
+    ・<strong>凝ったHTML資料・複数調査の同時進行（伴走してくれる人がいる／少し慣れた方向け）</strong> → <a href="#tool-antigravity"><strong>Google Antigravity</strong></a>（爆発力とコスパは最強クラス）<br>
+    ・<strong>スマホ中心の日常リサーチ・個人秘書</strong> → <a href="#tool-muse"><strong>Meta Muse</strong></a>（※資料を作り込む用途には不向き）
   </div>
 
   <!-- Interactive 10-second Tool Finder -->
@@ -1030,39 +1194,39 @@ footer {
       </thead>
       <tbody>
         <tr>
-          <td><strong>Google Antigravity</strong><br><small style="color:var(--muted)">フォルダ連携アプリ</small></td>
-          <td>日本語指示OK<br><small style="color:var(--muted)">設定は一部英語</small></td>
-          <td><strong>月 約3,000円〜</strong><br><small style="color:var(--muted)">お試し枠あり（週次上限・性能差に注意）</small></td>
-          <td>複数作業の同時進行、調査〜HTML/資料制作に強い。Googleアカウントで開始</td>
-          <td>開発ツール寄りの設定項目あり。Word/Excel直接編集は不得意な場面あり</td>
-        </tr>
-        <tr>
-          <td><strong>Claude Cowork</strong><br><small style="color:var(--muted)">フォルダ連携・クラウド実行</small></td>
+          <td><strong>Claude Cowork</strong><br><small style="color:var(--primary);font-weight:700;">★ 非エンジニア一押し</small></td>
           <td><strong>とても高い</strong><br><small style="color:var(--muted)">画面・文章とも自然</small></td>
           <td><strong>Pro 月 約3,000円〜</strong><br><small style="color:var(--muted)">有料プラン専用（通常チャットのみ無料あり）</small></td>
-          <td><strong>非エンジニア向け公式アプリ</strong>。日本語の文章力・構成力・Office処理が抜群</td>
-          <td>重い自律作業は利用上限に達しやすい（上位プランで枠拡大可）</td>
+          <td><strong>非エンジニア向け公式アプリ</strong>。日本語の文章力・構成力・Office処理が抜群で詰まりにくい</td>
+          <td>重い自律作業を連続で回すと利用上限に達しやすい（上位プランで枠拡大可）</td>
+        </tr>
+        <tr>
+          <td><strong>Manus（2.0 / Studio）</strong><br><small style="color:var(--muted)">ブラウザ完結の本命</small></td>
+          <td><strong>高い</strong><br><small style="color:var(--muted)">インストール不要</small></td>
+          <td><strong>Pro 月 約3,000円〜</strong><br><small style="color:var(--muted)">お試し枠あり（毎日300pt・月1,500上限）</small></td>
+          <td>ブラウザだけで広範囲のWeb調査〜スライド・Office・Web資料の初稿まで放置で完結</td>
+          <td>ポイント消費が読めず割高になりやすい。最後の20%の細かい詰めや継続フォルダ運用は苦手</td>
         </tr>
         <tr>
           <td><strong>ChatGPTアプリ（Work機能）</strong><br><small style="color:var(--muted)">フォルダ連携＋Web</small></td>
           <td><strong>高い</strong><br><small style="color:var(--muted)">ChatGPTの延長</small></td>
           <td><strong>Plus 月 約3,000円〜</strong><br><small style="color:var(--muted)">お試し枠・Go約1,200円あり（性能・機能制限あり）</small></td>
-          <td>普段のChatGPTから入りやすい。通常の会話画面（Work／Projects）でフォルダ参照から調査・資料作成まで完結</td>
+          <td>普段のChatGPTから追加学習なしで入りやすい。通常の会話画面（Work／Projects）で完結</td>
           <td>通常チャットと利用上限を共有。無料・安価プランでは上位モデルが使えず精度が落ちやすい</td>
         </tr>
         <tr>
-          <td><strong>Manus（2.0 / Studio）</strong><br><small style="color:var(--muted)">ブラウザ完結</small></td>
-          <td><strong>高い</strong><br><small style="color:var(--muted)">インストール不要</small></td>
-          <td><strong>Pro 月 約3,000円〜</strong><br><small style="color:var(--muted)">お試し枠あり（毎日300pt・月1,500上限）</small></td>
-          <td>ブラウザだけで調査〜スライド・Office・Web資料まで一気通貫で作成</td>
-          <td>利用ポイント消費が作業次第で読めず繰越なし。作業環境に保管期限あり</td>
+          <td><strong>Google Antigravity</strong><br><small style="color:var(--muted)">フォルダ連携アプリ</small></td>
+          <td>日本語指示OK<br><small style="color:var(--muted)">設定は一部英語</small></td>
+          <td><strong>月 約3,000円〜</strong><br><small style="color:var(--muted)">お試し枠あり（週次上限・性能差に注意）</small></td>
+          <td>複数作業の同時進行、調査〜凝ったHTML/印刷PDF制作の爆発力とコスパが非常に高い</td>
+          <td>1人で触る1本目には開発者寄り（英語設定・確認画面が多め）。Word/Excel直接編集は不得意な場面あり</td>
         </tr>
         <tr>
           <td><strong>Meta Muse</strong><br><small style="color:var(--muted)">ブラウザ・スマホ</small></td>
           <td>日本語指示OK<br><small style="color:var(--muted)">日本提供開始済み</small></td>
           <td><strong>Power 月 約3,000円〜</strong><br><small style="color:var(--muted)">お試し枠あり（週次上限）</small></td>
           <td>クラウドで裏側から動き続ける個人秘書。スマホや複数アプリ連携の定常調査に強い</td>
-          <td>PC内の大量ファイルから精密な資料や冊子を作り込む用途には不向き</td>
+          <td>PC内の資料や背景フォルダから問題集・企画書・冊子を作り込む用途には力不足</td>
         </tr>
       </tbody>
     </table>
@@ -1075,58 +1239,63 @@ footer {
     ・<strong>個人プランは原則どのツールも初期設定で「AIの学習・品質改善に利用」がオン</strong>になっています（Antigravity、Claude、ChatGPT、Meta Muse）。使い始める前に設定画面で学習オフにしておくと安心です（※NotebookLM と Manus の会話データは個人でも原則学習対象外。ただし学習オフにしても👍/👎のフィードバック送信分や安全監視用の一時ログは例外となる場合があるため、社外秘は法人契約ツールを使います。設定項目名や料金はアップデートで変わることがあります）。
   </div>
 
-  <h3>ツール別の「向いている人」と「使いこなしの勘所」</h3>
+  <h3>ツール別の本音評価（強み・弱み・使いこなしの勘所）</h3>
   <div class="grid-2">
-    <div class="tool-card" id="tool-antigravity" style="scroll-margin-top:96px;">
-      <div class="tool-top"><span class="tool-name">1. Google Antigravity</span><a class="tool-link" href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
-      <div style="font-size:13.5px;"><strong>向いている人</strong>：複数の調べものや別視点レビューを同時進行で回し、HTMLや配布資料を作り込みたい人。</div>
-      <ul>
-        <li><strong>1案件＝1フォルダ</strong>で区切るとAIが迷わず正確。</li>
-        <li>個人利用時はアプリ設定の <code>Enable Telemetry</code>（利用データの自動送信）とGoogle側の「Gemini アプリ アクティビティ」を両方オフに。</li>
-      </ul>
-    </div>
-
-    <div class="tool-card" id="tool-cowork" style="scroll-margin-top:96px;">
-      <div class="tool-top"><span class="tool-name">2. Claude Cowork</span><a class="tool-link" href="https://claude.com/product/cowork" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
-      <div style="font-size:13.5px;"><strong>向いている人</strong>：画面の分かりやすさ・自然な日本語・Office資料の扱いやすさを最優先したい人（月約3,000円〜）。</div>
-      <ul>
-        <li>利用上限節約のため「まず目次案だけ相談→合意してから作成」と区切る。</li>
-        <li>処理自体はクラウド上の安全な作業環境で動き、パソコン内フォルダの読み書きの橋渡しにデスクトップアプリを使う仕組み。参照中はアプリを開いたままにし、許可フォルダは作業用だけに限定。</li>
-      </ul>
-    </div>
-
-    <div class="tool-card" id="tool-chatgpt" style="scroll-margin-top:96px;">
-      <div class="tool-top"><span class="tool-name">3. ChatGPTアプリ（Work機能）</span><a class="tool-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
-      <div style="font-size:13.5px;"><strong>向いている人</strong>：すでに ChatGPT を使っており、同じアカウントのままファイル整理や資料作成へ進みたい人（上位モデルが使える Plus 以上推奨）。</div>
-      <ul>
-        <li>非エンジニアの作業は普段の会話画面（Work機能・Projects）で完結。左メニューにある <code>Codex</code> は開発者向けの画面なので、無理に触らなくてOK。</li>
-        <li>通常チャットと利用枠を共有するため、会議直前の重い連続実行に注意。</li>
+    <div class="tool-card featured" id="tool-cowork" style="scroll-margin-top:96px;">
+      <div class="tool-top"><span class="tool-name">1. Claude Cowork<span class="tool-tag top">★ 非エンジニア一押し</span></span><a class="tool-link" href="https://claude.com/product/cowork" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+      <div style="font-size:13.3px;"><strong>いちばん向いている人</strong>：非エンジニアが自走で使い始めたい人。自然な日本語と Word / Excel / パワポ / PDF の扱いやすさを最優先する人。</div>
+      <ul class="tool-points">
+        <li><span class="pt-ok">〇 強み</span>：最初から非エンジニア向けに設計されており、文章の手直しが少なく、Officeファイルの読み書きもクラウド側の整った環境で動くため英語エラーで止まりにくい。</li>
+        <li><span class="pt-ng">△ 弱み・本音</span>：無料枠がなく Pro（約3,000円/月）から。重い自律作業を連続で回すと5時間/週次の上限に当たりやすい。</li>
+        <li><span class="pt-tip">💡 勘所</span>：上限節約のため「まず目次案だけ相談→合意してから作成」と区切る。参照中はアプリを開いたままにし、許可フォルダは作業用だけに限定。</li>
       </ul>
     </div>
 
     <div class="tool-card" id="tool-manus" style="scroll-margin-top:96px;">
-      <div class="tool-top"><span class="tool-name">4. Manus（2.0 / Studio）</span><a class="tool-link" href="https://manus.im/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
-      <div style="font-size:13.5px;"><strong>向いている人</strong>：会社PCにアプリを入れられず、ブラウザだけで調査からスライド・資料まで進めたい人。</div>
-      <ul>
-        <li>資料コピー2〜3個をまとめてドラッグ＆ドロップすると第3章（背景資料フォルダ）と同じ効果。ちょっとした調査〜資料1本で100〜300pt前後使うこともあるため、先に「調査範囲とステップ案を出して」と確認すると節約に。</li>
-        <li>無操作7日（有料は14〜21日目安、仕様変更あり）で作業環境リセットのため、成果物はすぐPCへ保存。</li>
+      <div class="tool-top"><span class="tool-name">2. Manus（2.0 / Studio）<span class="tool-tag green">アプリ不要の本命</span></span><a class="tool-link" href="https://manus.im/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+      <div style="font-size:13.3px;"><strong>いちばん向いている人</strong>：会社PCにソフトを入れられない人。広範囲のWeb調査からスライドやレポートの初稿を一気に作りたい人。</div>
+      <ul class="tool-points">
+        <li><span class="pt-ok">〇 強み</span>：ブラウザだけで仮想PCが裏側で動き、タブを閉じても作業が完了。競合20社の調査→比較表・スライド下書きのような「0→80点の初稿」が圧倒的に速い。</li>
+        <li><span class="pt-ng">△ 弱み・本音</span>：ポイント消費が作業次第で読みにくく、迷走すると1〜2回で大きく消費。細かい日本語の仕上げ（最後の20%）や、手元フォルダを何周も育てる運用はアプリ版に劣る。</li>
+        <li><span class="pt-tip">💡 勘所</span>：資料コピー2〜3個をまとめてドロップすると第3章と同じ効果。先に「調査範囲とステップ案を出して」と確認するとポイント節約に。無操作7日（有料14〜21日目安）で消えるため成果物はすぐPCへ保存。</li>
+      </ul>
+    </div>
+
+    <div class="tool-card" id="tool-chatgpt" style="scroll-margin-top:96px;">
+      <div class="tool-top"><span class="tool-name">3. ChatGPTアプリ（Work機能）<span class="tool-tag">既存ユーザー向け</span></span><a class="tool-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+      <div style="font-size:13.3px;"><strong>いちばん向いている人</strong>：すでに ChatGPT Plus を契約しており、追加課金なし・慣れた画面のままファイル作業へ広げたい人。</div>
+      <ul class="tool-points">
+        <li><span class="pt-ok">〇 強み</span>：普段のChatGPTから操作感が変わらず移行がスムーズ。画像生成・音声・普段の雑談相談まで1契約で全部まかなえる万能さ。</li>
+        <li><span class="pt-ng">△ 弱み・本音</span>：長い日本語資料の構成力や自然さは Claude Cowork のほうが一歩上になりやすい。また通常チャットと利用枠を共有するため、会議直前の重い連続実行には注意。</li>
+        <li><span class="pt-tip">💡 勘所</span>：非エンジニアの作業は普段の会話画面（Work機能・Projects）で完結。左メニューの <code>Codex</code> は開発者向けの画面なので、無理に触らなくてOK。</li>
+      </ul>
+    </div>
+
+    <div class="tool-card" id="tool-antigravity" style="scroll-margin-top:96px;">
+      <div class="tool-top"><span class="tool-name">4. Google Antigravity<span class="tool-tag">並列調査・HTML向け</span></span><a class="tool-link" href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+      <div style="font-size:13.3px;"><strong>いちばん向いている人</strong>：複数の調べものや別視点レビューを同時進行で回し、HTMLページや印刷用PDFをしっかり作り込みたい人（ITに詳しい人の伴走があるとなお強い）。</div>
+      <ul class="tool-points">
+        <li><span class="pt-ok">〇 強み</span>：第2章の実例のような大量リサーチ＋クロスチェック＋HTML/PDF生成の爆発力とコスパは最強クラス。Googleアカウントですぐ始められる。</li>
+        <li><span class="pt-ng">△ 弱み・本音</span>：非エンジニアが1人で触る1本目としてはやや開発者寄り（英語設定・確認画面が多め）。Word/Excelの直接編集は裏でスクリプトが動いて詰まる場面がある。</li>
+        <li><span class="pt-tip">💡 勘所</span>：<strong>1案件＝1フォルダ</strong>で区切る。個人利用時はアプリ設定の <code>Enable Telemetry</code>（利用データの自動送信）とGoogle側の「Gemini アプリ アクティビティ」を両方オフに。</li>
       </ul>
     </div>
 
     <div class="tool-card" id="tool-muse" style="scroll-margin-top:96px;">
-      <div class="tool-top"><span class="tool-name">5. Meta Muse</span><a class="tool-link" href="https://muse.ai/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
-      <div style="font-size:13.5px;"><strong>向いている人</strong>：スマホからも気軽に頼める「日常リサーチ・予定管理の個人秘書」が欲しい人。</div>
-      <ul>
-        <li>送信・予約・購入など取り消せない操作は必ず人間承認を挟む。</li>
-        <li>会社のメールや業務カレンダーは個人契約ツールに連携しない（読み取りのみでも機密メールや認証コードが見えるため）。</li>
+      <div class="tool-top"><span class="tool-name">5. Meta Muse<span class="tool-tag">スマホ秘書特化</span></span><a class="tool-link" href="https://muse.ai/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+      <div style="font-size:13.3px;"><strong>いちばん向いている人</strong>：移動中にスマホから「これ調べておいて」「予定を整理して」と頼める日常の個人秘書が欲しい人。</div>
+      <ul class="tool-points">
+        <li><span class="pt-ok">〇 強み</span>：スマホ中心で使いやすく、クラウドの裏側で動き続ける定常リサーチや日常タスク向き。</li>
+        <li><span class="pt-ng">△ 弱み・本音</span>：このガイドの主役である「背景フォルダから資料・問題集・企画書を作り込む」用途には力不足。資料制作が目的なら上位3ツールを選ぶのが無難。</li>
+        <li><span class="pt-tip">💡 勘所</span>：送信・予約・購入は必ず人間承認を挟む。会社のメールや業務カレンダーは個人契約ツールに連携しない（読み取りのみでも機密メールや認証コードが見えるため）。</li>
       </ul>
     </div>
 
     <div class="tool-card" id="tool-notebooklm" style="background:#F8FAFC;scroll-margin-top:96px;">
-      <div class="tool-top"><span class="tool-name">補足：NotebookLM / Genspark</span><span class="tool-link"><a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer">NotebookLM ↗</a> / <a href="https://www.genspark.ai/" target="_blank" rel="noopener noreferrer">Genspark ↗</a></span></div>
-      <ul>
-        <li><strong>NotebookLM</strong>：入れた資料（最大50個）<strong>だけ</strong>を根拠に要約・質疑応答・クイズ・音声解説を作成。無料枠でも実用性が高く、大量PDF読解の入口に優秀。</li>
-        <li><strong>Genspark</strong>：AI検索＋スライド下書きが手軽（お試し枠は毎日100クレジット＝数回分。<strong>※無料枠は商用利用不可のため個人のお試し用途に限定</strong>）。</li>
+      <div class="tool-top"><span class="tool-name">補足：NotebookLM / Genspark<span class="tool-tag green">併用におすすめ</span></span><span class="tool-link"><a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer">NotebookLM ↗</a> / <a href="https://www.genspark.ai/" target="_blank" rel="noopener noreferrer">Genspark ↗</a></span></div>
+      <ul class="tool-points">
+        <li><span class="pt-ok">〇 NotebookLM（全員におすすめ）</span>：入れた資料（最大50個）<strong>だけ</strong>を根拠に要約・質疑応答・クイズ・音声解説を作成。ファイル作成はできないが、<strong>無料のままでも飛び抜けて優秀</strong>なため大量PDF読解の入口に最強。</li>
+        <li><span class="pt-tip">💡 Genspark</span>：AI検索＋スライド下書きが手軽（お試し枠は毎日100クレジット＝数回分。<strong>※無料枠は商用利用不可のため個人のお試し用途に限定</strong>）。</li>
       </ul>
     </div>
   </div>
