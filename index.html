@@ -728,7 +728,7 @@ footer {
     font-size: 10pt;
     min-height: 44px;
   }
-  .diagram-card, .tip-card, .idea-card, .tool-card, .safety-card, .worksheet, .column-box, .callout { break-inside: avoid; }
+  .diagram-card, .tip-card, .idea-card, .tool-card, .safety-card, .mini-card, .column-box, .callout { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
 }
 </style>
@@ -741,13 +741,13 @@ footer {
     <a class="brand" href="#top">図解：手を動かすAI 実践ガイド</a>
     <div class="nav-links">
       <a href="#intro">はじめに</a>
-      <a href="#ch1">1. 実例</a>
-      <a href="#ch2">2. 背景フォルダ</a>
-      <a href="#ch3">3. コツ5選</a>
-      <a href="#ch4">4. 活用例</a>
-      <a href="#ch5">5. ツール比較</a>
+      <a href="#ch1">1. ツールと費用</a>
+      <a href="#ch2">2. 実例</a>
+      <a href="#ch3">3. 背景フォルダ</a>
+      <a href="#ch4">4. コツ5選</a>
+      <a href="#ch5">5. 活用例</a>
       <a href="#ch6">6. 安全6箇条</a>
-      <a href="#outro">準備シート</a>
+      <a href="#outro">最初の一歩</a>
     </div>
   </div>
 </nav>
@@ -770,7 +770,7 @@ footer {
     </div>
     <div class="hero-pt">
       <strong>読んだあとにすぐ試せる</strong>
-      10秒ツール診断、コピペできる一言集、一緒に画面を見ながら使う準備シート付き。
+      10秒ツール診断、コピペできる一言集、今日から15分で試せる実践ステップ付き。
     </div>
   </div>
   <div class="hero-meta">
@@ -780,7 +780,7 @@ footer {
     </div>
     <div class="hero-ctas">
       <a class="hero-cta primary" href="#toolFinder">まず10秒ツール診断を試す ↓</a>
-      <a class="hero-cta" href="#outro">準備シートへ進む ↓</a>
+      <a class="hero-cta" href="#outro">15分お試し手順へ ↓</a>
     </div>
   </div>
 </header>
@@ -859,7 +859,287 @@ footer {
 
 <!-- CH 1 -->
 <section class="section" id="ch1">
-  <span class="sec-kicker">第1章：実例でイメージを掴む</span>
+  <span class="sec-kicker">第1章：ツールと費用の全体像</span>
+  <h2 class="sec-title">どんなツールがあって、いくら掛かるのか？（主要5ツール徹底比較）</h2>
+  <p class="sec-lead">まずは全体像から。黒い画面を使わずに動かせる有名5ツール＋補足2ツールの「特徴・費用感・使い分け」を最初に押さえましょう。実務でしっかり使う予算の目安は<strong>月額 約3,000円（20ドル前後）</strong>です。</p>
+
+  <div class="callout warn">
+    <strong>最初に知っておきたい費用のリアル：「無料枠だけ」で実力を判断しない</strong><br>
+    多くのツールにお試し用の無料枠がありますが、<strong>無料プランはAIの頭脳（モデル）が軽量版になったり、作業の途中で回数制限に当たったりしやすい</strong>のが実情です。無料枠で試して「思ったより頭が良くないな…」と感じてやめてしまうのはもったいないため、無料枠はあくまで<strong>画面の雰囲気を掴む味見用</strong>と考え、実務で手応えを確かめるなら<strong>まず1ヶ月だけ月額 約3,000円前後の有料プランを試す</strong>のがおすすめです。
+  </div>
+
+  <!-- Interactive 10-second Tool Finder -->
+  <div class="quiz-box" id="toolFinder">
+    <div class="quiz-title">10秒で決まる！インタラクティブ「最初の1本」診断</div>
+    <div id="quizStep1">
+      <div class="quiz-q" id="quizStep1Q" tabindex="-1">Q1. まず何をやってみたいですか？</div>
+      <div class="quiz-btns">
+        <button type="button" class="quiz-btn" onclick="showResult('notebooklm')">手元の大量PDFを読んで要約・クイズ作成だけしたい</button>
+        <button type="button" class="quiz-btn" onclick="goStep2('noapp')">アプリは入れず、ブラウザだけで調査・資料づくりを試したい</button>
+        <button type="button" class="quiz-btn" onclick="goStep2('app')">PCのフォルダを丸ごと読ませて本格的な資料を作りたい</button>
+      </div>
+    </div>
+    <div id="quizStep2NoApp" style="display:none;">
+      <div class="quiz-q" id="quizStep2NoAppQ" tabindex="-1">Q2. ブラウザで主にやりたいのはどちらに近いですか？</div>
+      <div class="quiz-btns">
+        <button type="button" class="quiz-btn" onclick="showResult('manus')">調査・スライド・Webや資料づくりを一気通貫で進めたい</button>
+        <button type="button" class="quiz-btn" onclick="showResult('muse')">スマホからも使える日常リサーチ・個人秘書として使いたい</button>
+      </div>
+    </div>
+    <div id="quizStep2App" style="display:none;">
+      <div class="quiz-q" id="quizStep2AppQ" tabindex="-1">Q2. どの強みや普段の環境を重視しますか？（いずれも本格利用は月約3,000円〜目安）</div>
+      <div class="quiz-btns">
+        <button type="button" class="quiz-btn" onclick="showResult('cowork')">一番優しくて、日本語の自然さ・Office資料の扱いやすさを最優先したい</button>
+        <button type="button" class="quiz-btn" onclick="showResult('chatgpt')">普段からChatGPTを使っているので、同じアカウントで広げたい</button>
+        <button type="button" class="quiz-btn" onclick="showResult('antigravity')">Googleアカウントで複数調査の同時進行やHTML/配布資料制作をしたい</button>
+      </div>
+    </div>
+    <div class="quiz-result" id="quizResult" aria-live="polite" tabindex="-1"></div>
+    <button type="button" class="quiz-reset" id="quizReset" style="display:none;" onclick="resetQuiz()">最初から選び直す</button>
+  </div>
+
+  <!-- Print-only fallback for the 10-second tool finder -->
+  <div class="callout print-only">
+    <strong>印刷版：10秒で決まる「最初の1本」早見チャート</strong><br>
+    ・手元の大量PDF要約・クイズ作成だけ → <strong>NotebookLM</strong>（ブラウザ・無料〜）<br>
+    ・アプリ不要で調査〜資料作成まで進める → <strong>Manus</strong>（月約3,000円〜推奨） ／ スマホの日常秘書 → <strong>Meta Muse</strong><br>
+    ・PCフォルダ連携で本格作成（いずれも月約3,000円〜推奨） → 日本語＆Office重視なら <strong>Claude Cowork</strong>、普段使いの延長なら <strong>ChatGPTアプリ</strong>、同時調査・HTML制作なら <strong>Google Antigravity</strong>
+  </div>
+
+  <!-- Data Flow Diagram (Local vs Cloud) -->
+  <div class="diagram-card">
+    <div class="diagram-cap"><span>図2：2つのタイプの違いと「ローカル連携でもクラウド通信する」仕組み</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">重要・誤解防止</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 820 186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="フォルダ連携型とブラウザ完結型のデータ通信の流れ比較図">
+      <!-- Left: Desktop App -->
+      <rect x="10" y="8" width="390" height="170" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+      <text x="205" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">① パソコンのアプリでフォルダ連携するタイプ</text>
+      <text x="205" y="47" text-anchor="middle" font-size="10.8" fill="#475569">Google Antigravity / Claude Cowork / ChatGPTアプリ</text>
+
+      <rect x="26" y="62" width="144" height="62" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+      <text x="98" y="85" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">あなたのPC</text>
+      <text x="98" y="103" text-anchor="middle" font-size="10.5" fill="#475569">背景資料フォルダ</text>
+      <text x="98" y="117" text-anchor="middle" font-size="10" fill="#059669">（ファイルの置き場所）</text>
+
+      <line x1="172" y1="93" x2="230" y2="93" stroke="#D97706" stroke-width="2.2"/>
+      <polygon points="236,93 226,88 226,98" fill="#D97706"/>
+      <polygon points="172,93 182,88 182,98" fill="#D97706"/>
+      <text x="204" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">中身を送信</text>
+
+      <rect x="238" y="62" width="144" height="62" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+      <text x="310" y="85" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">各社のクラウドAI</text>
+      <text x="310" y="103" text-anchor="middle" font-size="10.5" fill="#78350F">考えて文章・資料を</text>
+      <text x="310" y="117" text-anchor="middle" font-size="10.5" fill="#78350F">つくる頭脳</text>
+
+      <rect x="26" y="134" width="356" height="32" rx="6" fill="#FFFFFF" stroke="#F59E0B"/>
+      <text x="204" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">注意：「ローカル＝ネットに出ない」ではありません！</text>
+
+      <!-- Right: Browser Cloud -->
+      <rect x="420" y="8" width="390" height="170" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+      <text x="615" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">② インストール不要・ブラウザ完結タイプ</text>
+      <text x="615" y="47" text-anchor="middle" font-size="10.8" fill="#475569">Manus / Meta Muse / NotebookLM</text>
+
+      <rect x="436" y="62" width="132" height="62" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.4"/>
+      <text x="502" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">ブラウザ / スマホ</text>
+      <text x="502" y="105" text-anchor="middle" font-size="10.5" fill="#475569">資料をドラッグ＆</text>
+      <text x="502" y="119" text-anchor="middle" font-size="10.5" fill="#475569">ドロップするだけ</text>
+
+      <line x1="570" y1="93" x2="626" y2="93" stroke="#059669" stroke-width="2.2"/>
+      <polygon points="632,93 622,88 622,98" fill="#059669"/>
+      <polygon points="570,93 580,88 580,98" fill="#059669"/>
+
+      <rect x="634" y="62" width="158" height="62" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+      <text x="713" y="85" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065F46">クラウドの仮作業部屋</text>
+      <text x="713" y="103" text-anchor="middle" font-size="10.5" fill="#334155">調査〜資料生成まで</text>
+      <text x="713" y="117" text-anchor="middle" font-size="10.5" fill="#334155">ネット上で完結</text>
+
+      <rect x="436" y="134" width="356" height="32" rx="6" fill="#FFFFFF" stroke="#6EE7B7"/>
+      <text x="614" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">会社PCにアプリを入れられない人でも今日すぐ試せる</text>
+    </svg>
+    </div>
+  </div>
+
+  <!-- Positioning Map SVG -->
+  <div class="diagram-card">
+    <div class="diagram-cap"><span>図3：主要5ツール＋補足2ツールの立ち位置マップ</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">ポジショニング</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 840 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AIツール7種の2軸ポジショニングマップ">
+      <!-- Axes background -->
+      <rect x="68" y="24" width="692" height="216" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+      <line x1="414" y1="24" x2="414" y2="240" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+      <line x1="68" y1="132" x2="760" y2="132" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+      <!-- Axis Labels -->
+      <text x="414" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#1D4ED8">▲ 本格的な資料・ファイルを作り込む</text>
+      <text x="414" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">▼ 手軽な理解・日常リサーチ・秘書</text>
+      <text x="34" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">ブラウザ</text>
+      <text x="34" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">完結</text>
+      <text x="800" y="128" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1D4ED8">PCフォルダ</text>
+      <text x="800" y="144" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1D4ED8">連携</text>
+
+      <!-- Tools -->
+      <!-- Manus -->
+      <rect x="136" y="46" width="154" height="44" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+      <text x="213" y="65" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">Manus (2.0)</text>
+      <text x="213" y="81" text-anchor="middle" font-size="10.2" fill="#047857">ブラウザで調査〜資料完結</text>
+
+      <!-- Genspark -->
+      <rect x="270" y="100" width="124" height="38" rx="9" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3" stroke-dasharray="4,2"/>
+      <text x="332" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Genspark (補足)</text>
+      <text x="332" y="131" text-anchor="middle" font-size="9.8" fill="#64748B">検索＋スライド下書き</text>
+
+      <!-- NotebookLM -->
+      <rect x="96" y="168" width="154" height="44" rx="10" fill="#F8FAFC" stroke="#059669" stroke-width="1.4" stroke-dasharray="4,2"/>
+      <text x="173" y="187" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">NotebookLM (補足)</text>
+      <text x="173" y="203" text-anchor="middle" font-size="10.2" fill="#475569">手元PDFの読解・要約特化</text>
+
+      <!-- Meta Muse -->
+      <rect x="270" y="178" width="136" height="44" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+      <text x="338" y="197" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">Meta Muse</text>
+      <text x="338" y="213" text-anchor="middle" font-size="10.2" fill="#B45309">スマホ対応・日常秘書</text>
+
+      <!-- Claude Cowork -->
+      <rect x="428" y="40" width="154" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+      <text x="505" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">Claude Cowork</text>
+      <text x="505" y="76" text-anchor="middle" font-size="9.8" fill="#1D4ED8">日本語＆Office処理が抜群</text>
+
+      <!-- Google Antigravity -->
+      <rect x="594" y="40" width="156" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+      <text x="672" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">Google Antigravity</text>
+      <text x="672" y="76" text-anchor="middle" font-size="9.8" fill="#1D4ED8">同時調査・HTML制作に強い</text>
+
+      <!-- ChatGPT Work+Codex -->
+      <rect x="482" y="106" width="212" height="44" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+      <text x="588" y="125" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1E3A8A">ChatGPTアプリ(Work+Codex)</text>
+      <text x="588" y="141" text-anchor="middle" font-size="10" fill="#334155">普段のChatGPTから延長しやすい</text>
+    </svg>
+    </div>
+  </div>
+
+  <h3>主要5ツール一覧比較表（2026年12月時点）</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">ツール名・タイプ</th>
+          <th style="width:15%">日本語・始めやすさ</th>
+          <th style="width:20%">実務向けの費用目安</th>
+          <th style="width:24%">いちばんの強み</th>
+          <th style="width:21%">主な注意点</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Google Antigravity</strong><br><small style="color:var(--muted)">フォルダ連携アプリ</small></td>
+          <td>日本語指示OK<br><small style="color:var(--muted)">設定は一部英語</small></td>
+          <td><strong>月 約3,000円〜</strong><br><small style="color:var(--muted)">お試し枠あり（週次上限・性能差に注意）</small></td>
+          <td>複数作業の同時進行、調査〜HTML/資料制作に強い。Googleアカウントで開始</td>
+          <td>開発ツール寄りの設定項目あり。Word/Excel直接編集は不得意な場面あり</td>
+        </tr>
+        <tr>
+          <td><strong>Claude Cowork</strong><br><small style="color:var(--muted)">フォルダ連携・クラウド実行</small></td>
+          <td><strong>とても高い</strong><br><small style="color:var(--muted)">画面・文章とも自然</small></td>
+          <td><strong>Pro 月 約3,000円〜</strong><br><small style="color:var(--muted)">有料プラン専用（通常チャットのみ無料あり）</small></td>
+          <td><strong>非エンジニア向け公式アプリ</strong>。日本語の文章力・構成力・Office処理が抜群</td>
+          <td>重い自律作業は利用上限に達しやすい（上位プランで枠拡大可）</td>
+        </tr>
+        <tr>
+          <td><strong>ChatGPTアプリ（Work＋Codex）</strong><br><small style="color:var(--muted)">フォルダ連携＋Web</small></td>
+          <td><strong>高い</strong><br><small style="color:var(--muted)">ChatGPTの延長</small></td>
+          <td><strong>Plus 月 約3,000円〜</strong><br><small style="color:var(--muted)">お試し枠・Go約1,200円あり（性能・機能制限あり）</small></td>
+          <td>普段のChatGPTから入りやすい。調査・資料は会話画面(Work)、細かい編集はCodex</td>
+          <td>通常チャットと利用上限を共有。無料・安価プランでは上位モデルが使えず精度が落ちやすい</td>
+        </tr>
+        <tr>
+          <td><strong>Manus（2.0 / Studio）</strong><br><small style="color:var(--muted)">ブラウザ完結</small></td>
+          <td><strong>高い</strong><br><small style="color:var(--muted)">インストール不要</small></td>
+          <td><strong>Pro 月 約3,000円〜</strong><br><small style="color:var(--muted)">お試し枠あり（毎日300pt・月1,500上限）</small></td>
+          <td>ブラウザだけで調査〜スライド・Office・Web資料まで一気通貫で作成</td>
+          <td>利用ポイント消費が作業次第で読めず繰越なし。作業環境に保管期限あり</td>
+        </tr>
+        <tr>
+          <td><strong>Meta Muse</strong><br><small style="color:var(--muted)">ブラウザ・スマホ</small></td>
+          <td>日本語指示OK<br><small style="color:var(--muted)">日本提供開始済み</small></td>
+          <td><strong>Power 月 約3,000円〜</strong><br><small style="color:var(--muted)">お試し枠あり（週次上限）</small></td>
+          <td>クラウドで裏側から動き続ける個人秘書。スマホや複数アプリ連携の定常調査に強い</td>
+          <td>PC内の大量ファイルから精密な資料や冊子を作り込む用途には不向き</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>料金・お試し枠・プライバシーの共通メモ</strong><br>
+    ・<strong>実務で「ちゃんと賢い」と実感できるのは月額 約3,000円（20ドル前後）の有料プランから</strong>が基本です。お試し枠を使い切っても勝手に課金されることはありませんが、頭脳（モデル）や上限が絞られているため、本格検証は1ヶ月単位の有料契約が確実です。<br>
+    ・有料契約は、スマホアプリ内課金だと手数料で割高になりやすいため<strong>各社のWeb公式サイトから申し込む</strong>のがおすすめです（円換算は1ドル＝150円前後の目安）。<br>
+    ・<strong>個人プランは原則どのツールも初期設定で「AIの学習・品質改善に利用」がオン</strong>になっています（Antigravity、Claude、ChatGPT、Meta Muse）。使い始める前に設定画面で学習オフにしておくと安心です（※NotebookLM と Manus の会話データは個人でも原則学習対象外。ただし学習オフにしても👍/👎のフィードバック送信分や安全監視用の一時ログは例外となる場合があるため、社外秘は法人契約ツールを使います。設定項目名や料金はアップデートで変わることがあります）。
+  </div>
+
+  <h3>ツール別の「向いている人」と「使いこなしの勘所」</h3>
+  <div class="grid-2">
+    <div class="tool-card" id="tool-antigravity" style="scroll-margin-top:96px;">
+      <div class="tool-top"><span class="tool-name">1. Google Antigravity</span><a class="tool-link" href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+      <div style="font-size:13.5px;"><strong>向いている人</strong>：複数の調べものや別視点レビューを同時進行で回し、HTMLや配布資料を作り込みたい人。</div>
+      <ul>
+        <li><strong>1案件＝1フォルダ</strong>で区切るとAIが迷わず正確。</li>
+        <li>個人利用時はアプリ設定の <code>Enable Telemetry</code>（利用データの自動送信）とGoogle側の「Gemini アプリ アクティビティ」を両方オフに。</li>
+      </ul>
+    </div>
+
+    <div class="tool-card" id="tool-cowork" style="scroll-margin-top:96px;">
+      <div class="tool-top"><span class="tool-name">2. Claude Cowork</span><a class="tool-link" href="https://claude.com/product/cowork" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+      <div style="font-size:13.5px;"><strong>向いている人</strong>：画面の分かりやすさ・自然な日本語・Office資料の扱いやすさを最優先したい人（月約3,000円〜）。</div>
+      <ul>
+        <li>利用上限節約のため「まず目次案だけ相談→合意してから作成」と区切る。</li>
+        <li>処理自体はクラウド上の安全な作業環境で動き、パソコン内フォルダの読み書きの橋渡しにデスクトップアプリを使う仕組み。参照中はアプリを開いたままにし、許可フォルダは作業用だけに限定。</li>
+      </ul>
+    </div>
+
+    <div class="tool-card" id="tool-chatgpt" style="scroll-margin-top:96px;">
+      <div class="tool-top"><span class="tool-name">3. ChatGPTアプリ（Work＋Codex）</span><span class="tool-link"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a> / <a href="https://openai.com/codex/" target="_blank" rel="noopener noreferrer">Codex ↗</a></span></div>
+      <div style="font-size:13.5px;"><strong>向いている人</strong>：すでに ChatGPT を使っており、同じアカウントのままファイル整理や資料作成へ進みたい人（上位モデルが使える Plus 以上推奨）。</div>
+      <ul>
+        <li>調査・資料づくりは普段の会話画面（Work機能）、フォルダ内の細かいファイル編集は左メニューの <code>Codex</code> と使い分け。</li>
+        <li>通常チャットと利用枠を共有するため、会議直前の重い連続実行に注意。</li>
+      </ul>
+    </div>
+
+    <div class="tool-card" id="tool-manus" style="scroll-margin-top:96px;">
+      <div class="tool-top"><span class="tool-name">4. Manus（2.0 / Studio）</span><a class="tool-link" href="https://manus.im/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+      <div style="font-size:13.5px;"><strong>向いている人</strong>：会社PCにアプリを入れられず、ブラウザだけで調査からスライド・資料まで進めたい人。</div>
+      <ul>
+        <li>資料コピー2〜3個をまとめてドラッグ＆ドロップすると第3章（背景資料フォルダ）と同じ効果。ちょっとした調査〜資料1本で100〜300pt前後使うこともあるため、先に「調査範囲とステップ案を出して」と確認すると節約に。</li>
+        <li>無操作7日（有料は14〜21日目安、仕様変更あり）で作業環境リセットのため、成果物はすぐPCへ保存。</li>
+      </ul>
+    </div>
+
+    <div class="tool-card" id="tool-muse" style="scroll-margin-top:96px;">
+      <div class="tool-top"><span class="tool-name">5. Meta Muse</span><a class="tool-link" href="https://muse.ai/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+      <div style="font-size:13.5px;"><strong>向いている人</strong>：スマホからも気軽に頼める「日常リサーチ・予定管理の個人秘書」が欲しい人。</div>
+      <ul>
+        <li>送信・予約・購入など取り消せない操作は必ず人間承認を挟む。</li>
+        <li>会社のメールや業務カレンダーは個人契約ツールに連携しない（読み取りのみでも機密メールや認証コードが見えるため）。</li>
+      </ul>
+    </div>
+
+    <div class="tool-card" id="tool-notebooklm" style="background:#F8FAFC;scroll-margin-top:96px;">
+      <div class="tool-top"><span class="tool-name">補足：NotebookLM / Genspark</span><span class="tool-link"><a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer">NotebookLM ↗</a> / <a href="https://www.genspark.ai/" target="_blank" rel="noopener noreferrer">Genspark ↗</a></span></div>
+      <ul>
+        <li><strong>NotebookLM</strong>：入れた資料（最大50個）<strong>だけ</strong>を根拠に要約・質疑応答・クイズ・音声解説を作成。無料枠でも実用性が高く、大量PDF読解の入口に優秀。</li>
+        <li><strong>Genspark</strong>：AI検索＋スライド下書きが手軽（お試し枠は毎日100クレジット＝数回分。<strong>※無料枠は商用利用不可のため個人のお試し用途に限定</strong>）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="column-box">
+    <div class="column-title">コラム：「黒い画面（コマンドライン）」は本当に覚えなくていいの？</div>
+    <strong>結論：非エンジニアの方の9割の用途では不要です。</strong>現在の主要ツールは資料の読み込み・作成・プレビュー・定時実行の一部まで普通の画面で完結します。黒い画面が明確に有利なのは「社内システムや決まった時間に自動処理して配信する仕組みに組み込みたい」「開発チームと共同管理したい」といった高度な運用に進んだときだけです。
+  </div>
+</section>
+
+<!-- CH 2 -->
+<section class="section" id="ch2">
+  <span class="sec-kicker">第2章：実例でイメージを掴む</span>
   <h2 class="sec-title">AIと手を動かすと、仕事はどう進むのか？（匿名ケーススタディ）</h2>
   <p class="sec-lead">ある公開資料アーカイブ（Webページ＋印刷用PDF冊子）の制作実例をもとに、「人間がやったこと」と「AIに任せたこと」を分解してみます。</p>
 
@@ -875,7 +1155,7 @@ footer {
   </div>
 
   <div class="diagram-card">
-    <div class="diagram-cap"><span>図2：人間（ディレクター）とAI（実務アシスタント）の4ステップ・バトンリレー</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">進め方</span></span></div>
+    <div class="diagram-cap"><span>図4：人間（ディレクター）とAI（実務アシスタント）の4ステップ・バトンリレー</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">進め方</span></span></div>
     <div class="svg-scroll">
     <svg viewBox="0 0 820 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4ステップの人間とAIの役割分担図">
       <!-- Lane labels -->
@@ -952,7 +1232,7 @@ footer {
   </div>
 
   <div class="diagram-card" style="background:#F0FDF4;border-color:#A7F3D0;">
-    <div class="diagram-cap"><span style="color:#065F46;">図3：この実例を「普段のあなたの仕事」に置き換えると？</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag" style="background:#D1FAE5;color:#065F46;">そのまま応用</span></span></div>
+    <div class="diagram-cap"><span style="color:#065F46;">図5：この実例を「普段のあなたの仕事」に置き換えると？</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag" style="background:#D1FAE5;color:#065F46;">そのまま応用</span></span></div>
     <div class="svg-scroll">
     <svg viewBox="0 0 820 144" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="公開アーカイブ事例から普段のビジネス業務への置き換え図">
       <!-- Row 1 -->
@@ -983,9 +1263,9 @@ footer {
   </div>
 </section>
 
-<!-- CH 2 -->
-<section class="section" id="ch2">
-  <span class="sec-kicker">第2章：いちばん効く基本ワザ</span>
+<!-- CH 3 -->
+<section class="section" id="ch3">
+  <span class="sec-kicker">第3章：いちばん効く基本ワザ</span>
   <h2 class="sec-title">最重要メソッド「背景資料フォルダ（文脈フォルダ）」を育てよう</h2>
   <p class="sec-lead">特定の相手や業務でAIの精度を劇的に上げる秘訣は、長い指示文を書くことではなく「関係資料コピーを1つのフォルダにためて、丸ごと読ませること」です。</p>
 
@@ -995,7 +1275,7 @@ footer {
 
   <!-- UI Mockup SVG -->
   <div class="diagram-card">
-    <div class="diagram-cap"><span>図4：「黒い画面じゃない！」実際のアプリ画面イメージ</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">画面イメージ</span></span></div>
+    <div class="diagram-cap"><span>図6：「黒い画面じゃない！」実際のアプリ画面イメージ</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">画面イメージ</span></span></div>
     <div class="svg-scroll">
     <svg viewBox="0 0 820 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="背景資料フォルダとチャット画面が並んだデスクトップアプリのイメージ図">
       <!-- Outer App Window -->
@@ -1076,7 +1356,7 @@ footer {
 
   <!-- Growing Cycle SVG -->
   <div class="diagram-card">
-    <div class="diagram-cap"><span>図5：使うほど賢くなる「育つフォルダ」4ステップ循環サイクル</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">継続活用</span></span></div>
+    <div class="diagram-cap"><span>図7：使うほど賢くなる「育つフォルダ」4ステップ循環サイクル</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">継続活用</span></span></div>
     <div class="svg-scroll">
     <svg viewBox="0 0 820 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="背景資料フォルダの4ステップ循環サイクル図">
       <rect x="10" y="14" width="174" height="62" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
@@ -1115,7 +1395,7 @@ footer {
   <h3>フォルダを破綻させない「3つの実務ルール」</h3>
   <!-- OK vs NG Folder SVG -->
   <div class="diagram-card">
-    <div class="diagram-cap"><span>図6：うまくいくフォルダ（OK） vs 精度が落ちるフォルダ（NG）</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">失敗回避</span></span></div>
+    <div class="diagram-cap"><span>図8：うまくいくフォルダ（OK） vs 精度が落ちるフォルダ（NG）</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">失敗回避</span></span></div>
     <div class="svg-scroll">
     <svg viewBox="0 0 820 184" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="良い背景資料フォルダと悪いフォルダの比較図">
       <!-- OK Box -->
@@ -1140,18 +1420,18 @@ footer {
     </svg>
     </div>
   </div>
-  <p style="font-size:13.5px;color:var(--muted);">※Word / Excel / PowerPoint を直接編集したい場合のツール選びは、第4章・第5章で詳しく解説します。パソコンにアプリを入れられない場合も、ブラウザ型ツールへ資料コピー2〜3個をまとめてドラッグ＆ドロップすれば同じ効果が出ます。</p>
+  <p style="font-size:13.5px;color:var(--muted);">※Word / Excel / PowerPoint を直接編集したい場合は、第1章で紹介した <strong>Claude Cowork / ChatGPTアプリ（Work） / Manus</strong> のように変換環境が整ったツールがスムーズです（出力の使い分けは第5章）。パソコンにアプリを入れられない場合も、ブラウザ型ツールへ資料コピー2〜3個をまとめてドラッグ＆ドロップすれば同じ効果が出ます。</p>
 </section>
 
-<!-- CH 3 -->
-<section class="section" id="ch3">
-  <span class="sec-kicker">第3章：全ツール共通の勘所</span>
+<!-- CH 4 -->
+<section class="section" id="ch4">
+  <span class="sec-kicker">第4章：全ツール共通の勘所</span>
   <h2 class="sec-title">どのツールでも効く「進め方のコツ」5選</h2>
   <p class="sec-lead">ツール選び以上に仕上がりを左右するのが頼み方と段取りです。「一発で完璧を出そうとしない」だけで、成果物の質が劇的に変わります。</p>
 
   <!-- Process Comparison SVG -->
   <div class="diagram-card">
-    <div class="diagram-cap"><span>図7：一発丸投げ（失敗パターン） vs 段階＆チャット切替（成功パターン）</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">段取り図解</span></span></div>
+    <div class="diagram-cap"><span>図9：一発丸投げ（失敗パターン） vs 段階＆チャット切替（成功パターン）</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">段取り図解</span></span></div>
     <div class="svg-scroll">
     <svg viewBox="0 0 820 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一発丸投げと段階作成のプロセス比較図">
       <!-- Bad route -->
@@ -1260,15 +1540,15 @@ footer {
   </div>
 </section>
 
-<!-- CH 4 -->
-<section class="section" id="ch4">
-  <span class="sec-kicker">第4章：仕事・学びでの活用アイデア</span>
+<!-- CH 5 -->
+<section class="section" id="ch5">
+  <span class="sec-kicker">第5章：仕事・学びでの活用アイデア</span>
   <h2 class="sec-title">普段のOfficeファイルと繋がる！活用アイデア10選</h2>
   <p class="sec-lead">「結局、上司や取引先には Word / Excel / パワポやPDFで渡したい」という現場のリアルに合わせて、出力の使い分けと定番アイデアをまとめました。</p>
 
   <!-- Office Workflow SVG -->
   <div class="diagram-card">
-    <div class="diagram-cap"><span>図8：普段の Office ファイルと AI の現実的なつなぎ方</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">出力の使い分け</span></span></div>
+    <div class="diagram-cap"><span>図10：普段の Office ファイルと AI の現実的なつなぎ方</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">出力の使い分け</span></span></div>
     <div class="svg-scroll">
     <svg viewBox="0 0 840 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="普段のWordやExcelからAIを通して成果物を作る流れ図">
       <!-- Input -->
@@ -1297,7 +1577,7 @@ footer {
       <rect x="422" y="10" width="408" height="72" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
       <text x="436" y="32" font-size="12.2" font-weight="700" fill="#1E3A8A">ルートA：あとで自分で微調整したい資料</text>
       <text x="436" y="51" font-size="11.2" fill="#1E293B">「PowerPoint(.pptx) / Word(.docx) / Excelで保存して」と指示</text>
-      <text x="436" y="68" font-size="10.6" fill="#475569">→ 誤字や配置だけ自分で微調整（一部ツールが得意・詳細は第5章）</text>
+      <text x="436" y="68" font-size="10.6" fill="#475569">→ 誤字や配置だけ自分で微調整（Cowork / Work / Manusが得意・第1章）</text>
 
       <!-- Output B: HTML to PDF -->
       <rect x="422" y="94" width="408" height="72" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
@@ -1386,7 +1666,7 @@ footer {
 
   <!-- Browser Print PDF Mockup SVG -->
   <div class="diagram-card">
-    <div class="diagram-cap"><span>図9：コラム — 失敗しない「綺麗なPDF」の作り方（HTML＋ブラウザ印刷の指差しガイド）</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">超実用ワザ</span></span></div>
+    <div class="diagram-cap"><span>図11：コラム — 失敗しない「綺麗なPDF」の作り方（HTML＋ブラウザ印刷の指差しガイド）</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">超実用ワザ</span></span></div>
     <div class="svg-scroll">
     <svg viewBox="0 0 820 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HTMLをChromeやEdgeで開いてPDFに保存する際の設定ポイント図解">
       <!-- Step 1 -->
@@ -1436,281 +1716,6 @@ footer {
       <text x="582" y="190" font-size="10.4" fill="#991B1B">ユーザー名(本名)が印字されます</text>
     </svg>
     </div>
-  </div>
-</section>
-
-<!-- CH 5 -->
-<section class="section" id="ch5">
-  <span class="sec-kicker">第5章：ツール選びと使い分け</span>
-  <h2 class="sec-title">非エンジニアでも使える主要5ツール徹底比較</h2>
-  <p class="sec-lead">黒い画面（コマンドライン）を使わずに動かせる有名5ツール＋補足2ツールを、10秒診断・仕組み・費用感・勘所の順で整理しました。</p>
-
-  <!-- Interactive 10-second Tool Finder (Moved to top of Ch.5!) -->
-  <div class="quiz-box" id="toolFinder">
-    <div class="quiz-title">10秒で決まる！インタラクティブ「最初の1本」診断</div>
-    <div id="quizStep1">
-      <div class="quiz-q" id="quizStep1Q" tabindex="-1">Q1. まず何をやってみたいですか？</div>
-      <div class="quiz-btns">
-        <button type="button" class="quiz-btn" onclick="showResult('notebooklm')">手元の大量PDFを読んで要約・クイズ作成だけしたい</button>
-        <button type="button" class="quiz-btn" onclick="goStep2('noapp')">アプリは入れず、ブラウザだけで調査・資料づくりを試したい</button>
-        <button type="button" class="quiz-btn" onclick="goStep2('app')">PCのフォルダを丸ごと読ませて本格的な資料を作りたい</button>
-      </div>
-    </div>
-    <div id="quizStep2NoApp" style="display:none;">
-      <div class="quiz-q" id="quizStep2NoAppQ" tabindex="-1">Q2. ブラウザで主にやりたいのはどちらに近いですか？</div>
-      <div class="quiz-btns">
-        <button type="button" class="quiz-btn" onclick="showResult('manus')">調査・スライド・Webや資料づくりを一気通貫で試したい</button>
-        <button type="button" class="quiz-btn" onclick="showResult('muse')">スマホからも使える日常リサーチ・個人秘書として使いたい</button>
-      </div>
-    </div>
-    <div id="quizStep2App" style="display:none;">
-      <div class="quiz-q" id="quizStep2AppQ" tabindex="-1">Q2. 予算と使いやすさ、どちらを優先しますか？</div>
-      <div class="quiz-btns">
-        <button type="button" class="quiz-btn" onclick="showResult('cowork')">月約3,000円OK！一番優しくて日本語・Officeに強い画面がいい</button>
-        <button type="button" class="quiz-btn" onclick="showResult('chatgpt')">まず無料から。普段ChatGPTを使っている</button>
-        <button type="button" class="quiz-btn" onclick="showResult('antigravity')">まず無料から。Googleアカウントで複数調査の同時進行やHTML制作を試したい</button>
-      </div>
-    </div>
-    <div class="quiz-result" id="quizResult" aria-live="polite" tabindex="-1"></div>
-    <button type="button" class="quiz-reset" id="quizReset" style="display:none;" onclick="resetQuiz()">最初から選び直す</button>
-  </div>
-
-  <!-- Print-only fallback for the 10-second tool finder -->
-  <div class="callout print-only">
-    <strong>印刷版：10秒で決まる「最初の1本」早見チャート</strong><br>
-    ・手元の大量PDF要約・クイズ作成だけ → <strong>NotebookLM</strong>（無料・ブラウザ）<br>
-    ・アプリ不要で調査〜資料作成まで試す → <strong>Manus</strong>（無料枠・ブラウザ） ／ スマホの日常秘書 → <strong>Meta Muse</strong><br>
-    ・PCフォルダ連携で本格作成 → 日本語＆Office重視なら <strong>Claude Cowork</strong>（有料）、無料からなら普段の <strong>ChatGPTアプリ</strong> または <strong>Google Antigravity</strong>
-  </div>
-
-  <!-- Data Flow Diagram (Local vs Cloud) -->
-  <div class="diagram-card">
-    <div class="diagram-cap"><span>図10：2つのタイプの違いと「ローカル連携でもクラウド通信する」仕組み</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">重要・誤解防止</span></span></div>
-    <div class="svg-scroll">
-    <svg viewBox="0 0 820 186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="フォルダ連携型とブラウザ完結型のデータ通信の流れ比較図">
-      <!-- Left: Desktop App -->
-      <rect x="10" y="8" width="390" height="170" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
-      <text x="205" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">① パソコンのアプリでフォルダ連携するタイプ</text>
-      <text x="205" y="47" text-anchor="middle" font-size="10.8" fill="#475569">Google Antigravity / Claude Cowork / ChatGPTアプリ</text>
-
-      <rect x="26" y="62" width="144" height="62" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
-      <text x="98" y="85" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">あなたのPC</text>
-      <text x="98" y="103" text-anchor="middle" font-size="10.5" fill="#475569">背景資料フォルダ</text>
-      <text x="98" y="117" text-anchor="middle" font-size="10" fill="#059669">（ファイルの置き場所）</text>
-
-      <line x1="172" y1="93" x2="230" y2="93" stroke="#D97706" stroke-width="2.2"/>
-      <polygon points="236,93 226,88 226,98" fill="#D97706"/>
-      <polygon points="172,93 182,88 182,98" fill="#D97706"/>
-      <text x="204" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">中身を送信</text>
-
-      <rect x="238" y="62" width="144" height="62" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
-      <text x="310" y="85" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">各社のクラウドAI</text>
-      <text x="310" y="103" text-anchor="middle" font-size="10.5" fill="#78350F">考えて文章・資料を</text>
-      <text x="310" y="117" text-anchor="middle" font-size="10.5" fill="#78350F">つくる頭脳</text>
-
-      <rect x="26" y="134" width="356" height="32" rx="6" fill="#FFFFFF" stroke="#F59E0B"/>
-      <text x="204" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">注意：「ローカル＝ネットに出ない」ではありません！</text>
-
-      <!-- Right: Browser Cloud -->
-      <rect x="420" y="8" width="390" height="170" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
-      <text x="615" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">② インストール不要・ブラウザ完結タイプ</text>
-      <text x="615" y="47" text-anchor="middle" font-size="10.8" fill="#475569">Manus / Meta Muse / NotebookLM</text>
-
-      <rect x="436" y="62" width="132" height="62" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.4"/>
-      <text x="502" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">ブラウザ / スマホ</text>
-      <text x="502" y="105" text-anchor="middle" font-size="10.5" fill="#475569">資料をドラッグ＆</text>
-      <text x="502" y="119" text-anchor="middle" font-size="10.5" fill="#475569">ドロップするだけ</text>
-
-      <line x1="570" y1="93" x2="626" y2="93" stroke="#059669" stroke-width="2.2"/>
-      <polygon points="632,93 622,88 622,98" fill="#059669"/>
-      <polygon points="570,93 580,88 580,98" fill="#059669"/>
-
-      <rect x="634" y="62" width="158" height="62" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
-      <text x="713" y="85" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065F46">クラウドの仮作業部屋</text>
-      <text x="713" y="103" text-anchor="middle" font-size="10.5" fill="#334155">調査〜資料生成まで</text>
-      <text x="713" y="117" text-anchor="middle" font-size="10.5" fill="#334155">ネット上で完結</text>
-
-      <rect x="436" y="134" width="356" height="32" rx="6" fill="#FFFFFF" stroke="#6EE7B7"/>
-      <text x="614" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">会社PCにアプリを入れられない人でも今日すぐ試せる</text>
-    </svg>
-    </div>
-  </div>
-
-  <!-- Positioning Map SVG -->
-  <div class="diagram-card">
-    <div class="diagram-cap"><span>図11：主要5ツール＋補足2ツールの立ち位置マップ</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">ポジショニング</span></span></div>
-    <div class="svg-scroll">
-    <svg viewBox="0 0 840 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AIツール7種の2軸ポジショニングマップ">
-      <!-- Axes background -->
-      <rect x="68" y="24" width="692" height="216" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-      <line x1="414" y1="24" x2="414" y2="240" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
-      <line x1="68" y1="132" x2="760" y2="132" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
-
-      <!-- Axis Labels -->
-      <text x="414" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#1D4ED8">▲ 本格的な資料・ファイルを作り込む</text>
-      <text x="414" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">▼ 手軽な理解・日常リサーチ・秘書</text>
-      <text x="34" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">ブラウザ</text>
-      <text x="34" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">完結</text>
-      <text x="800" y="128" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1D4ED8">PCフォルダ</text>
-      <text x="800" y="144" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1D4ED8">連携</text>
-
-      <!-- Tools -->
-      <!-- Manus -->
-      <rect x="136" y="46" width="154" height="44" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
-      <text x="213" y="65" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">Manus (2.0)</text>
-      <text x="213" y="81" text-anchor="middle" font-size="10.2" fill="#047857">ブラウザで調査〜資料完結</text>
-
-      <!-- Genspark -->
-      <rect x="270" y="100" width="124" height="38" rx="9" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3" stroke-dasharray="4,2"/>
-      <text x="332" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Genspark (補足)</text>
-      <text x="332" y="131" text-anchor="middle" font-size="9.8" fill="#64748B">検索＋スライド下書き</text>
-
-      <!-- NotebookLM -->
-      <rect x="96" y="168" width="154" height="44" rx="10" fill="#F8FAFC" stroke="#059669" stroke-width="1.4" stroke-dasharray="4,2"/>
-      <text x="173" y="187" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">NotebookLM (補足)</text>
-      <text x="173" y="203" text-anchor="middle" font-size="10.2" fill="#475569">手元PDFの読解・要約特化</text>
-
-      <!-- Meta Muse -->
-      <rect x="270" y="178" width="136" height="44" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
-      <text x="338" y="197" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">Meta Muse</text>
-      <text x="338" y="213" text-anchor="middle" font-size="10.2" fill="#B45309">スマホ対応・日常秘書</text>
-
-      <!-- Claude Cowork -->
-      <rect x="428" y="40" width="154" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
-      <text x="505" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">Claude Cowork</text>
-      <text x="505" y="76" text-anchor="middle" font-size="9.8" fill="#1D4ED8">日本語＆Office最強・有料〜</text>
-
-      <!-- Google Antigravity -->
-      <rect x="594" y="40" width="156" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
-      <text x="672" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">Google Antigravity</text>
-      <text x="672" y="76" text-anchor="middle" font-size="9.8" fill="#1D4ED8">同時調査・HTML制作・無料〜</text>
-
-      <!-- ChatGPT Work+Codex -->
-      <rect x="482" y="106" width="212" height="44" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
-      <text x="588" y="125" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1E3A8A">ChatGPTアプリ(Work+Codex)</text>
-      <text x="588" y="141" text-anchor="middle" font-size="10" fill="#334155">普段のChatGPT延長・無料〜</text>
-    </svg>
-    </div>
-  </div>
-
-  <h3>主要5ツール一覧比較表（2026年12月時点）</h3>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th style="width:20%">ツール名・タイプ</th>
-          <th style="width:16%">日本語・始めやすさ</th>
-          <th style="width:19%">料金目安（無料 / 有料）</th>
-          <th style="width:24%">いちばんの強み</th>
-          <th style="width:21%">主な注意点</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Google Antigravity</strong><br><small style="color:var(--muted)">フォルダ連携アプリ</small></td>
-          <td>日本語指示OK<br><small style="color:var(--muted)">設定は一部英語</small></td>
-          <td><span class="badge-free">無料枠あり</span><br><small>週次上限 / 有料 約3,000円〜</small></td>
-          <td>複数作業の並列進行、調査〜HTML/資料制作に強い。Googleアカウントですぐ開始</td>
-          <td>開発ツール寄りの設定項目あり。Word/Excel直接編集は不得意な場面あり</td>
-        </tr>
-        <tr>
-          <td><strong>Claude Cowork</strong><br><small style="color:var(--muted)">フォルダ連携・クラウド実行</small></td>
-          <td><strong>とても高い</strong><br><small style="color:var(--muted)">画面・文章とも自然</small></td>
-          <td><span class="badge-paid">有料から</span><br><small>Pro 約3,000円/月〜</small></td>
-          <td><strong>非エンジニア向け公式アプリ</strong>。日本語の文章力・構成力・Office処理が抜群</td>
-          <td>無料枠なし（通常チャットのみ）。重い自律作業は利用上限に達しやすい</td>
-        </tr>
-        <tr>
-          <td><strong>ChatGPTアプリ（Work＋Codex）</strong><br><small style="color:var(--muted)">フォルダ連携＋Web</small></td>
-          <td><strong>高い</strong><br><small style="color:var(--muted)">ChatGPTの延長</small></td>
-          <td><span class="badge-free">無料枠あり</span><br><small>Go約1,200円 / Plus約3,000円〜</small></td>
-          <td>普段のChatGPTから入りやすい。調査・資料は会話画面(Work)、細かい編集はCodex</td>
-          <td>通常チャットと利用上限を共有。無料・Goは機能やAI性能に制限あり</td>
-        </tr>
-        <tr>
-          <td><strong>Manus（2.0 / Studio）</strong><br><small style="color:var(--muted)">ブラウザ完結</small></td>
-          <td><strong>高い</strong><br><small style="color:var(--muted)">インストール不要</small></td>
-          <td><span class="badge-free">無料枠あり</span><br><small>毎日300pt(月1,500上限) / 有料約3,000円〜</small></td>
-          <td>ブラウザだけで調査〜スライド・Office・Web資料まで一気通貫で作成</td>
-          <td>利用ポイント消費が作業次第で読めず繰越なし。作業環境に保管期限あり</td>
-        </tr>
-        <tr>
-          <td><strong>Meta Muse</strong><br><small style="color:var(--muted)">ブラウザ・スマホ</small></td>
-          <td>日本語指示OK<br><small style="color:var(--muted)">日本提供開始済み</small></td>
-          <td><span class="badge-free">無料枠あり</span><br><small>週次上限 / Power 約3,000円〜</small></td>
-          <td>クラウドで裏側から動き続ける個人秘書。スマホや複数アプリ連携の定常調査に強い</td>
-          <td>PC内の大量ファイルから精密な資料や冊子を作り込む用途には不向き</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="callout">
-    <strong>料金・無料枠・プライバシーの共通メモ</strong><br>
-    ・無料枠を使い切っても<strong>勝手に課金されることはありません</strong>（一定時間や翌週まで待つだけです）。<br>
-    ・有料契約は、スマホアプリ内課金だと手数料で割高になりやすいため<strong>各社のWeb公式サイトから申し込む</strong>のがおすすめです（円換算は1ドル＝150円前後の目安）。<br>
-    ・<strong>個人プランは原則どのツールも初期設定で「AIの学習・品質改善に利用」がオン</strong>になっています（Antigravity、Claude、ChatGPT、Meta Muse）。使い始める前に設定画面で学習オフにしておくと安心です（※NotebookLM と Manus の会話データは個人でも原則学習対象外。ただし学習オフにしても👍/👎のフィードバック送信分や安全監視用の一時ログは例外となる場合があるため、社外秘は法人契約ツールを使います。設定項目名や料金はアップデートで変わることがあります）。
-  </div>
-
-  <h3>ツール別の「向いている人」と「使いこなしの勘所」</h3>
-  <div class="grid-2">
-    <div class="tool-card" id="tool-antigravity" style="scroll-margin-top:96px;">
-      <div class="tool-top"><span class="tool-name">1. Google Antigravity</span><a class="tool-link" href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
-      <div style="font-size:13.5px;"><strong>向いている人</strong>：無料から試し、複数の調べものや別視点レビューを同時進行で回してHTML/配布資料を作りたい人。</div>
-      <ul>
-        <li><strong>1案件＝1フォルダ</strong>で区切るとAIが迷わず正確。</li>
-        <li>個人利用時はアプリ設定の <code>Enable Telemetry</code>（利用データの自動送信）とGoogle側の「Gemini アプリ アクティビティ」を両方オフに。</li>
-      </ul>
-    </div>
-
-    <div class="tool-card" id="tool-cowork" style="scroll-margin-top:96px;">
-      <div class="tool-top"><span class="tool-name">2. Claude Cowork</span><a class="tool-link" href="https://claude.com/product/cowork" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
-      <div style="font-size:13.5px;"><strong>向いている人</strong>：月約3,000円で、画面の分かりやすさ・自然な日本語・Office資料の扱いやすさを最優先したい人。</div>
-      <ul>
-        <li>利用上限節約のため「まず目次案だけ相談→合意してから作成」と区切る。</li>
-        <li>処理自体はクラウド上の安全な作業環境で動き、パソコン内フォルダの読み書きの橋渡しにデスクトップアプリを使う仕組み。参照中はアプリを開いたままにし、許可フォルダは作業用だけに限定。</li>
-      </ul>
-    </div>
-
-    <div class="tool-card" id="tool-chatgpt" style="scroll-margin-top:96px;">
-      <div class="tool-top"><span class="tool-name">3. ChatGPTアプリ（Work＋Codex）</span><span class="tool-link"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a> / <a href="https://openai.com/codex/" target="_blank" rel="noopener noreferrer">Codex ↗</a></span></div>
-      <div style="font-size:13.5px;"><strong>向いている人</strong>：すでに ChatGPT を使っており、同じアカウントのままファイル整理や資料作成へ進みたい人。</div>
-      <ul>
-        <li>調査・資料づくりは普段の会話画面（Work機能）、フォルダ内の細かいファイル編集は左メニューの <code>Codex</code> と使い分け。</li>
-        <li>通常チャットと利用枠を共有するため、会議直前の重い連続実行に注意。</li>
-      </ul>
-    </div>
-
-    <div class="tool-card" id="tool-manus" style="scroll-margin-top:96px;">
-      <div class="tool-top"><span class="tool-name">4. Manus（2.0 / Studio）</span><a class="tool-link" href="https://manus.im/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
-      <div style="font-size:13.5px;"><strong>向いている人</strong>：会社PCにアプリを入れられず、ブラウザだけで調査からスライド・資料まで試したい人。</div>
-      <ul>
-        <li>資料コピー2〜3個をまとめてドラッグ＆ドロップすると第2章と同じ効果。ちょっとした調査〜資料1本で100〜300pt前後使うこともあるため、先に「調査範囲とステップ案を出して」と確認すると節約に。</li>
-        <li>無操作7日（有料は14〜21日目安、仕様変更あり）で作業環境リセットのため、成果物はすぐPCへ保存。</li>
-      </ul>
-    </div>
-
-    <div class="tool-card" id="tool-muse" style="scroll-margin-top:96px;">
-      <div class="tool-top"><span class="tool-name">5. Meta Muse</span><a class="tool-link" href="https://muse.ai/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
-      <div style="font-size:13.5px;"><strong>向いている人</strong>：スマホからも気軽に頼める「日常リサーチ・予定管理の個人秘書」が欲しい人。</div>
-      <ul>
-        <li>送信・予約・購入など取り消せない操作は必ず人間承認を挟む。</li>
-        <li>会社のメールや業務カレンダーは個人契約ツールに連携しない（読み取りのみでも機密メールや認証コードが見えるため）。</li>
-      </ul>
-    </div>
-
-    <div class="tool-card" id="tool-notebooklm" style="background:#F8FAFC;scroll-margin-top:96px;">
-      <div class="tool-top"><span class="tool-name">補足：NotebookLM / Genspark</span><span class="tool-link"><a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer">NotebookLM ↗</a> / <a href="https://www.genspark.ai/" target="_blank" rel="noopener noreferrer">Genspark ↗</a></span></div>
-      <ul>
-        <li><strong>NotebookLM（無料）</strong>：入れた資料（最大50個）<strong>だけ</strong>を根拠に要約・質疑応答・クイズ・音声解説を作成。大量PDF読解の入口に最強。</li>
-        <li><strong>Genspark</strong>：AI検索＋スライド下書きが手軽（毎日100クレジット＝お試し数回分無料。<strong>※無料枠は商用利用不可のため個人のお試し用途に限定</strong>）。</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="column-box">
-    <div class="column-title">コラム：「黒い画面（コマンドライン）」は本当に覚えなくていいの？</div>
-    <strong>結論：非エンジニアの方の9割の用途では不要です。</strong>現在の主要ツールは資料の読み込み・作成・プレビュー・定時実行の一部まで普通の画面で完結します。黒い画面が明確に有利なのは「社内システムや決まった時間に自動処理して配信する仕組みに組み込みたい」「開発チームと共同管理したい」といった高度な運用に進んだときだけです。
   </div>
 </section>
 
@@ -1782,7 +1787,7 @@ footer {
   <div class="grid-2" style="margin-top:16px;">
     <div class="safety-card">
       <div class="safety-head"><span class="safety-num">1</span><span>【ファイル保護】専用フォルダに原本コピーだけを入れる</span></div>
-      <p style="margin:0;">デスクトップ全体や原本は渡しません。OneDrive・iCloud・Google Drive等の自動同期フォルダ内はファイルが二重になったり保存エラーが起きやすいため、本格利用時は同期対象外に置き、<strong>ダウンロードフォルダ自体ではなくその中に「AI作業_案件名」のような空の専用サブフォルダを作って指定</strong>します（分からなければ最後の「一緒に試すコース」で確認）。</p>
+      <p style="margin:0;">デスクトップ全体や原本は渡しません。OneDrive・iCloud・Google Drive等の自動同期フォルダ内はファイルが二重になったり保存エラーが起きやすいため、本格利用時は同期対象外に置き、<strong>ダウンロードフォルダ自体ではなくその中に「AI作業_案件名」のような空の専用サブフォルダを作って指定</strong>します。大きな変更前にフォルダ複製しておくと100%安心です。</p>
     </div>
 
     <div class="safety-card warn-top">
@@ -1820,13 +1825,12 @@ footer {
 <!-- OUTRO -->
 <section class="section" id="outro">
   <span class="sec-kicker">おわりに：今日からの最初の一歩</span>
-  <h2 class="sec-title">選べる2つのスタート方法 ＆ 準備ワークシート</h2>
-  <p class="sec-lead">まずは1人で15分試してみるもよし、下の準備シートを3分だけ書いて「今度いっしょに画面を見ながら」1つ目を作るのも大歓迎です！</p>
+  <h2 class="sec-title">まずは15分、手元で1つ作ってみる</h2>
+  <p class="sec-lead">理屈を全部覚えてから始める必要はありません。差し障りのない2つのメモから、1枚の案内ページを作ってみるだけで「隣で手を動かしてくれる感覚」が一気に掴めます。</p>
 
-  <h3>コースA：まずはひとりで15分お試し（無料枠でOK）</h3>
   <!-- 15-min mini trial visual -->
   <div class="diagram-card">
-    <div class="diagram-cap"><span>図14：コースA — ひとりで15分お試しする3ステップ</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">初回体験</span></span></div>
+    <div class="diagram-cap"><span>図14：今日から15分で体験する3ステップ</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">初回体験</span></span></div>
     <div class="svg-scroll">
     <svg viewBox="0 0 820 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="15分お試しの3ステップ図解">
       <rect x="10" y="12" width="246" height="104" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
@@ -1842,8 +1846,8 @@ footer {
       <rect x="290" y="12" width="250" height="104" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
       <rect x="304" y="22" width="66" height="22" rx="11" fill="#1D4ED8"/>
       <text x="337" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">STEP 2</text>
-      <text x="304" y="64" font-size="13" font-weight="700" fill="#0F172A">無料枠ツールで下の一言を送る</text>
-      <text x="304" y="84" font-size="11.2" fill="#334155">・Manus：2ファイルをドロップ</text>
+      <text x="304" y="64" font-size="13" font-weight="700" fill="#0F172A">選んだツールで下の一言を送る</text>
+      <text x="304" y="84" font-size="11.2" fill="#334155">・ブラウザ型：2ファイルをドロップ</text>
       <text x="304" y="100" font-size="11.2" fill="#334155">・アプリ版：専用お試しフォルダを開く</text>
 
       <line x1="542" y1="64" x2="566" y2="64" stroke="#059669" stroke-width="2.2"/>
@@ -1854,57 +1858,19 @@ footer {
       <text x="621" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">STEP 3</text>
       <text x="588" y="64" font-size="13" font-weight="700" fill="#065F46">できた .html を開いて確認！</text>
       <text x="588" y="84" font-size="11.2" fill="#064E3B">ダブルクリックでブラウザ表示。</text>
-      <text x="588" y="100" font-size="11.2" fill="#064E3B">（Manusはダウンロード後に開く）</text>
+      <text x="588" y="100" font-size="11.2" fill="#064E3B">（ブラウザ型はダウンロード後に開く）</text>
     </svg>
     </div>
   </div>
-  <p style="font-size:13.2px;color:var(--muted);">一番手軽なのはアプリ不要の <a href="https://manus.im/" target="_blank" rel="noopener noreferrer">Manus ↗</a> です。パソコン内アプリ（<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPTアプリ ↗</a>／<a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Google Antigravity ↗</a>）で試すときは、新しく作った「お試し用フォルダ」1つだけを指定し、初回設定（学習オフ等）は<a href="#ch5">第5章のツール別カード</a>を参照してください。</p>
+  <p style="font-size:13.5px;color:var(--muted);">アプリ不要で始めやすいのは <a href="https://manus.im/" target="_blank" rel="noopener noreferrer">Manus ↗</a>、PCフォルダ連携の本格運用なら <a href="https://claude.com/product/cowork" target="_blank" rel="noopener noreferrer">Claude Cowork ↗</a>・<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPTアプリ ↗</a>・<a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Google Antigravity ↗</a> が有力です。アプリ版は新しく作った「お試し用フォルダ」1つだけを指定し、初回設定（学習オフ等）は<a href="#ch1">第1章のツール別カード</a>を参照してください。なお、本格的な実力を確かめるには月額約3,000円前後の有料プランでの利用がおすすめです。</p>
 
   <div class="prompt-box">
     <div class="prompt-top"><span>最初の一言（共通）</span><button type="button" class="copy-btn" onclick="copyPrompt(this)">コピー</button></div>
     <div class="quote-text">この資料をもとに、初めて見る人向けの分かりやすい1ページ案内（画像やデザインも1ファイルにまとまった印刷用HTML）を作りたいです。作り始める前に、私に確認したいことを3つだけ日本語で質問してください。</div>
   </div>
 
-  <h3>コースB：今度、一緒に画面を見ながら1つ目の成果物を作る（所要3分の準備シート）</h3>
-  <p style="font-size:14px;">下のフォームに直接入力して「メモをコピー」で共有いただくか、そのまま印刷して手書きしていただければ、次回いっしょに画面を見ながらその場で1つ目の成果物まで一気に作れます！<br><strong>※全部埋めなくて大丈夫です。項目1を1行書くだけでも十分スタートできます！</strong></p>
-
-  <div class="worksheet">
-    <div class="ws-title">
-      <span>次回いっしょに試すための「最初の一歩」準備シート</span>
-      <span style="font-size:12px;font-weight:400;color:var(--muted);">所要目安：3分</span>
-    </div>
-    <div class="ws-field" id="wsField1">
-      <label for="ws1">1. AIと一緒に作ってみたい仕事・お題を1つ書く</label>
-      <input class="ws-input" id="ws1" type="text" placeholder="例：来月の定例報告スライド、新人向けマニュアル、Aさん専用の苦手問題集">
-      <div class="print-value" id="ws1Print"></div>
-    </div>
-    <div class="ws-field" id="wsField2">
-      <label for="ws2">2. フォルダに入れられそうな手元の材料（2〜3個／実名・社外秘なし or ダミー化可）</label>
-      <textarea class="ws-textarea" id="ws2" placeholder="例：過去の議事録メモ、よく聞かれる質問リスト、去年作った配布チラシ"></textarea>
-      <div class="print-value" id="ws2Print"></div>
-    </div>
-    <fieldset class="ws-fieldset">
-      <legend>3. 気になっているツール（複数選択OK）</legend>
-      <div class="ws-checks" id="wsTools">
-        <label><input type="checkbox" value="Google Antigravity" data-key="antigravity"> Google Antigravity</label>
-        <label><input type="checkbox" value="Claude Cowork" data-key="cowork"> Claude Cowork</label>
-        <label><input type="checkbox" value="ChatGPTアプリ（Work+Codex）" data-key="chatgpt"> ChatGPTアプリ（Work+Codex）</label>
-        <label><input type="checkbox" value="Manus" data-key="manus"> Manus</label>
-        <label><input type="checkbox" value="Meta Muse" data-key="muse"> Meta Muse</label>
-        <label><input type="checkbox" value="NotebookLM" data-key="notebooklm"> NotebookLM</label>
-        <label><input type="checkbox" value="相談して決めたい" data-key="consult"> 相談して決めたい</label>
-      </div>
-    </fieldset>
-    <div class="ws-field" id="wsField4">
-      <label for="ws4">4. いま気になっていること・画面を見ながら聞きたいこと</label>
-      <textarea class="ws-textarea" id="ws4" placeholder="例：会社PCでも使える？ パワポ形式で出せる？ 最初の設定を一緒に見たい"></textarea>
-      <div class="print-value" id="ws4Print"></div>
-    </div>
-    <div class="ws-actions">
-      <button type="button" class="btn-primary" onclick="copyWorksheet(this)">入力したメモをコピーして共有する</button>
-      <button type="button" class="btn-outline" onclick="printGuide()">このページを印刷 / PDF保存する</button>
-    </div>
-    <p style="font-size:12.2px;color:var(--muted);margin:8px 0 0;" class="ws-actions">※コピーした内容はこのまま LINE・メール・チャットに貼り付けて送ってください。</p>
+  <div class="ws-actions" style="margin-top:18px;">
+    <button type="button" class="btn-outline" onclick="window.print()">このガイドを印刷 / PDF保存する</button>
   </div>
 </section>
 
@@ -1995,43 +1961,43 @@ function copyPrompt(btn) {
 const RESULTS = {
   notebooklm: {
     name: 'NotebookLM（Google）',
-    badge: '無料・インストール不要',
-    desc: 'まず手元のPDFや資料を読み込んで要約・質疑応答・クイズを作りたいなら一番手軽な入口です。',
+    badge: 'ブラウザ完結・大量PDF読解に特化',
+    desc: '手元のPDFや資料を読み込んで要約・質疑応答・クイズを作りたいなら一番手軽な入口です。無料枠でも実用性が高い例外的なツールです。',
     url: 'https://notebooklm.google.com/',
     cardId: '#tool-notebooklm'
   },
   manus: {
     name: 'Manus（Manus 2.0 / Studio）',
-    badge: '無料枠あり・ブラウザ完結',
-    desc: '会社PCにソフトを入れられなくても、ブラウザに資料をドロップするだけで調査〜スライド・Web資料まで一気通貫で体験できます。',
+    badge: '月約3,000円〜推奨・ブラウザ完結',
+    desc: '会社PCにソフトを入れられなくても、ブラウザに資料をドロップするだけで調査〜スライド・Web資料まで一気通貫で進められます（お試し枠あり）。',
     url: 'https://manus.im/',
     cardId: '#tool-manus'
   },
   muse: {
     name: 'Meta Muse',
-    badge: '無料枠あり・スマホ対応',
-    desc: 'クラウドで裏側から動き続ける個人秘書タイプ。スマホから日常のリサーチやアプリ連携タスクを頼むのに向いています。',
+    badge: '月約3,000円〜推奨・スマホ対応',
+    desc: 'クラウドで裏側から動き続ける個人秘書タイプ。スマホから日常のリサーチやアプリ連携タスクを頼むのに向いています（お試し枠あり）。',
     url: 'https://muse.ai/',
     cardId: '#tool-muse'
   },
   cowork: {
     name: 'Claude Cowork（Claude Desktop）',
-    badge: '有料約3,000円/月〜・日本語＆Office最強',
+    badge: 'Pro 月約3,000円〜・日本語＆Office最強',
     desc: '非エンジニア向けに設計された公式アプリ。自然な日本語とWord/Excel/PDFの扱いやすさを重視する方に最有力です。',
     url: 'https://claude.com/product/cowork',
     cardId: '#tool-cowork'
   },
   chatgpt: {
     name: 'ChatGPT デスクトップアプリ（Work ＋ Codex）',
-    badge: '無料枠あり・ChatGPTの延長',
-    desc: '普段のChatGPTアカウントのままステップアップ可能。調査・資料は普段の会話画面（Work）、フォルダ直接編集は左メニューのCodexが使えます。',
+    badge: 'Plus 月約3,000円〜推奨・ChatGPTの延長',
+    desc: '普段のChatGPTアカウントのままステップアップ可能。上位モデルが使える Plus 以上で、調査・資料（Work）とフォルダ直接編集（Codex）を使い分けられます。',
     url: 'https://chatgpt.com/',
     cardId: '#tool-chatgpt'
   },
   antigravity: {
     name: 'Google Antigravity',
-    badge: '無料枠あり・同時調査＆HTML制作に強い',
-    desc: 'Googleアカウントがあれば無料から試せます。複数の調べものや別視点レビューを同時進行で回してHTML/配布資料を作るのに最適です。',
+    badge: '月約3,000円〜推奨・同時調査＆HTML制作に強い',
+    desc: 'Googleアカウントで始められ、複数の調べものや別視点レビューを同時進行で回してHTML/配布資料を作るのに最適です（お試し枠あり）。',
     url: 'https://antigravity.google/',
     cardId: '#tool-antigravity'
   }
@@ -2044,13 +2010,6 @@ function goStep2(branch) {
   document.getElementById('quizReset').style.display = 'inline-block';
   const focusTarget = document.getElementById(branch === 'noapp' ? 'quizStep2NoAppQ' : 'quizStep2AppQ');
   if (focusTarget) focusTarget.focus();
-}
-
-function selectToolAndGoWorksheet(key) {
-  const cb = document.querySelector('#wsTools input[data-key="' + key + '"]');
-  if (cb) cb.checked = true;
-  const outro = document.getElementById('outro');
-  if (outro) outro.scrollIntoView({ behavior: 'smooth' });
 }
 
 function showResult(key) {
@@ -2078,12 +2037,6 @@ function showResult(key) {
   const actions = document.createElement('div');
   actions.className = 'quiz-result-actions';
 
-  const jumpBtn = document.createElement('button');
-  jumpBtn.type = 'button';
-  jumpBtn.className = 'quiz-jump-btn';
-  jumpBtn.textContent = 'このツールを準備シートにチェックして進む →';
-  jumpBtn.addEventListener('click', () => selectToolAndGoWorksheet(key));
-
   const detailLink = document.createElement('a');
   detailLink.href = r.cardId;
   detailLink.style.cssText = 'font-weight:700;font-size:13.2px;';
@@ -2096,7 +2049,12 @@ function showResult(key) {
   extLink.style.cssText = 'font-weight:700;font-size:13.2px;';
   extLink.textContent = '公式サイトを開く ↗';
 
-  actions.append(jumpBtn, detailLink, extLink);
+  const startLink = document.createElement('a');
+  startLink.href = '#outro';
+  startLink.style.cssText = 'font-weight:700;font-size:13.2px;color:#059669;';
+  startLink.textContent = '15分お試し手順へ進む →';
+
+  actions.append(detailLink, extLink, startLink);
   box.append(badgeEl, nameEl, descEl, actions);
 
   box.style.display = 'block';
@@ -2112,32 +2070,6 @@ function resetQuiz() {
   document.getElementById('quizReset').style.display = 'none';
   const q1 = document.getElementById('quizStep1Q');
   if (q1) q1.focus();
-}
-
-// Mirror worksheet inputs cleanly for printing
-function syncPrintMirrors() {
-  [['wsField1', 'ws1', 'ws1Print'], ['wsField2', 'ws2', 'ws2Print'], ['wsField4', 'ws4', 'ws4Print']].forEach(([fId, inId, prId]) => {
-    const val = document.getElementById(inId).value.trim();
-    const field = document.getElementById(fId);
-    const pr = document.getElementById(prId);
-    pr.textContent = val;
-    field.classList.toggle('has-val', val.length > 0);
-  });
-}
-window.addEventListener('beforeprint', syncPrintMirrors);
-function printGuide() {
-  syncPrintMirrors();
-  window.print();
-}
-
-// Copy worksheet summary
-function copyWorksheet(btn) {
-  const v1 = document.getElementById('ws1').value.trim() || '（未記入）';
-  const v2 = document.getElementById('ws2').value.trim() || '（未記入）';
-  const tools = Array.from(document.querySelectorAll('#wsTools input:checked')).map(el => el.value).join(' / ') || '（未選択）';
-  const v4 = document.getElementById('ws4').value.trim() || '（未記入）';
-  const out = `【最初の一歩 準備シート】\n1. 試したい仕事・お題：${v1}\n2. 手元の材料：${v2}\n3. 気になるツール：${tools}\n4. 聞きたいこと・不安：${v4}`;
-  copyTextWithFallback(out, btn, 'コピーしました！そのままチャット等に貼れます ✓', 2200);
 }
 </script>
 </body>
