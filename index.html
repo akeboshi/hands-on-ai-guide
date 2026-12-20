@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>図解でわかる 非エンジニアのための「手を動かすAI」実践ガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font: 'BIZ UDPGothic', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+  --bg: #F5F7FB;
+  --surface: #FFFFFF;
+  --surface-alt: #F8FAFC;
+  --ink: #1E293B;
+  --muted: #475569;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --primary: #1D4ED8;
+  --primary-dark: #1E3A8A;
+  --primary-soft: #EFF6FF;
+  --accent: #059669;
+  --accent-soft: #ECFDF5;
+  --warn: #D97706;
+  --warn-soft: #FFFBEB;
+  --danger: #DC2626;
+  --danger-soft: #FEF2F2;
+  --shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.78;
+  -webkit-font-smoothing: antialiased;
+}
+/* Progress bar */
+.progress-track {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: transparent;
+  z-index: 100;
+}
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #2563EB, #10B981);
+  transition: width 0.1s linear;
+}
+/* Top nav */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 10px 16px;
+}
+.topbar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--primary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.nav-links a {
+  font-size: 12.5px;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  border: 1px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.nav-links a:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: #BFDBFE;
+}
+.nav-links a.active {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2.5px solid #2563EB;
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 26px 18px 72px;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #1D4ED8 100%);
+  color: #FFFFFF;
+  border-radius: 18px;
+  padding: 38px 34px 30px;
+  margin-bottom: 24px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  color: #E0E7FF;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: 30px;
+  line-height: 1.32;
+}
+.hero-sub {
+  margin: 0 0 20px;
+  font-size: 16px;
+  color: #DBEAFE;
+}
+.hero-points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.hero-pt {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13.2px;
+  line-height: 1.55;
+}
+.hero-pt strong {
+  display: block;
+  font-size: 14px;
+  color: #FFFFFF;
+  margin-bottom: 3px;
+}
+.hero-meta {
+  font-size: 12.2px;
+  color: #BFDBFE;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hero-cta {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.38);
+  padding: 6px 13px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.hero-cta:hover { background: rgba(255,255,255,0.28); }
+.hero-cta.primary {
+  background: #FFFFFF;
+  color: #1E3A8A;
+  border-color: #FFFFFF;
+}
+.hero-cta.primary:hover { background: #EFF6FF; }
+
+/* Section cards */
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 68px;
+}
+.sec-kicker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 3px 11px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.sec-title {
+  margin: 0 0 10px;
+  font-size: 23px;
+  line-height: 1.35;
+  color: #0F172A;
+}
+.sec-lead {
+  font-size: 15.5px;
+  color: var(--muted);
+  margin: 0 0 20px;
+  border-left: 3px solid var(--border);
+  padding-left: 12px;
+}
+h3 {
+  margin: 26px 0 10px;
+  font-size: 17.5px;
+  color: #0F172A;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+h3::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+p { margin: 0 0 12px; }
+a { color: var(--primary); }
+
+/* Visual Diagram Container */
+.diagram-card {
+  background: #FAFBFD;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 18px 16px 14px;
+  margin: 18px 0 20px;
+}
+.diagram-cap {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.diagram-tag {
+  font-size: 11px;
+  background: #E2E8F0;
+  color: #334155;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.diagram-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.svg-scroll {
+  width: 100%;
+}
+.mobile-scroll-hint {
+  display: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.print-only { display: none; }
+.print-value { display: none; }
+.idea-prompt {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-left: 3px solid var(--primary);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 12.8px;
+  color: var(--ink);
+}
+.ws-fieldset {
+  border: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+.ws-fieldset legend {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 6px;
+  padding: 0;
+}
+.quiz-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 8px;
+}
+.quiz-jump-btn {
+  font-family: inherit;
+  font-size: 12.8px;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: #FFFFFF;
+  cursor: pointer;
+}
+.quiz-jump-btn:hover { background: #047857; }
+
+/* Grids & Cards */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; }
+.mini-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 15px 16px;
+}
+.mini-card h4 { margin: 0 0 6px; font-size: 14.8px; color: #0F172A; }
+.mini-card p { margin: 0; font-size: 13.6px; color: var(--muted); }
+
+/* Callouts */
+.callout {
+  background: var(--primary-soft);
+  border: 1px solid #BFDBFE;
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.callout.green {
+  background: var(--accent-soft);
+  border-color: #A7F3D0;
+  border-left-color: var(--accent);
+}
+.callout.warn {
+  background: var(--warn-soft);
+  border-color: #FDE68A;
+  border-left-color: var(--warn);
+}
+.callout.danger {
+  background: var(--danger-soft);
+  border-color: #FECACA;
+  border-left-color: var(--danger);
+}
+.column-box {
+  background: #F8FAFC;
+  border: 1.5px dashed #94A3B8;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 18px 0;
+  font-size: 14px;
+}
+.column-title {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 6px;
+  color: #0F172A;
+}
+
+/* Tables */
+.table-wrap { overflow-x: auto; max-width: 100%; margin: 14px 0; -webkit-overflow-scrolling: touch; }
+table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 13.8px;
+  background: #FFFFFF;
+}
+th, td {
+  border: 1px solid var(--border-soft);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #F1F5F9;
+  font-weight: 700;
+  color: #0F172A;
+}
+tbody tr:nth-child(even) { background: #FAFBFD; }
+
+/* Prompt cards */
+.tip-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 14px 0;
+}
+.tip-card {
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: #FFFFFF;
+}
+.tip-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 15.8px;
+  margin-bottom: 6px;
+}
+.tip-num {
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 12px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.prompt-box {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  padding: 11px 14px;
+  margin-top: 10px;
+  font-size: 13.6px;
+}
+.prompt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+.copy-btn {
+  font-family: inherit;
+  font-size: 11.5px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+.copy-btn:hover { background: var(--primary-soft); color: var(--primary); border-color: #93C5FD; }
+
+/* Business Idea Cards */
+.idea-card {
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.idea-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.idea-title { font-weight: 700; font-size: 15.5px; color: #0F172A; }
+.pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid #BFDBFE;
+}
+.ba-row {
+  display: grid;
+  grid-template-columns: 1fr 24px 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.2px;
+}
+.ba-box {
+  border-radius: 8px;
+  padding: 9px 11px;
+  height: 100%;
+}
+.ba-box.before { background: #F1F5F9; color: #334155; }
+.ba-box.after { background: var(--accent-soft); color: #064E3B; border: 1px solid #A7F3D0; }
+.ba-arrow { text-align: center; font-weight: 700; color: var(--accent); font-size: 16px; }
+.ba-label { font-size: 10.5px; font-weight: 700; display: block; margin-bottom: 2px; opacity: 0.85; }
+.idea-meta { font-size: 13px; color: var(--muted); }
+
+/* Interactive 10-second Tool Finder */
+.quiz-box {
+  background: linear-gradient(135deg, #EFF6FF 0%, #F0FDF4 100%);
+  border: 1.5px solid #93C5FD;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin: 16px 0 20px;
+}
+.quiz-title { font-weight: 700; font-size: 16px; color: #0F172A; margin-bottom: 10px; }
+.quiz-q { font-size: 14.5px; font-weight: 700; margin-bottom: 10px; }
+.quiz-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.quiz-btn {
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 9px 15px;
+  border-radius: 9px;
+  border: 1.5px solid #93C5FD;
+  background: #FFFFFF;
+  color: #1E3A8A;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.quiz-btn:hover { background: #1D4ED8; color: #FFFFFF; border-color: #1D4ED8; }
+.quiz-result {
+  margin-top: 12px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: none;
+}
+.quiz-reset {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Badges & Tool cards */
+.badge-free {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  padding: 2px 8px; border-radius: 999px;
+  background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0;
+}
+.badge-paid {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  padding: 2px 8px; border-radius: 999px;
+  background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1;
+}
+.tool-card {
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #FFFFFF;
+}
+.tool-top {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 6px;
+}
+.tool-name { font-weight: 700; font-size: 15.5px; color: #0F172A; }
+.tool-link { font-size: 12.5px; }
+.tool-card ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
+.tool-card li { margin-bottom: 4px; }
+
+/* Safety cards */
+.safety-card {
+  border: 1px solid var(--border-soft);
+  border-top: 3px solid var(--primary);
+  border-radius: 12px;
+  padding: 15px 16px;
+  background: #FFFFFF;
+  font-size: 13.6px;
+}
+.safety-card.warn-top { border-top-color: var(--warn); }
+.safety-card.danger-top { border-top-color: var(--danger); }
+.safety-head {
+  font-weight: 700;
+  font-size: 14.5px;
+  margin-bottom: 6px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  color: #0F172A;
+}
+.safety-num {
+  background: #0F172A; color: #FFFFFF;
+  width: 22px; height: 22px; border-radius: 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; flex-shrink: 0; margin-top: 2px;
+}
+
+/* Interactive Worksheet */
+.worksheet {
+  border: 2px solid #1E293B;
+  border-radius: 14px;
+  padding: 20px 22px;
+  background: #FFFFFF;
+  margin-top: 16px;
+}
+.ws-title {
+  font-weight: 700; font-size: 17px;
+  padding-bottom: 10px; margin-bottom: 14px;
+  border-bottom: 1.5px solid #E2E8F0;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.ws-field { margin-bottom: 14px; }
+.ws-field label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 5px; }
+.ws-input, .ws-textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 14px;
+  padding: 9px 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  background: #F8FAFC;
+  color: var(--ink);
+}
+.ws-textarea { min-height: 62px; resize: vertical; }
+.ws-checks { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13.5px; }
+.ws-checks label { font-weight: 400; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.ws-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.btn-primary {
+  font-family: inherit; font-size: 13.5px; font-weight: 700;
+  padding: 9px 16px; border-radius: 8px; border: none;
+  background: var(--primary); color: #FFFFFF; cursor: pointer;
+}
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline {
+  font-family: inherit; font-size: 13.5px; font-weight: 700;
+  padding: 9px 16px; border-radius: 8px;
+  border: 1.5px solid var(--border); background: #FFFFFF; color: var(--ink); cursor: pointer;
+}
+.btn-outline:hover { background: #F1F5F9; }
+
+footer {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+  padding-top: 10px;
+}
+
+@media (max-width: 760px) {
+  .topbar { padding: 8px 12px; }
+  .topbar-inner { gap: 6px; }
+  .nav-links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    width: 100%;
+    padding-bottom: 2px;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { flex-shrink: 0; }
+  .hero-points, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .ba-row { grid-template-columns: 1fr; }
+  .ba-arrow { transform: rotate(90deg); }
+  .wrap { padding: 14px 12px 56px; }
+  .section { padding: 18px 14px; scroll-margin-top: 96px; }
+  .hero { padding: 20px 16px; }
+  .hero h1 { font-size: 21px; }
+  .sec-title { font-size: 19px; }
+  .diagram-card { padding: 12px 10px; }
+  .svg-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .svg-scroll svg {
+    min-width: 660px;
+  }
+  .mobile-scroll-hint { display: inline-block; }
+}
+@media print {
+  .topbar, .progress-track, .copy-btn, .quiz-box, .ws-actions, .hero-ctas, .mobile-scroll-hint { display: none !important; }
+  .print-only { display: block !important; }
+  body { background: #FFFFFF !important; color: #000000 !important; font-size: 10pt; }
+  .wrap { max-width: 100%; padding: 0; }
+  .hero { background: #FFFFFF !important; color: #000000 !important; border: 2px solid #000000; box-shadow: none; }
+  .hero h1, .hero-sub, .hero-meta, .hero-pt, .hero-pt strong { color: #000000 !important; }
+  .hero-badge { color: #000000 !important; background: #FFFFFF !important; border: 1px solid #333333; }
+  .hero-pt { border-color: #333333 !important; background: #FFFFFF !important; }
+  .section { box-shadow: none; border: none; padding: 0; margin-bottom: 18px; }
+  table { min-width: 0 !important; font-size: 9pt; }
+  .svg-scroll { overflow: visible !important; }
+  .svg-scroll svg { min-width: 0 !important; width: 100% !important; }
+  .ws-input, .ws-textarea { background: #FFFFFF !important; color: #000000 !important; border-color: #333333 !important; }
+  .ws-textarea { min-height: 92px; }
+  .ws-input::placeholder, .ws-textarea::placeholder { color: transparent !important; }
+  .ws-field.has-val .ws-input, .ws-field.has-val .ws-textarea { display: none !important; }
+  .ws-field.has-val .print-value {
+    display: block !important;
+    white-space: pre-wrap;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 10pt;
+    min-height: 44px;
+  }
+  .diagram-card, .tip-card, .idea-card, .tool-card, .safety-card, .worksheet, .column-box, .callout { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+
+<nav class="topbar" aria-label="目次ナビゲーション">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">図解：手を動かすAI 実践ガイド</a>
+    <div class="nav-links">
+      <a href="#intro">はじめに</a>
+      <a href="#ch1">1. 実例</a>
+      <a href="#ch2">2. 背景フォルダ</a>
+      <a href="#ch3">3. コツ5選</a>
+      <a href="#ch4">4. 活用例</a>
+      <a href="#ch5">5. ツール比較</a>
+      <a href="#ch6">6. 安全6箇条</a>
+      <a href="#outro">準備シート</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">非エンジニア向け・図解ガイド（2026年12月版）</div>
+  <h1>非エンジニアのための「手を動かすAI」実践ガイド</h1>
+  <p class="hero-sub">無料チャットの一歩先へ — 調査・資料づくり・個別最適化をAIと進める方法</p>
+  <div class="hero-points">
+    <div class="hero-pt">
+      <strong>黒い画面は原則いりません</strong>
+      アプリやブラウザから、日本語でやり取りする進め方だけでまとめています。
+    </div>
+    <div class="hero-pt">
+      <strong>図を見るだけで全体がわかる</strong>
+      無料チャットとの違いから安全ルールまで、14枚の図解と画面イメージで整理しました。
+    </div>
+    <div class="hero-pt">
+      <strong>読んだあとにすぐ試せる</strong>
+      10秒ツール診断、コピペできる一言集、一緒に画面を見ながら使う準備シート付き。
+    </div>
+  </div>
+  <div class="hero-meta">
+    <div>
+      <span style="margin-right:14px;">読了目安：約10分（図だけなら3分）</span>
+      <span>対象：無料チャット経験者〜企画・事務・教育・管理の現場</span>
+    </div>
+    <div class="hero-ctas">
+      <a class="hero-cta primary" href="#toolFinder">まず10秒ツール診断を試す ↓</a>
+      <a class="hero-cta" href="#outro">準備シートへ進む ↓</a>
+    </div>
+  </div>
+</header>
+
+<!-- INTRO -->
+<section class="section" id="intro">
+  <span class="sec-kicker">はじめに</span>
+  <h2 class="sec-title">「質問するAI」から「隣で一緒に手を動かすAI」へ</h2>
+  <p class="sec-lead">「無料チャットを使ってみたけれど、毎回前提を説明し直すのが面倒で、結局コピペしてWordに貼り直す手作業ばかり残る…」——そんな壁を越えるのが、机の隣で資料づくりや裏取りまで進めてくれる「エージェント型AI」です。</p>
+
+  <div class="diagram-card">
+    <div class="diagram-cap"><span>図1：これまでの無料チャットAIと「手を動かすAI」の決定的な違い</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">全体像</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 820 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="無料チャットAIとエージェント型AIの比較図">
+      <!-- Left: Free Chat -->
+      <rect x="8" y="8" width="382" height="218" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+      <rect x="8" y="8" width="382" height="38" rx="14" fill="#E2E8F0"/>
+      <text x="199" y="32" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">これまでの無料チャットAI（相談窓口）</text>
+
+      <rect x="30" y="68" width="106" height="54" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+      <text x="83" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">あなた</text>
+      <text x="83" y="110" text-anchor="middle" font-size="11" fill="#64748B">毎回説明＆コピペ</text>
+
+      <rect x="262" y="68" width="106" height="54" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+      <text x="315" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">チャットAI</text>
+      <text x="315" y="110" text-anchor="middle" font-size="11" fill="#64748B">1回ずつ文章回答</text>
+
+      <line x1="138" y1="84" x2="254" y2="84" stroke="#64748B" stroke-width="2"/>
+      <polygon points="260,84 250,79 250,89" fill="#64748B"/>
+      <text x="199" y="77" text-anchor="middle" font-size="11" fill="#475569">背景を毎回入力</text>
+
+      <line x1="260" y1="106" x2="144" y2="106" stroke="#64748B" stroke-width="2" stroke-dasharray="5,3"/>
+      <polygon points="138,106 148,101 148,111" fill="#64748B"/>
+      <text x="199" y="123" text-anchor="middle" font-size="11" fill="#475569">文章が返るだけ</text>
+
+      <rect x="30" y="146" width="338" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+      <text x="199" y="170" text-anchor="middle" font-size="12" fill="#475569">・複数サイトの調べ比べや裏取り</text>
+      <text x="199" y="188" text-anchor="middle" font-size="12" fill="#475569">・Word / スライド / 印刷PDFへの仕上げ</text>
+      <text x="199" y="203" text-anchor="middle" font-size="11.5" font-weight="700" fill="#DC2626">→ 結局、人間が手作業でコピペして整形</text>
+
+      <!-- Right: Agent AI -->
+      <rect x="420" y="8" width="392" height="218" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+      <rect x="420" y="8" width="392" height="38" rx="14" fill="#1D4ED8"/>
+      <text x="616" y="32" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">エージェント型AI（隣で手を動かす相棒）</text>
+
+      <rect x="442" y="64" width="112" height="54" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>
+      <text x="498" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">あなた</text>
+      <text x="498" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">方針・判断・確認</text>
+
+      <rect x="678" y="64" width="112" height="54" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>
+      <text x="734" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">エージェントAI</text>
+      <text x="734" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">調査・作成・点検</text>
+
+      <line x1="556" y1="91" x2="670" y2="91" stroke="#1D4ED8" stroke-width="2.2"/>
+      <polygon points="676,91 666,86 666,96" fill="#1D4ED8"/>
+      <text x="616" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">目的と制約を伝える</text>
+
+      <!-- Shared Folder -->
+      <rect x="456" y="138" width="320" height="72" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+      <rect x="456" y="138" width="320" height="24" rx="10" fill="#ECFDF5"/>
+      <text x="616" y="155" text-anchor="middle" font-size="12.5" font-weight="700" fill="#047857">共通の作業机：背景資料フォルダ</text>
+      <text x="616" y="178" text-anchor="middle" font-size="11.5" fill="#1E293B">① 複数ファイルをまとめて読み比べ</text>
+      <text x="616" y="197" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">② 完成ファイル生成 → 点検・改善まで連続実行</text>
+
+      <line x1="498" y1="118" x2="498" y2="136" stroke="#059669" stroke-width="2"/>
+      <line x1="734" y1="118" x2="734" y2="136" stroke="#059669" stroke-width="2"/>
+    </svg>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>最初に解消しておきたい安心ポイント：「HTMLファイル」は勝手にネット公開されません</strong><br>
+    このガイドでは「Web形式（HTML）で資料を作る」話がよく出てきますが、HTMLとは<strong>自分のパソコンの中でダブルクリックして Chrome や Edge で見られるだけのファイル</strong>です。作っただけで世界中の人に見られるわけではないので、社内マニュアルやチラシ原稿にも安心して使えます。（※ただし仕組み上プログラムも動かせるため、見知らぬ第三者からもらったHTMLファイルは開かないようにします）
+  </div>
+</section>
+
+<!-- CH 1 -->
+<section class="section" id="ch1">
+  <span class="sec-kicker">第1章：実例でイメージを掴む</span>
+  <h2 class="sec-title">AIと手を動かすと、仕事はどう進むのか？（匿名ケーススタディ）</h2>
+  <p class="sec-lead">ある公開資料アーカイブ（Webページ＋印刷用PDF冊子）の制作実例をもとに、「人間がやったこと」と「AIに任せたこと」を分解してみます。</p>
+
+  <div class="grid-2">
+    <div class="mini-card">
+      <h4>お題と手作業の壁</h4>
+      <p>公的機関のバックナンバー、学術データベース、特許、学会記録などに数十年分散らばった<strong>200件超の記録</strong>を調査。同姓同名の除外や番号チェック、一般向け翻訳まで手作業でやると<strong>数日〜数週間</strong>かかる規模でした。</p>
+    </div>
+    <div class="mini-card" style="background:var(--accent-soft);border-color:#A7F3D0;">
+      <h4 style="color:#065F46;">エージェント型AIとの協働結果</h4>
+      <p style="color:#064E3B;">人間が書いたプログラムは<strong>0行</strong>。方針決定・節目での判断・最終確認に集中し、同時進行の調査・番号ズレの発見・HTML/印刷PDF生成・リンク点検をAIと分担して、<strong>数時間〜1日規模</strong>で配布物を完成できました。</p>
+    </div>
+  </div>
+
+  <div class="diagram-card">
+    <div class="diagram-cap"><span>図2：人間（ディレクター）とAI（実務アシスタント）の4ステップ・バトンリレー</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">進め方</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 820 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4ステップの人間とAIの役割分担図">
+      <!-- Lane labels -->
+      <rect x="8" y="38" width="94" height="72" rx="10" fill="#1D4ED8"/>
+      <text x="55" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">人間</text>
+      <text x="55" y="88" text-anchor="middle" font-size="10.5" fill="#DBEAFE">ディレクター</text>
+
+      <rect x="8" y="126" width="94" height="76" rx="10" fill="#059669"/>
+      <text x="55" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">AI</text>
+      <text x="55" y="178" text-anchor="middle" font-size="10.5" fill="#D1FAE5">実務アシスタント</text>
+
+      <!-- Step headers -->
+      <rect x="116" y="6" width="160" height="24" rx="12" fill="#0F172A"/>
+      <text x="196" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">STEP 1：設計</text>
+      <rect x="292" y="6" width="160" height="24" rx="12" fill="#0F172A"/>
+      <text x="372" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">STEP 2：調査・裏取り</text>
+      <rect x="468" y="6" width="160" height="24" rx="12" fill="#0F172A"/>
+      <text x="548" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">STEP 3：制作</text>
+      <rect x="644" y="6" width="166" height="24" rx="12" fill="#0F172A"/>
+      <text x="727" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">STEP 4：仕上げ検証</text>
+
+      <!-- Human lane boxes -->
+      <rect x="116" y="38" width="160" height="72" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="196" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">目的・読者・NG方針</text>
+      <text x="196" y="79" text-anchor="middle" font-size="11" fill="#334155">誰に・どんなトーンで</text>
+      <text x="196" y="95" text-anchor="middle" font-size="11" fill="#334155">届けるかを決める</text>
+
+      <rect x="292" y="38" width="160" height="72" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="372" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">優先順位とジャッジ</text>
+      <text x="372" y="79" text-anchor="middle" font-size="11" fill="#334155">怪しい情報や採否を</text>
+      <text x="372" y="95" text-anchor="middle" font-size="11" fill="#334155">節目で判断する</text>
+
+      <rect x="468" y="38" width="160" height="72" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="548" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">分かりやすさ確認</text>
+      <text x="548" y="79" text-anchor="middle" font-size="11" fill="#334155">構成や表現を見て</text>
+      <text x="548" y="95" text-anchor="middle" font-size="11" fill="#334155">修正の方向を伝える</text>
+
+      <rect x="644" y="38" width="166" height="72" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="727" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">最終の目視チェック</text>
+      <text x="727" y="79" text-anchor="middle" font-size="11" fill="#334155">重要な出典・数字と</text>
+      <text x="727" y="95" text-anchor="middle" font-size="11" fill="#334155">見た目を自分の目で確認</text>
+
+      <!-- AI lane boxes -->
+      <rect x="116" y="126" width="160" height="76" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.4"/>
+      <text x="196" y="149" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065F46">逆質問で仕様整理</text>
+      <text x="196" y="167" text-anchor="middle" font-size="11" fill="#334155">足りない前提を聞き、</text>
+      <text x="196" y="183" text-anchor="middle" font-size="11" fill="#334155">構成案とルールを作成</text>
+
+      <rect x="292" y="126" width="160" height="76" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.4"/>
+      <text x="372" y="149" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065F46">並行調査＆誤り発見</text>
+      <text x="372" y="167" text-anchor="middle" font-size="11" fill="#334155">複数ソース照合、別人</text>
+      <text x="372" y="183" text-anchor="middle" font-size="11" fill="#334155">除外・番号ズレも発見</text>
+
+      <rect x="468" y="126" width="160" height="76" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.4"/>
+      <text x="548" y="149" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065F46">Web＆PDFを自動生成</text>
+      <text x="548" y="167" text-anchor="middle" font-size="11" fill="#334155">平易な解説・図解・</text>
+      <text x="548" y="183" text-anchor="middle" font-size="11" fill="#334155">印刷レイアウトまで作成</text>
+
+      <rect x="644" y="126" width="166" height="76" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.4"/>
+      <text x="727" y="149" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065F46">リンク＆別視点レビュー</text>
+      <text x="727" y="167" text-anchor="middle" font-size="11" fill="#334155">全URL確認・矛盾点検・</text>
+      <text x="727" y="183" text-anchor="middle" font-size="11" fill="#334155">別人格ダメ出しを反復</text>
+
+      <!-- Connecting arrows -->
+      <line x1="278" y1="164" x2="288" y2="164" stroke="#059669" stroke-width="2"/>
+      <line x1="454" y1="164" x2="464" y2="164" stroke="#059669" stroke-width="2"/>
+      <line x1="630" y1="164" x2="640" y2="164" stroke="#059669" stroke-width="2"/>
+      <line x1="196" y1="110" x2="196" y2="124" stroke="#64748B" stroke-width="1.6" stroke-dasharray="3,2"/>
+      <line x1="372" y1="110" x2="372" y2="124" stroke="#64748B" stroke-width="1.6" stroke-dasharray="3,2"/>
+      <line x1="548" y1="110" x2="548" y2="124" stroke="#64748B" stroke-width="1.6" stroke-dasharray="3,2"/>
+      <line x1="727" y1="110" x2="727" y2="124" stroke="#64748B" stroke-width="1.6" stroke-dasharray="3,2"/>
+    </svg>
+    </div>
+  </div>
+
+  <div class="diagram-card" style="background:#F0FDF4;border-color:#A7F3D0;">
+    <div class="diagram-cap"><span style="color:#065F46;">図3：この実例を「普段のあなたの仕事」に置き換えると？</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag" style="background:#D1FAE5;color:#065F46;">そのまま応用</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 820 144" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="公開アーカイブ事例から普段のビジネス業務への置き換え図">
+      <!-- Row 1 -->
+      <rect x="10" y="8" width="335" height="36" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+      <text x="177" y="31" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">散らばった公的データベース・論文</text>
+      <line x1="355" y1="26" x2="405" y2="26" stroke="#059669" stroke-width="2.5"/>
+      <polygon points="412,26 400,20 400,32" fill="#059669"/>
+      <rect x="420" y="8" width="390" height="36" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+      <text x="615" y="31" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">社内に散らばった議事録・見積PDF・マニュアル</text>
+
+      <!-- Row 2 -->
+      <rect x="10" y="54" width="335" height="36" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+      <text x="177" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">同姓同名の除外・番号ズレの訂正</text>
+      <line x1="355" y1="72" x2="405" y2="72" stroke="#059669" stroke-width="2.5"/>
+      <polygon points="412,72 400,66 400,78" fill="#059669"/>
+      <rect x="420" y="54" width="390" height="36" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+      <text x="615" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">古い情報の除外・前提条件を揃えた正確な比較表</text>
+
+      <!-- Row 3 -->
+      <rect x="10" y="100" width="335" height="36" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+      <text x="177" y="123" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">誰でも読めるWebページ＋印刷用PDF</text>
+      <line x1="355" y1="118" x2="405" y2="118" stroke="#059669" stroke-width="2.5"/>
+      <polygon points="412,118 400,112 400,124" fill="#059669"/>
+      <rect x="420" y="100" width="390" height="36" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+      <text x="615" y="123" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">役員向けスライド・新人研修ガイド・個別問題集</text>
+    </svg>
+    </div>
+  </div>
+</section>
+
+<!-- CH 2 -->
+<section class="section" id="ch2">
+  <span class="sec-kicker">第2章：いちばん効く基本ワザ</span>
+  <h2 class="sec-title">最重要メソッド「背景資料フォルダ（文脈フォルダ）」を育てよう</h2>
+  <p class="sec-lead">特定の相手や業務でAIの精度を劇的に上げる秘訣は、長い指示文を書くことではなく「関係資料コピーを1つのフォルダにためて、丸ごと読ませること」です。</p>
+
+  <div class="callout green">
+    <strong>安心ポイント</strong>：フォルダに入れるのは<strong>必ず「作業用のコピー」だけ</strong>にします。パソコンの原本フォルダは触らせないので、万が一AIが意図せず書き換えても原本は100%無事です。
+  </div>
+
+  <!-- UI Mockup SVG -->
+  <div class="diagram-card">
+    <div class="diagram-cap"><span>図4：「黒い画面じゃない！」実際のアプリ画面イメージ</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">画面イメージ</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 820 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="背景資料フォルダとチャット画面が並んだデスクトップアプリのイメージ図">
+      <!-- Outer App Window -->
+      <rect x="10" y="8" width="800" height="262" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8"/>
+      <!-- Window title bar -->
+      <rect x="10" y="8" width="800" height="30" rx="12" fill="#E2E8F0"/>
+      <circle cx="30" cy="23" r="5" fill="#EF4444"/>
+      <circle cx="48" cy="23" r="5" fill="#F59E0B"/>
+      <circle cx="66" cy="23" r="5" fill="#10B981"/>
+      <text x="410" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">AIデスクトップアプリ（普通のマウス＆日本語チャット操作）</text>
+
+      <!-- Left sidebar: Context Folder -->
+      <rect x="22" y="48" width="262" height="210" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <rect x="22" y="48" width="262" height="28" rx="8" fill="#EFF6FF"/>
+      <text x="34" y="67" font-size="12" font-weight="700" fill="#1D4ED8">開いている作業フォルダ（コピー）</text>
+      <text x="34" y="96" font-size="12" font-weight="700" fill="#0F172A">▸ Aさん_学習サポート/</text>
+      <rect x="34" y="106" width="238" height="28" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="44" y="124" font-size="11.5" fill="#1E293B">00_プロフィール特性.txt</text>
+      <rect x="34" y="140" width="238" height="28" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="44" y="158" font-size="11.5" fill="#1E293B">01_過去の回答とミス傾向.docx</text>
+      <rect x="34" y="174" width="238" height="28" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="44" y="192" font-size="11.5" fill="#1E293B">02_定期テスト結果.xlsx</text>
+      <rect x="34" y="208" width="238" height="36" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+      <text x="44" y="224" font-size="11" font-weight="700" fill="#065F46">03_Aさん専用_15分問題集.html</text>
+      <text x="44" y="238" font-size="10" fill="#047857">← AIがこのフォルダに新規作成！</text>
+
+      <!-- Right panel: Chat -->
+      <rect x="298" y="48" width="500" height="210" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <!-- User bubble -->
+      <rect x="322" y="60" width="462" height="44" rx="10" fill="#EFF6FF" stroke="#93C5FD"/>
+      <text x="336" y="78" font-size="11.5" font-weight="700" fill="#1E3A8A">あなた（日本語で短く頼むだけ）</text>
+      <text x="336" y="95" font-size="10.8" fill="#1E293B">「このフォルダを読んで、Aさんの苦手な文章題に特化した15分問題集を作って」</text>
+
+      <!-- AI bubble -->
+      <rect x="312" y="114" width="450" height="94" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="326" y="133" font-size="11.5" font-weight="700" fill="#059669">AIアシスタント（フォルダ内3ファイルを自動で読み比べ）</text>
+      <text x="326" y="152" font-size="11.2" fill="#334155">・過去の回答から「立式」と「符号ミス」の傾向を特定しました。</text>
+      <text x="326" y="170" font-size="11.2" fill="#334155">・好きな「野球」の例え話を取り入れた10問と解説を作成し、</text>
+      <text x="326" y="188" font-size="11.2" font-weight="700" fill="#065F46">　03_Aさん専用_15分問題集.html として保存しました！</text>
+
+      <!-- Input bar -->
+      <rect x="312" y="218" width="472" height="28" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+      <text x="326" y="236" font-size="11" fill="#475569">日本語でメッセージを入力…（例：「問3だけ少し易しく直して」）</text>
+    </svg>
+    </div>
+  </div>
+
+  <h3>職種別・最初に作る「背景資料フォルダ」3ファイル例</h3>
+  <div class="grid-3">
+    <div class="mini-card">
+      <h4>企画・営業：<code>X社_提案準備/</code></h4>
+      <p>・<code>00_顧客課題メモ.txt</code>（メモ帳）<br>・<code>01_過去商談議事録.docx</code><br>・<code>02_自社料金表.csv</code>（シンプルな表）</p>
+    </div>
+    <div class="mini-card">
+      <h4>管理職・事務：<code>課内定例_フォロー/</code></h4>
+      <p>・<code>00_チーム方針と課題.txt</code><br>・<code>01_直近3週の週報.docx</code><br>・<code>02_よくある質問メモ.txt</code></p>
+    </div>
+    <div class="mini-card">
+      <h4>教育・個別指導：<code>Aさん_学習サポート/</code></h4>
+      <p>・<code>00_プロフィール特性.txt</code><br>・<code>01_過去の回答とミス傾向.docx</code><br>・<code>02_定期テスト結果.xlsx</code></p>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="mini-card">
+      <h4>1. 長い指示文がいらない</h4>
+      <p>前提がファイルにあるため、「このフォルダを読んで〇〇を作って」の一言で的確に動きます。</p>
+    </div>
+    <div class="mini-card">
+      <h4>2. 使うほど精度が「育つ」</h4>
+      <p>実践後の反応や結果をフォルダに足すほど、次回の提案が相手にフィットします。</p>
+    </div>
+    <div class="mini-card">
+      <h4>3. ツールを替えても資産が残る</h4>
+      <p>手元に資料が残るため、将来もっと良いAIに乗り換えてもフォルダごと引き継げます。</p>
+    </div>
+  </div>
+
+  <!-- Growing Cycle SVG -->
+  <div class="diagram-card">
+    <div class="diagram-cap"><span>図5：使うほど賢くなる「育つフォルダ」4ステップ循環サイクル</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">継続活用</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 820 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="背景資料フォルダの4ステップ循環サイクル図">
+      <rect x="10" y="14" width="174" height="62" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+      <text x="97" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1D4ED8">① 入れる</text>
+      <text x="97" y="59" text-anchor="middle" font-size="11.5" fill="#1E293B">手元資料のコピーを置く</text>
+
+      <line x1="186" y1="45" x2="216" y2="45" stroke="#1D4ED8" stroke-width="2"/>
+      <polygon points="222,45 212,40 212,50" fill="#1D4ED8"/>
+
+      <rect x="224" y="14" width="174" height="62" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+      <text x="311" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1D4ED8">② 作る</text>
+      <text x="311" y="59" text-anchor="middle" font-size="11.5" fill="#1E293B">AIが読み合わせて生成</text>
+
+      <line x1="400" y1="45" x2="430" y2="45" stroke="#059669" stroke-width="2"/>
+      <polygon points="436,45 426,40 426,50" fill="#059669"/>
+
+      <rect x="438" y="14" width="174" height="62" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+      <text x="525" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#059669">③ 使う</text>
+      <text x="525" y="59" text-anchor="middle" font-size="11.5" fill="#1E293B">商談・指導の現場で実践</text>
+
+      <line x1="614" y1="45" x2="644" y2="45" stroke="#059669" stroke-width="2"/>
+      <polygon points="650,45 640,40 640,50" fill="#059669"/>
+
+      <rect x="652" y="14" width="158" height="62" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+      <text x="731" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#059669">④ 足す</text>
+      <text x="731" y="59" text-anchor="middle" font-size="11.5" fill="#1E293B">反応や結果をメモ追記</text>
+
+      <path d="M 731 78 L 731 110 L 97 110 L 97 82" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="6,4"/>
+      <polygon points="97,77 92,86 102,86" fill="#059669"/>
+      <rect x="290" y="96" width="240" height="24" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="1.4"/>
+      <text x="410" y="112" text-anchor="middle" font-size="11.8" font-weight="700" fill="#047857">繰り返すほどAIが相手を理解する！</text>
+    </svg>
+    </div>
+  </div>
+
+  <h3>フォルダを破綻させない「3つの実務ルール」</h3>
+  <!-- OK vs NG Folder SVG -->
+  <div class="diagram-card">
+    <div class="diagram-cap"><span>図6：うまくいくフォルダ（OK） vs 精度が落ちるフォルダ（NG）</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">失敗回避</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 820 184" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="良い背景資料フォルダと悪いフォルダの比較図">
+      <!-- OK Box -->
+      <rect x="10" y="8" width="390" height="168" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+      <rect x="10" y="8" width="390" height="34" rx="12" fill="#059669"/>
+      <text x="205" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">◎ うまくいくフォルダ（3つのコツ）</text>
+      <text x="26" y="66" font-size="12" font-weight="700" fill="#065F46">1. 最新版・必要な数個〜10数ファイルに絞る</text>
+      <text x="26" y="84" font-size="11.2" fill="#1E293B">　（例：X社_提案案件 / Aさん_学習サポート）</text>
+      <text x="26" y="110" font-size="11.6" font-weight="700" fill="#065F46">2. 文字が読める形式（メモ帳.txt / 表.csv / 簡潔なWord）</text>
+      <text x="26" y="128" font-size="11.2" fill="#1E293B">　重いPDFは最初にAIへ要点メモに書き出させる</text>
+      <text x="26" y="154" font-size="11.6" font-weight="700" fill="#065F46">3. 増えたら「00_全体のまとめ_第2版.txt」に別名圧縮</text>
+
+      <!-- NG Box -->
+      <rect x="420" y="8" width="390" height="168" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+      <rect x="420" y="8" width="390" height="34" rx="12" fill="#DC2626"/>
+      <text x="615" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">× 失敗しやすいフォルダ</text>
+      <text x="436" y="66" font-size="12" font-weight="700" fill="#991B1B">1. 過去3年分のボツ案・旧版まで何百個も放置</text>
+      <text x="436" y="84" font-size="11.2" fill="#1E293B">　→ AIが古い数字を拾ったり大事な記述を見落とす</text>
+      <text x="436" y="110" font-size="12" font-weight="700" fill="#991B1B">2. スキャン画像PDFや結合セルだらけのExcel</text>
+      <text x="436" y="128" font-size="11.2" fill="#1E293B">　→ 読み精度が落ち、利用上限を一気に消費</text>
+      <text x="436" y="154" font-size="12" font-weight="700" fill="#991B1B">3. まとめファイルを直接上書き→細部が消える</text>
+    </svg>
+    </div>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);">※Word / Excel / PowerPoint を直接編集したい場合のツール選びは、第4章・第5章で詳しく解説します。パソコンにアプリを入れられない場合も、ブラウザ型ツールへ資料コピー2〜3個をまとめてドラッグ＆ドロップすれば同じ効果が出ます。</p>
+</section>
+
+<!-- CH 3 -->
+<section class="section" id="ch3">
+  <span class="sec-kicker">第3章：全ツール共通の勘所</span>
+  <h2 class="sec-title">どのツールでも効く「進め方のコツ」5選</h2>
+  <p class="sec-lead">ツール選び以上に仕上がりを左右するのが頼み方と段取りです。「一発で完璧を出そうとしない」だけで、成果物の質が劇的に変わります。</p>
+
+  <!-- Process Comparison SVG -->
+  <div class="diagram-card">
+    <div class="diagram-cap"><span>図7：一発丸投げ（失敗パターン） vs 段階＆チャット切替（成功パターン）</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">段取り図解</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 820 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一発丸投げと段階作成のプロセス比較図">
+      <!-- Bad route -->
+      <rect x="8" y="8" width="804" height="62" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.4"/>
+      <rect x="20" y="23" width="96" height="32" rx="8" fill="#DC2626"/>
+      <text x="68" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">ありがちNG</text>
+      <rect x="132" y="19" width="185" height="40" rx="8" fill="#FFFFFF" stroke="#FCA5A5"/>
+      <text x="224" y="43" text-anchor="middle" font-size="11.8" fill="#1E293B">いきなり「完璧な資料作って」</text>
+      <text x="334" y="44" text-anchor="middle" font-size="16" font-weight="700" fill="#DC2626">→</text>
+      <rect x="352" y="19" width="210" height="40" rx="8" fill="#FFFFFF" stroke="#FCA5A5"/>
+      <text x="457" y="43" text-anchor="middle" font-size="11.8" fill="#1E293B">同じ会話で30往復修正する</text>
+      <text x="579" y="44" text-anchor="middle" font-size="16" font-weight="700" fill="#DC2626">→</text>
+      <rect x="596" y="19" width="204" height="40" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
+      <text x="698" y="37" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991B1B">前提ズレ＆過去のボツ案で</text>
+      <text x="698" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991B1B">AIの頭が混乱・身内びいき</text>
+
+      <!-- Good route -->
+      <rect x="8" y="84" width="804" height="106" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+      <rect x="20" y="108" width="96" height="58" rx="8" fill="#1D4ED8"/>
+      <text x="68" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">おすすめ</text>
+      <text x="68" y="150" text-anchor="middle" font-size="11" fill="#DBEAFE">成功ルート</text>
+
+      <rect x="132" y="98" width="146" height="78" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+      <text x="205" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">① まず逆質問</text>
+      <text x="205" y="137" text-anchor="middle" font-size="10.8" fill="#334155">目的・読者・見本</text>
+      <text x="205" y="153" text-anchor="middle" font-size="10.8" fill="#334155">を会話で固める</text>
+      <text x="205" y="169" text-anchor="middle" font-size="10" fill="#64748B">（コツ1・コツ5）</text>
+
+      <text x="290" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#1D4ED8">→</text>
+
+      <rect x="302" y="98" width="152" height="78" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+      <text x="378" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">② 目次→下書き</text>
+      <text x="378" y="137" text-anchor="middle" font-size="10.8" fill="#334155">ファイル保存したら</text>
+      <text x="378" y="153" text-anchor="middle" font-size="10.8" font-weight="700" fill="#059669">新しいチャットへ切替</text>
+      <text x="378" y="169" text-anchor="middle" font-size="10" fill="#64748B">（コツ2）</text>
+
+      <text x="466" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#1D4ED8">→</text>
+
+      <rect x="478" y="98" width="150" height="78" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+      <text x="553" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">③ 出典＆点検</text>
+      <text x="553" y="137" text-anchor="middle" font-size="10.8" fill="#334155">公式URLと数字の</text>
+      <text x="553" y="153" text-anchor="middle" font-size="10.8" fill="#334155">矛盾を自己チェック</text>
+      <text x="553" y="169" text-anchor="middle" font-size="10" fill="#64748B">（コツ3）</text>
+
+      <text x="640" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#059669">→</text>
+
+      <rect x="652" y="98" width="148" height="78" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+      <text x="726" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065F46">④ 別チャット審査</text>
+      <text x="726" y="137" text-anchor="middle" font-size="10.8" fill="#064E3B">前提3行メモを添え</text>
+      <text x="726" y="153" text-anchor="middle" font-size="10.8" font-weight="700" fill="#065F46">別視点でダメ出し</text>
+      <text x="726" y="169" text-anchor="middle" font-size="10" fill="#047857">（コツ4）</text>
+    </svg>
+    </div>
+  </div>
+
+  <div class="tip-grid">
+    <div class="tip-card">
+      <div class="tip-head"><span class="tip-num">コツ1</span>いきなり作らせず「まず質問して（要件整理）」から始める</div>
+      <p style="margin:0;font-size:14px;">丸投げするとAIが足りない前提を勝手に補ってズレた資料になります。最初に逆質問してもらうだけで方向性がピタリと合います。</p>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのまま使える一言</span><button type="button" class="copy-btn" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">いきなり作り始めないでください。まず、誰に・何を・どのくらいの分量で届けるべきか、判断に必要な質問を私に1つずつ聞いてください。方針が揃ってから作成に入りましょう。</div>
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-head"><span class="tip-num">コツ2</span>「目次 → 下書き → 仕上げ」と刻み、工程ごとにチャットをリセットして頭をスッキリ保つ</div>
+      <p style="margin:0;font-size:14px;">工程が1つ終わってファイルに保存できたら、<strong>新しいチャットを開いて「このファイルの続きを進めて」</strong>と渡すと、過去のボツ案に引きずられず頭がスッキリ保てます。</p>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのまま使える一言</span><button type="button" class="copy-btn" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">まず全体の目次案（見出しと各章で伝える要点）だけ作ってください。本文はまだ書かなくて大丈夫です。</div>
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-head"><span class="tip-num">コツ3</span>公式情報（一次ソース）の確認と、リンク・数字の点検をセットにする</div>
+      <p style="margin:0;font-size:14px;">AIはもっともらしい作り話や架空URLを混ぜることがあります。※サイト側の制限でAIが開けない場合や確認したフリをする場合もあるため、外に出す重要なURLと金額は最後に必ず人間が確認します。</p>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのまま使える一言</span><button type="button" class="copy-btn" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">必ず公式サイトなど大元の情報源のURLを添えてください。確認できなかった点は推測で書かず「未確認」と明記し、最後にURLのリンク切れや数字・日付の矛盾がないか点検してください。</div>
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-head"><span class="tip-num">コツ4</span>仕上げは別チャットに渡し、“他人目線”で遠慮なくダメ出しさせる</div>
+      <p style="margin:0;font-size:14px;">同じ会話の続きだとAIが直前の自作文章をかばう「身内びいき」が起きやすくなります。必ず新しいチャットを開き、「誰向け・目的・外せない制約」の3行メモ（または <code>00_全体のまとめ.txt</code>）と一緒に渡します。</p>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのまま使える一言（新しいチャットで／【 】内を書き換え）</span><button type="button" class="copy-btn" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">この資料は【対象・目的・制約】に向けて作ったものです。①この分野に詳しい専門家、②初めてこのテーマに触れる忙しい新入社員、の2人の立場から遠慮なくダメ出しし、改善案を出してください。</div>
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-head"><span class="tip-num">コツ5</span>良い見本（お手本ファイル）を1つ渡す</div>
+      <p style="margin:0;font-size:14px;">言葉で「スッキリ分かりやすく」と説明するより、以前好評だった資料を1つフォルダに入れて見せるほうが構成やトーンを正確に再現してくれます。</p>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのまま使える一言（ファイル名を書き換えて使用）</span><button type="button" class="copy-btn" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">フォルダ内の「お手本資料.docx」の構成と丁寧なトーンを参考にしながら、今回の内容で新しい資料を作ってください。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="column-box">
+    <div class="column-title">コラム：実はこのガイド自体も「コツ4」で作っています</div>
+    今ご覧になっているこのページも、①シニアエンジニア、②AI無料チャット経験者、③実務現場の編集者、という<strong>3つのAIレビュアーに別々の視点からダメ出しをさせ、本文・図解・スマホ/印刷の使い勝手まで繰り返し修正して仕上げています</strong>。専門用語の言い換えや安全面の穴も、その反復から見つかりました。
+  </div>
+</section>
+
+<!-- CH 4 -->
+<section class="section" id="ch4">
+  <span class="sec-kicker">第4章：仕事・学びでの活用アイデア</span>
+  <h2 class="sec-title">普段のOfficeファイルと繋がる！活用アイデア10選</h2>
+  <p class="sec-lead">「結局、上司や取引先には Word / Excel / パワポやPDFで渡したい」という現場のリアルに合わせて、出力の使い分けと定番アイデアをまとめました。</p>
+
+  <!-- Office Workflow SVG -->
+  <div class="diagram-card">
+    <div class="diagram-cap"><span>図8：普段の Office ファイルと AI の現実的なつなぎ方</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">出力の使い分け</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 840 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="普段のWordやExcelからAIを通して成果物を作る流れ図">
+      <!-- Input -->
+      <rect x="10" y="34" width="176" height="108" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+      <text x="98" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">手元の材料（コピー）</text>
+      <text x="98" y="80" text-anchor="middle" font-size="11.5" fill="#334155">メモ(.txt) / 表(.csv)</text>
+      <text x="98" y="99" text-anchor="middle" font-size="11.5" fill="#334155">Word / Excel / PDF</text>
+      <text x="98" y="122" text-anchor="middle" font-size="10.2" fill="#475569">※金額表は最後に目視突合</text>
+
+      <line x1="188" y1="88" x2="218" y2="88" stroke="#1D4ED8" stroke-width="2.2"/>
+      <polygon points="224,88 214,83 214,93" fill="#1D4ED8"/>
+
+      <!-- AI -->
+      <rect x="226" y="42" width="144" height="92" rx="12" fill="#1D4ED8"/>
+      <text x="298" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">エージェントAI</text>
+      <text x="298" y="97" text-anchor="middle" font-size="11" fill="#DBEAFE">整理・構成・生成</text>
+      <text x="298" y="114" text-anchor="middle" font-size="10.5" fill="#BFDBFE">形式を指定して保存</text>
+
+      <!-- Branch arrows -->
+      <path d="M 372 74 L 414 44" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+      <polygon points="418,42 408,42 413,50" fill="#1D4ED8"/>
+      <path d="M 372 102 L 414 132" fill="none" stroke="#059669" stroke-width="2"/>
+      <polygon points="418,134 413,126 408,134" fill="#059669"/>
+
+      <!-- Output A: Editable Office -->
+      <rect x="422" y="10" width="408" height="72" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+      <text x="436" y="32" font-size="12.2" font-weight="700" fill="#1E3A8A">ルートA：あとで自分で微調整したい資料</text>
+      <text x="436" y="51" font-size="11.2" fill="#1E293B">「PowerPoint(.pptx) / Word(.docx) / Excelで保存して」と指示</text>
+      <text x="436" y="68" font-size="10.6" fill="#475569">→ 誤字や配置だけ自分で微調整（一部ツールが得意・詳細は第5章）</text>
+
+      <!-- Output B: HTML to PDF -->
+      <rect x="422" y="94" width="408" height="72" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+      <text x="436" y="116" font-size="12.2" font-weight="700" fill="#065F46">ルートB：そのまま綺麗に配りたい資料・チラシ</text>
+      <text x="436" y="135" font-size="11.2" fill="#1E293B">「1ファイルにまとまった印刷用HTMLにして」と指示</text>
+      <text x="436" y="152" font-size="10.6" fill="#047857">→ Chrome / Edge で開いてPDF保存（文字化けしにくく綺麗に印刷！）</text>
+    </svg>
+    </div>
+  </div>
+
+  <h3>実務の鉄板4選（ビフォー／アフター）</h3>
+  <div class="grid-2">
+    <div class="idea-card">
+      <div class="idea-head">
+        <div class="idea-title">① 上役・役員向けスライド＆想定問答</div>
+        <div class="pills"><span class="pill">PowerPoint</span><span class="pill">Word</span></div>
+      </div>
+      <div class="ba-row">
+        <div class="ba-box before"><span class="ba-label">Before</span>過去資料を読み返し構成と想定問答づくりに半日〜1日。</div>
+        <div class="ba-arrow">→</div>
+        <div class="ba-box after"><span class="ba-label">After</span>背景フォルダから結論ファースト5枚＋厳しい質問5選を15分で下書き。</div>
+      </div>
+      <div class="idea-meta"><strong>材料</strong>：経緯メモ、数値Excel、過去に通った承認資料、上役の関心事メモ</div>
+      <div class="idea-prompt prompt-box" style="margin-top:0;"><span class="quote-text">結論ファーストの5枚スライド（.pptx下書き）と、上役から出そうな厳しい質問5つ＋回答案を作って</span><button type="button" class="copy-btn" onclick="copyPrompt(this)">コピー</button></div>
+    </div>
+
+    <div class="idea-card">
+      <div class="idea-head">
+        <div class="idea-title">② 複数社の見積り・提案書の比較評価表</div>
+        <div class="pills"><span class="pill">Excel</span><span class="pill">Word</span></div>
+      </div>
+      <div class="ba-row">
+        <div class="ba-box before"><span class="ba-label">Before</span>書式バラバラの見積PDFを目視でExcel転記し、抜け漏れが発生。</div>
+        <div class="ba-arrow">→</div>
+        <div class="ba-box after"><span class="ba-label">After</span>条件差や「含まれていない隠れコスト」と確認質問まで一覧化（※金額は元資料と突合）。</div>
+      </div>
+      <div class="idea-meta"><strong>材料</strong>：各社見積・提案書（必要に応じダミー化）、自社の選定条件リスト<br><small>※外部PDFを扱うため、<a href="#ch6">第6章ルール3</a>に従いメール等の外部連携を切り、専用フォルダ・別チャットで作業します。</small></div>
+      <div class="idea-prompt prompt-box" style="margin-top:0;"><span class="quote-text">各社の条件の違いと隠れコストを洗い出して、Excelの比較表と確認質問リストを作って</span><button type="button" class="copy-btn" onclick="copyPrompt(this)">コピー</button></div>
+    </div>
+
+    <div class="idea-card">
+      <div class="idea-head">
+        <div class="idea-title">③ 特定の一人向け「弱点克服問題集・個別フォロー」</div>
+        <div class="pills"><span class="pill">PDF</span><span class="pill">Word</span></div>
+      </div>
+      <div class="ba-row">
+        <div class="ba-box before"><span class="ba-label">Before</span>一人ひとりの履歴を見る余裕がなく、全員同じ画一的な教材や提案に。</div>
+        <div class="ba-arrow">→</div>
+        <div class="ba-box after"><span class="ba-label">After</span>専用フォルダから苦手分野・興味関心に合わせたミニ問題集を作成。結果も足して継続改善。</div>
+      </div>
+      <div class="idea-meta"><strong>材料</strong>：過去回答・つまずきメモ、得意不得意・好きな話題、目標期日（実名は生徒A等に置換）</div>
+      <div class="idea-prompt prompt-box" style="margin-top:0;"><span class="quote-text">過去の回答を分析し、つまずきが集中している単元に絞った15分ミニ問題集と解説を作って</span><button type="button" class="copy-btn" onclick="copyPrompt(this)">コピー</button></div>
+    </div>
+
+    <div class="idea-card">
+      <div class="idea-head">
+        <div class="idea-title">④ 新人研修・社内マニュアルの図解版刷新</div>
+        <div class="pills"><span class="pill">HTML</span><span class="pill">PDF</span><span class="pill">Word</span></div>
+      </div>
+      <div class="ba-row">
+        <div class="ba-box before"><span class="ba-label">Before</span>文字だらけの古い手順書が放置され、新人に毎回同じ説明を口頭で繰り返す。</div>
+        <div class="ba-arrow">→</div>
+        <div class="ba-box after"><span class="ba-label">After</span>過去質問ログと統合し、1週間目チェックリスト付きの迷わないA4ガイドに再構成。</div>
+      </div>
+      <div class="idea-meta"><strong>材料</strong>：現行の業務手順書、過去の新人からの質問メモ、よくあるミス事例集</div>
+      <div class="idea-prompt prompt-box" style="margin-top:0;"><span class="quote-text">初心者が迷わない順に並べ替え、注意点ボックス付きのA4マニュアル（画像やデザインも1ファイルにまとまった印刷用HTML）にして</span><button type="button" class="copy-btn" onclick="copyPrompt(this)">コピー</button></div>
+    </div>
+  </div>
+
+  <h3>ほかにもこんな仕事に使える！アイデア早見表（6パターン）</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th style="width:22%">業務シーン</th><th style="width:28%">フォルダに入れる材料</th><th style="width:36%">AIに頼めること</th><th style="width:14%">主な形式</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>⑤ 社内規程の逆引きFAQ</strong></td><td>経費・勤怠・福利厚生の規程PDF、問い合わせメモ</td><td>「〇〇したいときはこれ」とすぐ引ける社内向け逆引きガイド作成</td><td>HTML / PDF</td></tr>
+        <tr><td><strong>⑥ アンケート自由記述分析</strong></td><td>Excel / 一覧表の回答（個人名削除済み）</td><td>自由記述を5〜7カテゴリに分類し、傾向グラフと改善案3つをレポート化</td><td>Excel / Word</td></tr>
+        <tr><td><strong>⑦ 担当引き継ぎ書づくり</strong></td><td>商談メモ、過去の経緯要点、現行スケジュール</td><td>後任が10分で全体像と注意点を掴める引き継ぎ書＋初回挨拶案の作成</td><td>Word / PDF</td></tr>
+        <tr><td><strong>⑧ 競合・業界動向リサーチ</strong></td><td>調べたいサービス一覧、比較観点（料金・機能等）</td><td>公式サイトの一次情報をもとにした出典URL付き比較調査レポート</td><td>Excel / HTML</td></tr>
+        <tr><td><strong>⑨ 会議録の宿題・決定一覧</strong></td><td>数回分の議事録メモ、タスク一覧表</td><td>「誰が・いつまでに・何をするか」と未決定事項の抜け漏れ一覧を抽出</td><td>Excel / Word</td></tr>
+        <tr><td><strong>⑩ イベント・地域活動案内</strong></td><td>開催要項メモ、時間割、持ち物、昨年度の案内</td><td>スマホで見やすい1ページ案内＋白黒印刷でもくっきり読めるA4チラシ</td><td>HTML / PDF</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Browser Print PDF Mockup SVG -->
+  <div class="diagram-card">
+    <div class="diagram-cap"><span>図9：コラム — 失敗しない「綺麗なPDF」の作り方（HTML＋ブラウザ印刷の指差しガイド）</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">超実用ワザ</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 820 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HTMLをChromeやEdgeで開いてPDFに保存する際の設定ポイント図解">
+      <!-- Step 1 -->
+      <rect x="10" y="16" width="276" height="194" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+      <rect x="24" y="28" width="90" height="24" rx="12" fill="#1D4ED8"/>
+      <text x="69" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">STEP 1</text>
+      <text x="24" y="74" font-size="13.5" font-weight="700" fill="#0F172A">AIに「印刷用HTML」で頼む</text>
+      <text x="24" y="96" font-size="11.5" fill="#334155">直接PDFを作らせると文字化けや</text>
+      <text x="24" y="113" font-size="11.5" fill="#334155">エラーで詰まりやすいので、次を指定：</text>
+      <rect x="24" y="126" width="248" height="72" rx="8" fill="#FFFFFF" stroke="#93C5FD"/>
+      <text x="34" y="146" font-size="11.2" font-weight="700" fill="#1E3A8A">・「表や見出しが途中で切れない」</text>
+      <text x="34" y="165" font-size="11.2" font-weight="700" fill="#1E3A8A">・「1ファイルにまとまって開ける」</text>
+      <text x="34" y="184" font-size="11.2" font-weight="700" fill="#1E3A8A">・「A4・白背景・くっきり黒文字」</text>
+
+      <line x1="290" y1="112" x2="322" y2="112" stroke="#1D4ED8" stroke-width="2.5"/>
+      <polygon points="328,112 318,106 318,118" fill="#1D4ED8"/>
+
+      <!-- Step 2: Mock Print Dialog -->
+      <rect x="334" y="16" width="476" height="194" rx="12" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+      <rect x="334" y="16" width="476" height="32" rx="12" fill="#F1F5F9"/>
+      <text x="350" y="37" font-size="12.5" font-weight="700" fill="#0F172A">STEP 2：HTMLをChrome / Edgeで開き「印刷」（Ctrl+P / Cmd+P）</text>
+
+      <!-- Left mock fields -->
+      <text x="352" y="72" font-size="11.5" font-weight="700" fill="#334155">送信先</text>
+      <rect x="424" y="55" width="136" height="24" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+      <text x="434" y="71" font-size="11.5" font-weight="700" fill="#065F46">PDFに保存 ▾</text>
+
+      <text x="352" y="102" font-size="11.5" font-weight="700" fill="#334155">詳細設定</text>
+      <rect x="352" y="114" width="16" height="16" rx="3" fill="#059669"/>
+      <text x="360" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+      <text x="376" y="127" font-size="12" font-weight="700" fill="#065F46">背景のグラフィック（ON）</text>
+
+      <rect x="352" y="148" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+      <text x="376" y="161" font-size="12" font-weight="700" fill="#DC2626">ヘッダーとフッター（OFF！）</text>
+
+      <!-- Callout notes on right -->
+      <rect x="572" y="54" width="224" height="32" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>
+      <text x="582" y="74" font-size="11" fill="#065F46">← プリンタではなく「PDFに保存」</text>
+
+      <rect x="572" y="98" width="224" height="36" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>
+      <text x="582" y="114" font-size="10.8" fill="#065F46">← 色や枠線・バッジが綺麗に</text>
+      <text x="582" y="128" font-size="10.8" fill="#065F46">　 そのまま出力される</text>
+
+      <rect x="572" y="144" width="224" height="52" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+      <text x="582" y="161" font-size="11" font-weight="700" fill="#991B1B">← ここ超重要！ONのままだと</text>
+      <text x="582" y="176" font-size="10.4" fill="#991B1B">PDFの上下にPCのフォルダ名や</text>
+      <text x="582" y="190" font-size="10.4" fill="#991B1B">ユーザー名(本名)が印字されます</text>
+    </svg>
+    </div>
+  </div>
+</section>
+
+<!-- CH 5 -->
+<section class="section" id="ch5">
+  <span class="sec-kicker">第5章：ツール選びと使い分け</span>
+  <h2 class="sec-title">非エンジニアでも使える主要5ツール徹底比較</h2>
+  <p class="sec-lead">黒い画面（コマンドライン）を使わずに動かせる有名5ツール＋補足2ツールを、10秒診断・仕組み・費用感・勘所の順で整理しました。</p>
+
+  <!-- Interactive 10-second Tool Finder (Moved to top of Ch.5!) -->
+  <div class="quiz-box" id="toolFinder">
+    <div class="quiz-title">10秒で決まる！インタラクティブ「最初の1本」診断</div>
+    <div id="quizStep1">
+      <div class="quiz-q" id="quizStep1Q" tabindex="-1">Q1. まず何をやってみたいですか？</div>
+      <div class="quiz-btns">
+        <button type="button" class="quiz-btn" onclick="showResult('notebooklm')">手元の大量PDFを読んで要約・クイズ作成だけしたい</button>
+        <button type="button" class="quiz-btn" onclick="goStep2('noapp')">アプリは入れず、ブラウザだけで調査・資料づくりを試したい</button>
+        <button type="button" class="quiz-btn" onclick="goStep2('app')">PCのフォルダを丸ごと読ませて本格的な資料を作りたい</button>
+      </div>
+    </div>
+    <div id="quizStep2NoApp" style="display:none;">
+      <div class="quiz-q" id="quizStep2NoAppQ" tabindex="-1">Q2. ブラウザで主にやりたいのはどちらに近いですか？</div>
+      <div class="quiz-btns">
+        <button type="button" class="quiz-btn" onclick="showResult('manus')">調査・スライド・Webや資料づくりを一気通貫で試したい</button>
+        <button type="button" class="quiz-btn" onclick="showResult('muse')">スマホからも使える日常リサーチ・個人秘書として使いたい</button>
+      </div>
+    </div>
+    <div id="quizStep2App" style="display:none;">
+      <div class="quiz-q" id="quizStep2AppQ" tabindex="-1">Q2. 予算と使いやすさ、どちらを優先しますか？</div>
+      <div class="quiz-btns">
+        <button type="button" class="quiz-btn" onclick="showResult('cowork')">月約3,000円OK！一番優しくて日本語・Officeに強い画面がいい</button>
+        <button type="button" class="quiz-btn" onclick="showResult('chatgpt')">まず無料から。普段ChatGPTを使っている</button>
+        <button type="button" class="quiz-btn" onclick="showResult('antigravity')">まず無料から。Googleアカウントで複数調査の同時進行やHTML制作を試したい</button>
+      </div>
+    </div>
+    <div class="quiz-result" id="quizResult" aria-live="polite" tabindex="-1"></div>
+    <button type="button" class="quiz-reset" id="quizReset" style="display:none;" onclick="resetQuiz()">最初から選び直す</button>
+  </div>
+
+  <!-- Print-only fallback for the 10-second tool finder -->
+  <div class="callout print-only">
+    <strong>印刷版：10秒で決まる「最初の1本」早見チャート</strong><br>
+    ・手元の大量PDF要約・クイズ作成だけ → <strong>NotebookLM</strong>（無料・ブラウザ）<br>
+    ・アプリ不要で調査〜資料作成まで試す → <strong>Manus</strong>（無料枠・ブラウザ） ／ スマホの日常秘書 → <strong>Meta Muse</strong><br>
+    ・PCフォルダ連携で本格作成 → 日本語＆Office重視なら <strong>Claude Cowork</strong>（有料）、無料からなら普段の <strong>ChatGPTアプリ</strong> または <strong>Google Antigravity</strong>
+  </div>
+
+  <!-- Data Flow Diagram (Local vs Cloud) -->
+  <div class="diagram-card">
+    <div class="diagram-cap"><span>図10：2つのタイプの違いと「ローカル連携でもクラウド通信する」仕組み</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">重要・誤解防止</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 820 186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="フォルダ連携型とブラウザ完結型のデータ通信の流れ比較図">
+      <!-- Left: Desktop App -->
+      <rect x="10" y="8" width="390" height="170" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+      <text x="205" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">① パソコンのアプリでフォルダ連携するタイプ</text>
+      <text x="205" y="47" text-anchor="middle" font-size="10.8" fill="#475569">Google Antigravity / Claude Cowork / ChatGPTアプリ</text>
+
+      <rect x="26" y="62" width="144" height="62" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+      <text x="98" y="85" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">あなたのPC</text>
+      <text x="98" y="103" text-anchor="middle" font-size="10.5" fill="#475569">背景資料フォルダ</text>
+      <text x="98" y="117" text-anchor="middle" font-size="10" fill="#059669">（ファイルの置き場所）</text>
+
+      <line x1="172" y1="93" x2="230" y2="93" stroke="#D97706" stroke-width="2.2"/>
+      <polygon points="236,93 226,88 226,98" fill="#D97706"/>
+      <polygon points="172,93 182,88 182,98" fill="#D97706"/>
+      <text x="204" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">中身を送信</text>
+
+      <rect x="238" y="62" width="144" height="62" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+      <text x="310" y="85" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">各社のクラウドAI</text>
+      <text x="310" y="103" text-anchor="middle" font-size="10.5" fill="#78350F">考えて文章・資料を</text>
+      <text x="310" y="117" text-anchor="middle" font-size="10.5" fill="#78350F">つくる頭脳</text>
+
+      <rect x="26" y="134" width="356" height="32" rx="6" fill="#FFFFFF" stroke="#F59E0B"/>
+      <text x="204" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">注意：「ローカル＝ネットに出ない」ではありません！</text>
+
+      <!-- Right: Browser Cloud -->
+      <rect x="420" y="8" width="390" height="170" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+      <text x="615" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">② インストール不要・ブラウザ完結タイプ</text>
+      <text x="615" y="47" text-anchor="middle" font-size="10.8" fill="#475569">Manus / Meta Muse / NotebookLM</text>
+
+      <rect x="436" y="62" width="132" height="62" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.4"/>
+      <text x="502" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">ブラウザ / スマホ</text>
+      <text x="502" y="105" text-anchor="middle" font-size="10.5" fill="#475569">資料をドラッグ＆</text>
+      <text x="502" y="119" text-anchor="middle" font-size="10.5" fill="#475569">ドロップするだけ</text>
+
+      <line x1="570" y1="93" x2="626" y2="93" stroke="#059669" stroke-width="2.2"/>
+      <polygon points="632,93 622,88 622,98" fill="#059669"/>
+      <polygon points="570,93 580,88 580,98" fill="#059669"/>
+
+      <rect x="634" y="62" width="158" height="62" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+      <text x="713" y="85" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065F46">クラウドの仮作業部屋</text>
+      <text x="713" y="103" text-anchor="middle" font-size="10.5" fill="#334155">調査〜資料生成まで</text>
+      <text x="713" y="117" text-anchor="middle" font-size="10.5" fill="#334155">ネット上で完結</text>
+
+      <rect x="436" y="134" width="356" height="32" rx="6" fill="#FFFFFF" stroke="#6EE7B7"/>
+      <text x="614" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">会社PCにアプリを入れられない人でも今日すぐ試せる</text>
+    </svg>
+    </div>
+  </div>
+
+  <!-- Positioning Map SVG -->
+  <div class="diagram-card">
+    <div class="diagram-cap"><span>図11：主要5ツール＋補足2ツールの立ち位置マップ</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">ポジショニング</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 840 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AIツール7種の2軸ポジショニングマップ">
+      <!-- Axes background -->
+      <rect x="68" y="24" width="692" height="216" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+      <line x1="414" y1="24" x2="414" y2="240" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+      <line x1="68" y1="132" x2="760" y2="132" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+      <!-- Axis Labels -->
+      <text x="414" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#1D4ED8">▲ 本格的な資料・ファイルを作り込む</text>
+      <text x="414" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">▼ 手軽な理解・日常リサーチ・秘書</text>
+      <text x="34" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">ブラウザ</text>
+      <text x="34" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">完結</text>
+      <text x="800" y="128" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1D4ED8">PCフォルダ</text>
+      <text x="800" y="144" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1D4ED8">連携</text>
+
+      <!-- Tools -->
+      <!-- Manus -->
+      <rect x="136" y="46" width="154" height="44" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+      <text x="213" y="65" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">Manus (2.0)</text>
+      <text x="213" y="81" text-anchor="middle" font-size="10.2" fill="#047857">ブラウザで調査〜資料完結</text>
+
+      <!-- Genspark -->
+      <rect x="270" y="100" width="124" height="38" rx="9" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3" stroke-dasharray="4,2"/>
+      <text x="332" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Genspark (補足)</text>
+      <text x="332" y="131" text-anchor="middle" font-size="9.8" fill="#64748B">検索＋スライド下書き</text>
+
+      <!-- NotebookLM -->
+      <rect x="96" y="168" width="154" height="44" rx="10" fill="#F8FAFC" stroke="#059669" stroke-width="1.4" stroke-dasharray="4,2"/>
+      <text x="173" y="187" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">NotebookLM (補足)</text>
+      <text x="173" y="203" text-anchor="middle" font-size="10.2" fill="#475569">手元PDFの読解・要約特化</text>
+
+      <!-- Meta Muse -->
+      <rect x="270" y="178" width="136" height="44" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+      <text x="338" y="197" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">Meta Muse</text>
+      <text x="338" y="213" text-anchor="middle" font-size="10.2" fill="#B45309">スマホ対応・日常秘書</text>
+
+      <!-- Claude Cowork -->
+      <rect x="428" y="40" width="154" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+      <text x="505" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">Claude Cowork</text>
+      <text x="505" y="76" text-anchor="middle" font-size="9.8" fill="#1D4ED8">日本語＆Office最強・有料〜</text>
+
+      <!-- Google Antigravity -->
+      <rect x="594" y="40" width="156" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+      <text x="672" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">Google Antigravity</text>
+      <text x="672" y="76" text-anchor="middle" font-size="9.8" fill="#1D4ED8">同時調査・HTML制作・無料〜</text>
+
+      <!-- ChatGPT Work+Codex -->
+      <rect x="482" y="106" width="212" height="44" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+      <text x="588" y="125" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1E3A8A">ChatGPTアプリ(Work+Codex)</text>
+      <text x="588" y="141" text-anchor="middle" font-size="10" fill="#334155">普段のChatGPT延長・無料〜</text>
+    </svg>
+    </div>
+  </div>
+
+  <h3>主要5ツール一覧比較表（2026年12月時点）</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">ツール名・タイプ</th>
+          <th style="width:16%">日本語・始めやすさ</th>
+          <th style="width:19%">料金目安（無料 / 有料）</th>
+          <th style="width:24%">いちばんの強み</th>
+          <th style="width:21%">主な注意点</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Google Antigravity</strong><br><small style="color:var(--muted)">フォルダ連携アプリ</small></td>
+          <td>日本語指示OK<br><small style="color:var(--muted)">設定は一部英語</small></td>
+          <td><span class="badge-free">無料枠あり</span><br><small>週次上限 / 有料 約3,000円〜</small></td>
+          <td>複数作業の並列進行、調査〜HTML/資料制作に強い。Googleアカウントですぐ開始</td>
+          <td>開発ツール寄りの設定項目あり。Word/Excel直接編集は不得意な場面あり</td>
+        </tr>
+        <tr>
+          <td><strong>Claude Cowork</strong><br><small style="color:var(--muted)">フォルダ連携・クラウド実行</small></td>
+          <td><strong>とても高い</strong><br><small style="color:var(--muted)">画面・文章とも自然</small></td>
+          <td><span class="badge-paid">有料から</span><br><small>Pro 約3,000円/月〜</small></td>
+          <td><strong>非エンジニア向け公式アプリ</strong>。日本語の文章力・構成力・Office処理が抜群</td>
+          <td>無料枠なし（通常チャットのみ）。重い自律作業は利用上限に達しやすい</td>
+        </tr>
+        <tr>
+          <td><strong>ChatGPTアプリ（Work＋Codex）</strong><br><small style="color:var(--muted)">フォルダ連携＋Web</small></td>
+          <td><strong>高い</strong><br><small style="color:var(--muted)">ChatGPTの延長</small></td>
+          <td><span class="badge-free">無料枠あり</span><br><small>Go約1,200円 / Plus約3,000円〜</small></td>
+          <td>普段のChatGPTから入りやすい。調査・資料は会話画面(Work)、細かい編集はCodex</td>
+          <td>通常チャットと利用上限を共有。無料・Goは機能やAI性能に制限あり</td>
+        </tr>
+        <tr>
+          <td><strong>Manus（2.0 / Studio）</strong><br><small style="color:var(--muted)">ブラウザ完結</small></td>
+          <td><strong>高い</strong><br><small style="color:var(--muted)">インストール不要</small></td>
+          <td><span class="badge-free">無料枠あり</span><br><small>毎日300pt(月1,500上限) / 有料約3,000円〜</small></td>
+          <td>ブラウザだけで調査〜スライド・Office・Web資料まで一気通貫で作成</td>
+          <td>利用ポイント消費が作業次第で読めず繰越なし。作業環境に保管期限あり</td>
+        </tr>
+        <tr>
+          <td><strong>Meta Muse</strong><br><small style="color:var(--muted)">ブラウザ・スマホ</small></td>
+          <td>日本語指示OK<br><small style="color:var(--muted)">日本提供開始済み</small></td>
+          <td><span class="badge-free">無料枠あり</span><br><small>週次上限 / Power 約3,000円〜</small></td>
+          <td>クラウドで裏側から動き続ける個人秘書。スマホや複数アプリ連携の定常調査に強い</td>
+          <td>PC内の大量ファイルから精密な資料や冊子を作り込む用途には不向き</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>料金・無料枠・プライバシーの共通メモ</strong><br>
+    ・無料枠を使い切っても<strong>勝手に課金されることはありません</strong>（一定時間や翌週まで待つだけです）。<br>
+    ・有料契約は、スマホアプリ内課金だと手数料で割高になりやすいため<strong>各社のWeb公式サイトから申し込む</strong>のがおすすめです（円換算は1ドル＝150円前後の目安）。<br>
+    ・<strong>個人プランは原則どのツールも初期設定で「AIの学習・品質改善に利用」がオン</strong>になっています（Antigravity、Claude、ChatGPT、Meta Muse）。使い始める前に設定画面で学習オフにしておくと安心です（※NotebookLM と Manus の会話データは個人でも原則学習対象外。ただし学習オフにしても👍/👎のフィードバック送信分や安全監視用の一時ログは例外となる場合があるため、社外秘は法人契約ツールを使います。設定項目名や料金はアップデートで変わることがあります）。
+  </div>
+
+  <h3>ツール別の「向いている人」と「使いこなしの勘所」</h3>
+  <div class="grid-2">
+    <div class="tool-card" id="tool-antigravity" style="scroll-margin-top:96px;">
+      <div class="tool-top"><span class="tool-name">1. Google Antigravity</span><a class="tool-link" href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+      <div style="font-size:13.5px;"><strong>向いている人</strong>：無料から試し、複数の調べものや別視点レビューを同時進行で回してHTML/配布資料を作りたい人。</div>
+      <ul>
+        <li><strong>1案件＝1フォルダ</strong>で区切るとAIが迷わず正確。</li>
+        <li>個人利用時はアプリ設定の <code>Enable Telemetry</code>（利用データの自動送信）とGoogle側の「Gemini アプリ アクティビティ」を両方オフに。</li>
+      </ul>
+    </div>
+
+    <div class="tool-card" id="tool-cowork" style="scroll-margin-top:96px;">
+      <div class="tool-top"><span class="tool-name">2. Claude Cowork</span><a class="tool-link" href="https://claude.com/product/cowork" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+      <div style="font-size:13.5px;"><strong>向いている人</strong>：月約3,000円で、画面の分かりやすさ・自然な日本語・Office資料の扱いやすさを最優先したい人。</div>
+      <ul>
+        <li>利用上限節約のため「まず目次案だけ相談→合意してから作成」と区切る。</li>
+        <li>処理自体はクラウド上の安全な作業環境で動き、パソコン内フォルダの読み書きの橋渡しにデスクトップアプリを使う仕組み。参照中はアプリを開いたままにし、許可フォルダは作業用だけに限定。</li>
+      </ul>
+    </div>
+
+    <div class="tool-card" id="tool-chatgpt" style="scroll-margin-top:96px;">
+      <div class="tool-top"><span class="tool-name">3. ChatGPTアプリ（Work＋Codex）</span><span class="tool-link"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a> / <a href="https://openai.com/codex/" target="_blank" rel="noopener noreferrer">Codex ↗</a></span></div>
+      <div style="font-size:13.5px;"><strong>向いている人</strong>：すでに ChatGPT を使っており、同じアカウントのままファイル整理や資料作成へ進みたい人。</div>
+      <ul>
+        <li>調査・資料づくりは普段の会話画面（Work機能）、フォルダ内の細かいファイル編集は左メニューの <code>Codex</code> と使い分け。</li>
+        <li>通常チャットと利用枠を共有するため、会議直前の重い連続実行に注意。</li>
+      </ul>
+    </div>
+
+    <div class="tool-card" id="tool-manus" style="scroll-margin-top:96px;">
+      <div class="tool-top"><span class="tool-name">4. Manus（2.0 / Studio）</span><a class="tool-link" href="https://manus.im/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+      <div style="font-size:13.5px;"><strong>向いている人</strong>：会社PCにアプリを入れられず、ブラウザだけで調査からスライド・資料まで試したい人。</div>
+      <ul>
+        <li>資料コピー2〜3個をまとめてドラッグ＆ドロップすると第2章と同じ効果。ちょっとした調査〜資料1本で100〜300pt前後使うこともあるため、先に「調査範囲とステップ案を出して」と確認すると節約に。</li>
+        <li>無操作7日（有料は14〜21日目安、仕様変更あり）で作業環境リセットのため、成果物はすぐPCへ保存。</li>
+      </ul>
+    </div>
+
+    <div class="tool-card" id="tool-muse" style="scroll-margin-top:96px;">
+      <div class="tool-top"><span class="tool-name">5. Meta Muse</span><a class="tool-link" href="https://muse.ai/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+      <div style="font-size:13.5px;"><strong>向いている人</strong>：スマホからも気軽に頼める「日常リサーチ・予定管理の個人秘書」が欲しい人。</div>
+      <ul>
+        <li>送信・予約・購入など取り消せない操作は必ず人間承認を挟む。</li>
+        <li>会社のメールや業務カレンダーは個人契約ツールに連携しない（読み取りのみでも機密メールや認証コードが見えるため）。</li>
+      </ul>
+    </div>
+
+    <div class="tool-card" id="tool-notebooklm" style="background:#F8FAFC;scroll-margin-top:96px;">
+      <div class="tool-top"><span class="tool-name">補足：NotebookLM / Genspark</span><span class="tool-link"><a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer">NotebookLM ↗</a> / <a href="https://www.genspark.ai/" target="_blank" rel="noopener noreferrer">Genspark ↗</a></span></div>
+      <ul>
+        <li><strong>NotebookLM（無料）</strong>：入れた資料（最大50個）<strong>だけ</strong>を根拠に要約・質疑応答・クイズ・音声解説を作成。大量PDF読解の入口に最強。</li>
+        <li><strong>Genspark</strong>：AI検索＋スライド下書きが手軽（毎日100クレジット＝お試し数回分無料。<strong>※無料枠は商用利用不可のため個人のお試し用途に限定</strong>）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="column-box">
+    <div class="column-title">コラム：「黒い画面（コマンドライン）」は本当に覚えなくていいの？</div>
+    <strong>結論：非エンジニアの方の9割の用途では不要です。</strong>現在の主要ツールは資料の読み込み・作成・プレビュー・定時実行の一部まで普通の画面で完結します。黒い画面が明確に有利なのは「社内システムや決まった時間に自動処理して配信する仕組みに組み込みたい」「開発チームと共同管理したい」といった高度な運用に進んだときだけです。
+  </div>
+</section>
+
+<!-- CH 6 -->
+<section class="section" id="ch6">
+  <span class="sec-kicker">第6章：安心して使い倒すガードレール</span>
+  <h2 class="sec-title">仕事で安全に使うための実践チェックリスト6箇条</h2>
+  <p class="sec-lead">怖がって使わないのではなく、「事故が起きる2大ポイント」を図で理解して安全な枠の中で活用しましょう。</p>
+
+  <!-- Two Security Visuals side by side -->
+  <div class="grid-2">
+    <div class="diagram-card" style="margin:0;">
+      <div class="diagram-cap"><span>図12：混ぜない原則（隠し命令の乗っ取り防止）</span><span class="diagram-tag">ルール3</span></div>
+      <svg viewBox="0 0 390 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="外部資料と社内資料の作業を分ける安全図解">
+        <!-- NG -->
+        <rect x="6" y="6" width="378" height="84" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+        <text x="20" y="27" font-size="12" font-weight="700" fill="#991B1B">× NG：同じ部屋（チャット・フォルダ）に混ぜる</text>
+        <rect x="20" y="38" width="150" height="40" rx="6" fill="#FFFFFF" stroke="#FCA5A5"/>
+        <text x="95" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#991B1B">外部PDF / 怪しいWeb</text>
+        <text x="95" y="70" text-anchor="middle" font-size="9.8" fill="#7F1D1D">（隠し命令が紛れる恐れ）</text>
+        <text x="195" y="63" text-anchor="middle" font-size="14" font-weight="700" fill="#DC2626">＋</text>
+        <rect x="218" y="38" width="152" height="40" rx="6" fill="#FFFFFF" stroke="#FCA5A5"/>
+        <text x="294" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">社内の大事な資料</text>
+        <text x="294" y="70" text-anchor="middle" font-size="9.8" fill="#991B1B">誤動作・流出リスク！</text>
+
+        <!-- OK -->
+        <rect x="6" y="104" width="378" height="86" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+        <text x="20" y="125" font-size="12" font-weight="700" fill="#065F46">◎ OK：部屋（フォルダ・チャット）を完全に分ける</text>
+        <rect x="20" y="136" width="154" height="42" rx="6" fill="#FFFFFF" stroke="#6EE7B7"/>
+        <text x="97" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">部屋A：外部リサーチ</text>
+        <text x="97" y="169" text-anchor="middle" font-size="9.8" fill="#475569">社内ファイルは置かない</text>
+        <line x1="195" y1="136" x2="195" y2="178" stroke="#059669" stroke-width="2" stroke-dasharray="4,3"/>
+        <rect x="216" y="136" width="154" height="42" rx="6" fill="#FFFFFF" stroke="#6EE7B7"/>
+        <text x="293" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">部屋B：社内資料づくり</text>
+        <text x="293" y="169" text-anchor="middle" font-size="9.8" fill="#475569">別チャットで安全に作業</text>
+      </svg>
+    </div>
+
+    <div class="diagram-card" style="margin:0;">
+      <div class="diagram-cap"><span>図13：英語の確認画面が出たときの4点チェック</span><span class="diagram-tag">ルール4</span></div>
+      <svg viewBox="0 0 390 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AIの承認ダイアログでチェックすべき4点とキャンセルの安心説明図">
+        <rect x="14" y="8" width="362" height="140" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/>
+        <rect x="14" y="8" width="362" height="26" rx="10" fill="#1E293B"/>
+        <text x="28" y="25" font-size="11" font-weight="700" fill="#FFFFFF">Permission Required（実行の確認）</text>
+        <text x="28" y="54" font-size="11.2" font-weight="700" fill="#0F172A">確認する4点：</text>
+        <text x="28" y="72" font-size="10.8" fill="#334155">① 削除ではないか　② フォルダ外に触らないか</text>
+        <text x="28" y="89" font-size="10.8" fill="#334155">③ 外部送信でないか ④ 見知らぬソフト導入でないか</text>
+
+        <!-- Mock buttons -->
+        <rect x="24" y="100" width="114" height="36" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+        <text x="81" y="116" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">Cancel / Deny</text>
+        <text x="81" y="130" text-anchor="middle" font-size="9.5" fill="#047857">（中止・拒否）</text>
+        <rect x="146" y="100" width="102" height="36" rx="6" fill="#F1F5F9" stroke="#94A3B8"/>
+        <text x="197" y="116" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Allow Once</text>
+        <text x="197" y="130" text-anchor="middle" font-size="9.5" fill="#475569">（今回だけ許可）</text>
+        <rect x="256" y="100" width="110" height="36" rx="6" fill="#FEF2F2" stroke="#DC2626"/>
+        <text x="311" y="116" text-anchor="middle" font-size="10.2" font-weight="700" fill="#991B1B">Always Allow ×</text>
+        <text x="311" y="130" text-anchor="middle" font-size="9.5" fill="#991B1B">（常に許可はNG）</text>
+
+        <!-- Pointer callout -->
+        <path d="M 81 140 L 81 156" stroke="#059669" stroke-width="2"/>
+        <rect x="14" y="156" width="362" height="46" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+        <text x="195" y="175" text-anchor="middle" font-size="11.2" font-weight="700" fill="#065F46">迷ったら押さずにキャンセル→「日本語で説明して」でOK！</text>
+        <text x="195" y="192" text-anchor="middle" font-size="10.5" fill="#047857">（キャンセルしても今までのファイルや会話は消えません）</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:16px;">
+    <div class="safety-card">
+      <div class="safety-head"><span class="safety-num">1</span><span>【ファイル保護】専用フォルダに原本コピーだけを入れる</span></div>
+      <p style="margin:0;">デスクトップ全体や原本は渡しません。OneDrive・iCloud・Google Drive等の自動同期フォルダ内はファイルが二重になったり保存エラーが起きやすいため、本格利用時は同期対象外に置き、<strong>ダウンロードフォルダ自体ではなくその中に「AI作業_案件名」のような空の専用サブフォルダを作って指定</strong>します（分からなければ最後の「一緒に試すコース」で確認）。</p>
+    </div>
+
+    <div class="safety-card warn-top">
+      <div class="safety-head"><span class="safety-num">2</span><span>【情報保護】実名・社外秘はダミー名に＆法人契約との違い</span></div>
+      <p style="margin:0;">「生徒A」「X社」へ置換します。<strong>Excelの非表示シート・列、Wordの変更履歴・コメント、PDFの作成者情報</strong>に実名や原価が残らないか要注意（隠れた情報が心配なときは、メモ帳 <code>.txt</code> に本文だけコピペして渡すのが一番シンプルで安全です）。個人プランの学習オフと法人契約の機密保持保証は別物なので、社外秘は必ず会社の法人契約ツールを使います。</p>
+    </div>
+
+    <div class="safety-card danger-top">
+      <div class="safety-head"><span class="safety-num">3</span><span>【混ぜない原則】外部PDF・Web調査と社内資料を分ける</span></div>
+      <p style="margin:0;">外部文書に隠し命令が紛れてAIが乗っ取られるリスクを防ぐため、外部調査と社内資料作業は別フォルダ・別チャットに分けます。取引先見積PDFなど外部ファイルを扱うときは<strong>メール・ドライブ等の外部サービス連携や自動承認（Always Allow）を切り</strong>、AIのブラウザ操作時にも業務システムへログイン中の普段使いブラウザは使いません（例：普段はChrome、AI操作用はEdgeと分ける）。</p>
+    </div>
+
+    <div class="safety-card warn-top">
+      <div class="safety-head"><span class="safety-num">4</span><span>【暴走防止】確認画面の4点チェック＆迷ったら止める</span></div>
+      <p style="margin:0;">意味不明な英語画面で「Always Allow（常に許可）」は絶対に押さず、一度キャンセルして「今なにをしようとしているか日本語で説明して」と聞き返します。※外部PDFやWebを読ませている最中に想定外の削除・外部通信が出たらそのまま中止します。</p>
+    </div>
+
+    <div class="safety-card">
+      <div class="safety-head"><span class="safety-num">5</span><span>【事実確認】数字・金額・URLは最後に人の目で確かめる</span></div>
+      <p style="margin:0;">特に見積書の金額や公式URLは、AIの読み違いや思い込みが実害に直結します。AIに自己点検させたうえで、重要な数字と出典リンクだけは最後に人間が元資料と突き合わせます。</p>
+    </div>
+
+    <div class="safety-card">
+      <div class="safety-head"><span class="safety-num">6</span><span>【社内ルール】本格利用の前に、上長・IT担当へ確認する</span></div>
+      <p style="margin:0;">まずは公開情報や架空データで操作感を掴み、業務データを入れる前に「使ってよいツール」「入れてよい情報の範囲」を上長やIT担当（情シス）と職場のルールに照らして確認しましょう。</p>
+    </div>
+  </div>
+
+  <div class="callout green" style="margin-top:18px;">
+    <strong>迷ったらこれだけ覚えればOK！</strong><br>
+    最初は「公開情報か架空のメモ」で試せば、情報漏えいも原本破損もリスクはゼロです。身構えすぎず、さっそく下の15分お試しから触ってみましょう！
+  </div>
+</section>
+
+<!-- OUTRO -->
+<section class="section" id="outro">
+  <span class="sec-kicker">おわりに：今日からの最初の一歩</span>
+  <h2 class="sec-title">選べる2つのスタート方法 ＆ 準備ワークシート</h2>
+  <p class="sec-lead">まずは1人で15分試してみるもよし、下の準備シートを3分だけ書いて「今度いっしょに画面を見ながら」1つ目を作るのも大歓迎です！</p>
+
+  <h3>コースA：まずはひとりで15分お試し（無料枠でOK）</h3>
+  <!-- 15-min mini trial visual -->
+  <div class="diagram-card">
+    <div class="diagram-cap"><span>図14：コースA — ひとりで15分お試しする3ステップ</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">初回体験</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 820 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="15分お試しの3ステップ図解">
+      <rect x="10" y="12" width="246" height="104" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="24" y="22" width="66" height="22" rx="11" fill="#1D4ED8"/>
+      <text x="57" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">STEP 1</text>
+      <text x="24" y="64" font-size="13" font-weight="700" fill="#0F172A">差し障りのない材料を2つ用意</text>
+      <text x="24" y="84" font-size="11.2" fill="#475569">公開資料や読書メモ。なければ</text>
+      <text x="24" y="100" font-size="11.2" font-weight="700" fill="#1E293B">「旅行先メモ」「持ち物メモ」でOK</text>
+
+      <line x1="258" y1="64" x2="282" y2="64" stroke="#1D4ED8" stroke-width="2.2"/>
+      <polygon points="288,64 278,59 278,69" fill="#1D4ED8"/>
+
+      <rect x="290" y="12" width="250" height="104" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+      <rect x="304" y="22" width="66" height="22" rx="11" fill="#1D4ED8"/>
+      <text x="337" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">STEP 2</text>
+      <text x="304" y="64" font-size="13" font-weight="700" fill="#0F172A">無料枠ツールで下の一言を送る</text>
+      <text x="304" y="84" font-size="11.2" fill="#334155">・Manus：2ファイルをドロップ</text>
+      <text x="304" y="100" font-size="11.2" fill="#334155">・アプリ版：専用お試しフォルダを開く</text>
+
+      <line x1="542" y1="64" x2="566" y2="64" stroke="#059669" stroke-width="2.2"/>
+      <polygon points="572,64 562,59 562,69" fill="#059669"/>
+
+      <rect x="574" y="12" width="236" height="104" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+      <rect x="588" y="22" width="66" height="22" rx="11" fill="#059669"/>
+      <text x="621" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">STEP 3</text>
+      <text x="588" y="64" font-size="13" font-weight="700" fill="#065F46">できた .html を開いて確認！</text>
+      <text x="588" y="84" font-size="11.2" fill="#064E3B">ダブルクリックでブラウザ表示。</text>
+      <text x="588" y="100" font-size="11.2" fill="#064E3B">（Manusはダウンロード後に開く）</text>
+    </svg>
+    </div>
+  </div>
+  <p style="font-size:13.2px;color:var(--muted);">一番手軽なのはアプリ不要の <a href="https://manus.im/" target="_blank" rel="noopener noreferrer">Manus ↗</a> です。パソコン内アプリ（<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPTアプリ ↗</a>／<a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Google Antigravity ↗</a>）で試すときは、新しく作った「お試し用フォルダ」1つだけを指定し、初回設定（学習オフ等）は<a href="#ch5">第5章のツール別カード</a>を参照してください。</p>
+
+  <div class="prompt-box">
+    <div class="prompt-top"><span>最初の一言（共通）</span><button type="button" class="copy-btn" onclick="copyPrompt(this)">コピー</button></div>
+    <div class="quote-text">この資料をもとに、初めて見る人向けの分かりやすい1ページ案内（画像やデザインも1ファイルにまとまった印刷用HTML）を作りたいです。作り始める前に、私に確認したいことを3つだけ日本語で質問してください。</div>
+  </div>
+
+  <h3>コースB：今度、一緒に画面を見ながら1つ目の成果物を作る（所要3分の準備シート）</h3>
+  <p style="font-size:14px;">下のフォームに直接入力して「メモをコピー」で共有いただくか、そのまま印刷して手書きしていただければ、次回いっしょに画面を見ながらその場で1つ目の成果物まで一気に作れます！<br><strong>※全部埋めなくて大丈夫です。項目1を1行書くだけでも十分スタートできます！</strong></p>
+
+  <div class="worksheet">
+    <div class="ws-title">
+      <span>次回いっしょに試すための「最初の一歩」準備シート</span>
+      <span style="font-size:12px;font-weight:400;color:var(--muted);">所要目安：3分</span>
+    </div>
+    <div class="ws-field" id="wsField1">
+      <label for="ws1">1. AIと一緒に作ってみたい仕事・お題を1つ書く</label>
+      <input class="ws-input" id="ws1" type="text" placeholder="例：来月の定例報告スライド、新人向けマニュアル、Aさん専用の苦手問題集">
+      <div class="print-value" id="ws1Print"></div>
+    </div>
+    <div class="ws-field" id="wsField2">
+      <label for="ws2">2. フォルダに入れられそうな手元の材料（2〜3個／実名・社外秘なし or ダミー化可）</label>
+      <textarea class="ws-textarea" id="ws2" placeholder="例：過去の議事録メモ、よく聞かれる質問リスト、去年作った配布チラシ"></textarea>
+      <div class="print-value" id="ws2Print"></div>
+    </div>
+    <fieldset class="ws-fieldset">
+      <legend>3. 気になっているツール（複数選択OK）</legend>
+      <div class="ws-checks" id="wsTools">
+        <label><input type="checkbox" value="Google Antigravity" data-key="antigravity"> Google Antigravity</label>
+        <label><input type="checkbox" value="Claude Cowork" data-key="cowork"> Claude Cowork</label>
+        <label><input type="checkbox" value="ChatGPTアプリ（Work+Codex）" data-key="chatgpt"> ChatGPTアプリ（Work+Codex）</label>
+        <label><input type="checkbox" value="Manus" data-key="manus"> Manus</label>
+        <label><input type="checkbox" value="Meta Muse" data-key="muse"> Meta Muse</label>
+        <label><input type="checkbox" value="NotebookLM" data-key="notebooklm"> NotebookLM</label>
+        <label><input type="checkbox" value="相談して決めたい" data-key="consult"> 相談して決めたい</label>
+      </div>
+    </fieldset>
+    <div class="ws-field" id="wsField4">
+      <label for="ws4">4. いま気になっていること・画面を見ながら聞きたいこと</label>
+      <textarea class="ws-textarea" id="ws4" placeholder="例：会社PCでも使える？ パワポ形式で出せる？ 最初の設定を一緒に見たい"></textarea>
+      <div class="print-value" id="ws4Print"></div>
+    </div>
+    <div class="ws-actions">
+      <button type="button" class="btn-primary" onclick="copyWorksheet(this)">入力したメモをコピーして共有する</button>
+      <button type="button" class="btn-outline" onclick="printGuide()">このページを印刷 / PDF保存する</button>
+    </div>
+    <p style="font-size:12.2px;color:var(--muted);margin:8px 0 0;" class="ws-actions">※コピーした内容はこのまま LINE・メール・チャットに貼り付けて送ってください。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  非エンジニアのための「手を動かすAI」実践ガイド（第1弾・図解Web版） ／ 情報基準：2026年12月時点
+</footer>
+
+<script>
+// Reading progress bar (cached & zero-division guarded)
+const progressBarEl = document.getElementById('progressBar');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const denom = h.scrollHeight - h.clientHeight;
+  const pct = denom > 0 ? (h.scrollTop / denom) * 100 : 0;
+  progressBarEl.style.width = Math.min(100, Math.max(0, pct)) + '%';
+}, { passive: true });
+
+// Active nav highlight via IntersectionObserver
+const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+const sectionEls = navLinks
+  .map(a => document.querySelector(a.getAttribute('href')))
+  .filter(Boolean);
+if ('IntersectionObserver' in window && sectionEls.length) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = '#' + entry.target.id;
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+      }
+    });
+  }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+  sectionEls.forEach(sec => io.observe(sec));
+}
+
+// Robust clipboard helper with file:// fallback & double-click timer guard
+function showCopyFeedback(btn, okText, duration) {
+  if (!btn.dataset.defaultLabel) btn.dataset.defaultLabel = btn.textContent;
+  if (btn._copyTimer) clearTimeout(btn._copyTimer);
+  btn.textContent = okText;
+  btn._copyTimer = setTimeout(() => {
+    btn.textContent = btn.dataset.defaultLabel;
+    btn._copyTimer = null;
+  }, duration);
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-9999px';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch (e) {
+    ok = false;
+  }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function copyTextWithFallback(text, btn, okText, duration) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    navigator.clipboard.writeText(text).then(() => {
+      showCopyFeedback(btn, okText, duration);
+    }).catch(() => {
+      const ok = fallbackCopy(text);
+      showCopyFeedback(btn, ok ? okText : 'コピー失敗（手動選択してください）', duration);
+    });
+  } else {
+    const ok = fallbackCopy(text);
+    showCopyFeedback(btn, ok ? okText : 'コピー失敗（手動選択してください）', duration);
+  }
+}
+
+// Copy prompt buttons
+function copyPrompt(btn) {
+  const text = btn.closest('.prompt-box').querySelector('.quote-text').innerText.trim();
+  copyTextWithFallback(text, btn, 'コピー済み ✓', 1500);
+}
+
+// Interactive 10-second tool finder
+const RESULTS = {
+  notebooklm: {
+    name: 'NotebookLM（Google）',
+    badge: '無料・インストール不要',
+    desc: 'まず手元のPDFや資料を読み込んで要約・質疑応答・クイズを作りたいなら一番手軽な入口です。',
+    url: 'https://notebooklm.google.com/',
+    cardId: '#tool-notebooklm'
+  },
+  manus: {
+    name: 'Manus（Manus 2.0 / Studio）',
+    badge: '無料枠あり・ブラウザ完結',
+    desc: '会社PCにソフトを入れられなくても、ブラウザに資料をドロップするだけで調査〜スライド・Web資料まで一気通貫で体験できます。',
+    url: 'https://manus.im/',
+    cardId: '#tool-manus'
+  },
+  muse: {
+    name: 'Meta Muse',
+    badge: '無料枠あり・スマホ対応',
+    desc: 'クラウドで裏側から動き続ける個人秘書タイプ。スマホから日常のリサーチやアプリ連携タスクを頼むのに向いています。',
+    url: 'https://muse.ai/',
+    cardId: '#tool-muse'
+  },
+  cowork: {
+    name: 'Claude Cowork（Claude Desktop）',
+    badge: '有料約3,000円/月〜・日本語＆Office最強',
+    desc: '非エンジニア向けに設計された公式アプリ。自然な日本語とWord/Excel/PDFの扱いやすさを重視する方に最有力です。',
+    url: 'https://claude.com/product/cowork',
+    cardId: '#tool-cowork'
+  },
+  chatgpt: {
+    name: 'ChatGPT デスクトップアプリ（Work ＋ Codex）',
+    badge: '無料枠あり・ChatGPTの延長',
+    desc: '普段のChatGPTアカウントのままステップアップ可能。調査・資料は普段の会話画面（Work）、フォルダ直接編集は左メニューのCodexが使えます。',
+    url: 'https://chatgpt.com/',
+    cardId: '#tool-chatgpt'
+  },
+  antigravity: {
+    name: 'Google Antigravity',
+    badge: '無料枠あり・同時調査＆HTML制作に強い',
+    desc: 'Googleアカウントがあれば無料から試せます。複数の調べものや別視点レビューを同時進行で回してHTML/配布資料を作るのに最適です。',
+    url: 'https://antigravity.google/',
+    cardId: '#tool-antigravity'
+  }
+};
+
+function goStep2(branch) {
+  document.getElementById('quizStep1').style.display = 'none';
+  document.getElementById('quizStep2NoApp').style.display = branch === 'noapp' ? 'block' : 'none';
+  document.getElementById('quizStep2App').style.display = branch === 'app' ? 'block' : 'none';
+  document.getElementById('quizReset').style.display = 'inline-block';
+  const focusTarget = document.getElementById(branch === 'noapp' ? 'quizStep2NoAppQ' : 'quizStep2AppQ');
+  if (focusTarget) focusTarget.focus();
+}
+
+function selectToolAndGoWorksheet(key) {
+  const cb = document.querySelector('#wsTools input[data-key="' + key + '"]');
+  if (cb) cb.checked = true;
+  const outro = document.getElementById('outro');
+  if (outro) outro.scrollIntoView({ behavior: 'smooth' });
+}
+
+function showResult(key) {
+  const r = RESULTS[key];
+  if (!r) return;
+  document.getElementById('quizStep1').style.display = 'none';
+  document.getElementById('quizStep2NoApp').style.display = 'none';
+  document.getElementById('quizStep2App').style.display = 'none';
+
+  const box = document.getElementById('quizResult');
+  box.textContent = '';
+
+  const badgeEl = document.createElement('div');
+  badgeEl.style.cssText = 'font-size:12px;font-weight:700;color:#059669;margin-bottom:4px;';
+  badgeEl.textContent = 'あなたへのおすすめ（' + r.badge + '）';
+
+  const nameEl = document.createElement('div');
+  nameEl.style.cssText = 'font-size:18px;font-weight:700;color:#0F172A;margin-bottom:6px;';
+  nameEl.textContent = r.name;
+
+  const descEl = document.createElement('p');
+  descEl.style.cssText = 'margin:0 0 8px;font-size:13.8px;color:#334155;';
+  descEl.textContent = r.desc;
+
+  const actions = document.createElement('div');
+  actions.className = 'quiz-result-actions';
+
+  const jumpBtn = document.createElement('button');
+  jumpBtn.type = 'button';
+  jumpBtn.className = 'quiz-jump-btn';
+  jumpBtn.textContent = 'このツールを準備シートにチェックして進む →';
+  jumpBtn.addEventListener('click', () => selectToolAndGoWorksheet(key));
+
+  const detailLink = document.createElement('a');
+  detailLink.href = r.cardId;
+  detailLink.style.cssText = 'font-weight:700;font-size:13.2px;';
+  detailLink.textContent = 'このツールの解説を見る ↓';
+
+  const extLink = document.createElement('a');
+  extLink.href = r.url;
+  extLink.target = '_blank';
+  extLink.rel = 'noopener noreferrer';
+  extLink.style.cssText = 'font-weight:700;font-size:13.2px;';
+  extLink.textContent = '公式サイトを開く ↗';
+
+  actions.append(jumpBtn, detailLink, extLink);
+  box.append(badgeEl, nameEl, descEl, actions);
+
+  box.style.display = 'block';
+  document.getElementById('quizReset').style.display = 'inline-block';
+  box.focus();
+}
+
+function resetQuiz() {
+  document.getElementById('quizStep1').style.display = 'block';
+  document.getElementById('quizStep2NoApp').style.display = 'none';
+  document.getElementById('quizStep2App').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizReset').style.display = 'none';
+  const q1 = document.getElementById('quizStep1Q');
+  if (q1) q1.focus();
+}
+
+// Mirror worksheet inputs cleanly for printing
+function syncPrintMirrors() {
+  [['wsField1', 'ws1', 'ws1Print'], ['wsField2', 'ws2', 'ws2Print'], ['wsField4', 'ws4', 'ws4Print']].forEach(([fId, inId, prId]) => {
+    const val = document.getElementById(inId).value.trim();
+    const field = document.getElementById(fId);
+    const pr = document.getElementById(prId);
+    pr.textContent = val;
+    field.classList.toggle('has-val', val.length > 0);
+  });
+}
+window.addEventListener('beforeprint', syncPrintMirrors);
+function printGuide() {
+  syncPrintMirrors();
+  window.print();
+}
+
+// Copy worksheet summary
+function copyWorksheet(btn) {
+  const v1 = document.getElementById('ws1').value.trim() || '（未記入）';
+  const v2 = document.getElementById('ws2').value.trim() || '（未記入）';
+  const tools = Array.from(document.querySelectorAll('#wsTools input:checked')).map(el => el.value).join(' / ') || '（未選択）';
+  const v4 = document.getElementById('ws4').value.trim() || '（未記入）';
+  const out = `【最初の一歩 準備シート】\n1. 試したい仕事・お題：${v1}\n2. 手元の材料：${v2}\n3. 気になるツール：${tools}\n4. 聞きたいこと・不安：${v4}`;
+  copyTextWithFallback(out, btn, 'コピーしました！そのままチャット等に貼れます ✓', 2200);
+}
+</script>
+</body>
+</html>
