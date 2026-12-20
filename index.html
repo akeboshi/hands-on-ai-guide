@@ -82,6 +82,83 @@ body {
   align-items: center;
   gap: 6px;
 }
+.site-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.site-tabs a {
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 5px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  background: #F1F5F9;
+  border: 1px solid var(--border-soft);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.site-tabs a:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: #BFDBFE;
+}
+.site-tabs a.current {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+.subnav {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border-soft);
+  padding: 8px 16px;
+}
+.subnav-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.subnav-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: 4px;
+}
+.next-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 20px;
+}
+.next-card {
+  display: block;
+  text-decoration: none;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 16px 18px;
+  color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.next-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.08);
+}
+.next-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--primary);
+  display: block;
+  margin-bottom: 4px;
+}
+.next-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0F172A;
+}
 .nav-links {
   display: flex;
   flex-wrap: wrap;
@@ -811,11 +888,17 @@ footer {
   }
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-links a { flex-shrink: 0; }
-  .hero-points, .grid-2, .grid-3, .pick-grid { grid-template-columns: 1fr; }
+  .hero-points, .grid-2, .grid-3, .pick-grid, .next-nav { grid-template-columns: 1fr; }
+  .site-tabs { width: 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .site-tabs::-webkit-scrollbar { display: none; }
+  .site-tabs a { flex-shrink: 0; }
+  .subnav-inner { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .subnav-inner::-webkit-scrollbar { display: none; }
+  .subnav-label { flex-shrink: 0; }
   .ba-row { grid-template-columns: 1fr; }
   .ba-arrow { transform: rotate(90deg); }
   .wrap { padding: 14px 12px 56px; }
-  .section { padding: 18px 14px; scroll-margin-top: 96px; }
+  .section { padding: 18px 14px; scroll-margin-top: 120px; }
   .hero { padding: 20px 16px; }
   .hero h1 { font-size: 21px; }
   .sec-title { font-size: 19px; }
@@ -864,9 +947,20 @@ footer {
 <body>
 <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
 
-<nav class="topbar" aria-label="目次ナビゲーション">
+<nav class="topbar" aria-label="サイト全体ナビゲーション">
   <div class="topbar-inner">
-    <a class="brand" href="#top">図解：手を動かすAI 実践ガイド</a>
+    <a class="brand" href="index.html">図解：手を動かすAI 実践ガイド</a>
+    <div class="site-tabs">
+      <a href="index.html" class="current" aria-current="page">1. 本編ガイド</a>
+      <a href="setup.html">2. 導入ガイド</a>
+      <a href="reference.html">3. 実践リファレンス</a>
+    </div>
+  </div>
+</nav>
+
+<nav class="subnav" aria-label="本編の目次">
+  <div class="subnav-inner">
+    <span class="subnav-label">本編：</span>
     <div class="nav-links">
       <a href="#intro">はじめに</a>
       <a href="#ch1">1. ツールと費用</a>
@@ -908,7 +1002,8 @@ footer {
     </div>
     <div class="hero-ctas">
       <a class="hero-cta primary" href="#toolFinder">まず10秒ツール診断を試す ↓</a>
-      <a class="hero-cta" href="#outro">15分お試し手順へ ↓</a>
+      <a class="hero-cta" href="setup.html">初期設定・導入ガイドへ →</a>
+      <a class="hero-cta" href="reference.html">コピペ一言集・ひな型へ →</a>
     </div>
   </div>
 </header>
@@ -1004,7 +1099,7 @@ footer {
       <div class="pick-name">Claude Cowork</div>
       <div class="pick-price">Pro 月 約3,000円〜</div>
       <div class="pick-desc">最初から非エンジニアの資料・ファイル作業向けに設計されており、<strong>日本語の自然さ・Office（Word/Excel/パワポ）の扱いやすさ・挫折しにくさ</strong>が頭一つ抜けています。英語エラーで止まりにくいのが最大の安心点。</div>
-      <div class="pick-links"><a href="#tool-cowork">詳しい本音評価 ↓</a><a href="https://claude.com/product/cowork" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+      <div class="pick-links"><a href="setup.html#cowork">導入手順へ →</a><a href="#tool-cowork">本音評価 ↓</a><a href="https://claude.com/product/cowork" target="_blank" rel="noopener noreferrer">公式 ↗</a></div>
     </div>
 
     <div class="pick-card alt-green">
@@ -1013,7 +1108,7 @@ footer {
       <div class="pick-name">Manus（2.0）</div>
       <div class="pick-price">Pro 月 約3,000円〜推奨（お試し枠あり）</div>
       <div class="pick-desc">ブラウザを開くだけで仮想PCが裏側で動き、<strong>広いWeb調査からスライド・資料の初稿（0→80点）</strong>を一気に作ってくれます。ポイント消費の読みにくさと細かい仕上げはアプリ版に一歩譲ります。</div>
-      <div class="pick-links"><a href="#tool-manus">詳しい本音評価 ↓</a><a href="https://manus.im/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+      <div class="pick-links"><a href="setup.html#manus">導入手順へ →</a><a href="#tool-manus">本音評価 ↓</a><a href="https://manus.im/" target="_blank" rel="noopener noreferrer">公式 ↗</a></div>
     </div>
 
     <div class="pick-card alt-slate">
@@ -1022,7 +1117,7 @@ footer {
       <div class="pick-name">ChatGPTアプリ（Work機能）</div>
       <div class="pick-price">契約中の Plus のまま利用可</div>
       <div class="pick-desc">いつものアカウント・画面の延長でフォルダ参照や資料づくりへ進めます。日本語のまとまりは Claude Cowork に一歩譲る場面もありますが、<strong>乗り換えコストゼロで今日から試せる</strong>のが強みです。</div>
-      <div class="pick-links"><a href="#tool-chatgpt">詳しい本音評価 ↓</a><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a></div>
+      <div class="pick-links"><a href="setup.html#chatgpt">導入手順へ →</a><a href="#tool-chatgpt">本音評価 ↓</a><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">公式 ↗</a></div>
     </div>
   </div>
   <div class="pick-subnote">
@@ -1590,7 +1685,7 @@ footer {
     </div>
   </div>
   <p style="font-size:13.5px;color:var(--muted);">※Word / Excel / PowerPoint を直接編集したい場合は、第1章で紹介した <strong>Claude Cowork / ChatGPTアプリ（Work） / Manus</strong> のように変換環境が整ったツールがスムーズです（出力の使い分けは第5章）。パソコンにアプリを入れられない場合も、ブラウザ型ツールへ資料コピー2〜3個をまとめてドラッグ＆ドロップすれば同じ効果が出ます。</p>
-  <p style="font-size:13.2px;color:var(--muted);margin-bottom:0;">💡 <strong>慣れてきたら（応用）</strong>：ファイルが増えて迷いやすくなったら「どれが最新版か」を3行書いた案内メモを先頭に置いたり、毎回同じ文体・手順を1枚のルールメモや各ツールの定番機能（スキル／プロジェクト指示）に登録するとさらに楽になります。最初は気にせず始めてOKです！</p>
+  <p style="font-size:13.2px;color:var(--muted);margin-bottom:0;">💡 <strong>慣れてきたら（応用）</strong>：ファイルが増えて迷いやすくなったら「どれが最新版か」を3行書いた案内メモを先頭に置いたり、毎回同じ文体・手順を1枚のルールメモや各ツールの定番機能（スキル／プロジェクト指示）に登録するとさらに楽になります。最初は気にせず始めてOKです！（そのまま保存して使える3職種分のひな型は <a href="reference.html#templates"><strong>実践リファレンス →</strong></a> に用意しています）</p>
 </section>
 
 <!-- CH 4 -->
@@ -1706,7 +1801,7 @@ footer {
 
   <div class="column-box">
     <div class="column-title">コラム：実はこのガイド自体も「コツ4」で作っています</div>
-    今ご覧になっているこのページも、①シニアエンジニア、②AI無料チャット経験者、③実務現場の編集者、という<strong>3つのAIレビュアーに別々の視点からダメ出しをさせ、本文・図解・スマホ/印刷の使い勝手まで繰り返し修正して仕上げています</strong>。専門用語の言い換えや安全面の穴も、その反復から見つかりました。
+    今ご覧になっているこのページも、①シニアエンジニア、②AI無料チャット経験者、③実務現場の編集者、という<strong>3つのAIレビュアーに別々の視点からダメ出しをさせ、本文・図解・スマホ/印刷の使い勝手まで繰り返し修正して仕上げています</strong>。専門用語の言い換えや安全面の穴も、その反復から見つかりました。（シーン別の定番フレーズ14選は <a href="reference.html#prompts"><strong>実践リファレンスのコピペ一言集 →</strong></a> にまとめています）
   </div>
 </section>
 
@@ -1835,7 +1930,7 @@ footer {
   </div>
 
   <!-- Browser Print PDF Mockup SVG -->
-  <div class="diagram-card">
+  <div class="diagram-card" id="fig11" style="scroll-margin-top:96px;">
     <div class="diagram-cap"><span>図11：コラム — 失敗しない「綺麗なPDF」の作り方（HTML＋ブラウザ印刷の指差しガイド）</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">超実用ワザ</span></span></div>
     <div class="svg-scroll">
     <svg viewBox="0 0 820 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HTMLをChromeやEdgeで開いてPDFに保存する際の設定ポイント図解">
@@ -2032,22 +2127,29 @@ footer {
     </svg>
     </div>
   </div>
-  <p style="font-size:13.5px;color:var(--muted);">アプリ不要で始めやすいのは <a href="https://manus.im/" target="_blank" rel="noopener noreferrer">Manus ↗</a>、PCフォルダ連携の本格運用なら <a href="https://claude.com/product/cowork" target="_blank" rel="noopener noreferrer">Claude Cowork ↗</a>・<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPTアプリ ↗</a>・<a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Google Antigravity ↗</a> が有力です。アプリ版は新しく作った「お試し用フォルダ」1つだけを指定し、初回設定（学習オフ等）は<a href="#ch1">第1章のツール別カード</a>を参照してください。なお、本格的な実力を確かめるには月額約3,000円前後の有料プランでの利用がおすすめです。</p>
+  <p style="font-size:13.5px;color:var(--muted);">アプリの入れ方・学習オフ設定・ワンクリック保存できる練習用メモ2つの手順は、下の <a href="setup.html"><strong>「2. 導入ガイド」→</strong></a> に画面イメージ付きで全部まとめています。なお、本格的な実力を確かめるには月額約3,000円前後の有料プランでの利用がおすすめです。</p>
 
   <div class="prompt-box">
     <div class="prompt-top"><span>最初の一言（共通）</span><button type="button" class="copy-btn" onclick="copyPrompt(this)">コピー</button></div>
     <div class="quote-text">この資料をもとに、初めて見る人向けの分かりやすい1ページ案内（画像やデザインも1ファイルにまとまった印刷用HTML）を作りたいです。作り始める前に、私に確認したいことを3つだけ日本語で質問してください。</div>
   </div>
 
-  <div class="ws-actions" style="margin-top:18px;">
-    <button type="button" class="btn-outline" onclick="window.print()">このガイドを印刷 / PDF保存する</button>
+  <div class="next-nav">
+    <a class="next-card" href="setup.html" style="border-color:#6EE7B7;background:#F0FDF4;">
+      <span class="next-label" style="color:#065F46;">まずはここから！初期設定の壁を越える →</span>
+      <div class="next-title">2. 導入ガイド（初期設定＆練習ファイル付き15分手順）</div>
+    </a>
+    <a class="next-card" href="reference.html" style="border-color:#93C5FD;background:#F8FAFF;">
+      <span class="next-label">使い始めたら辞書として開く →</span>
+      <div class="next-title">3. 実践リファレンス（コピペ一言集・ひな型・Q&amp;A）</div>
+    </a>
   </div>
 </section>
 
 </main>
 
 <footer>
-  非エンジニアのための「手を動かすAI」実践ガイド（第1弾・図解Web版） ／ 情報基準：2026年12月時点
+  非エンジニアのための「手を動かすAI」実践ガイド（保存版・本編ガイド） ／ 情報基準：2026年12月時点
 </footer>
 
 <script>
@@ -2134,42 +2236,48 @@ const RESULTS = {
     badge: 'ブラウザ完結・大量PDF読解に特化',
     desc: '手元のPDFや資料を読み込んで要約・質疑応答・クイズを作りたいなら一番手軽な入口です。無料枠でも実用性が高い例外的なツールです。',
     url: 'https://notebooklm.google.com/',
-    cardId: '#tool-notebooklm'
+    cardId: '#tool-notebooklm',
+    setupUrl: 'setup.html#others'
   },
   manus: {
     name: 'Manus（Manus 2.0 / Studio）',
     badge: '月約3,000円〜推奨・ブラウザ完結',
     desc: '会社PCにソフトを入れられなくても、ブラウザに資料をドロップするだけで調査〜スライド・Web資料まで一気通貫で進められます（お試し枠あり）。',
     url: 'https://manus.im/',
-    cardId: '#tool-manus'
+    cardId: '#tool-manus',
+    setupUrl: 'setup.html#manus'
   },
   muse: {
     name: 'Meta Muse',
     badge: '月約3,000円〜推奨・スマホ対応',
     desc: 'クラウドで裏側から動き続ける個人秘書タイプ。スマホから日常のリサーチやアプリ連携タスクを頼むのに向いています（お試し枠あり）。',
     url: 'https://muse.ai/',
-    cardId: '#tool-muse'
+    cardId: '#tool-muse',
+    setupUrl: 'setup.html#step0'
   },
   cowork: {
     name: 'Claude Cowork（Claude Desktop）',
     badge: 'Pro 月約3,000円〜・日本語＆Office最強',
     desc: '非エンジニア向けに設計された公式アプリ。自然な日本語とWord/Excel/PDFの扱いやすさを重視する方に最有力です。',
     url: 'https://claude.com/product/cowork',
-    cardId: '#tool-cowork'
+    cardId: '#tool-cowork',
+    setupUrl: 'setup.html#cowork'
   },
   chatgpt: {
     name: 'ChatGPT デスクトップアプリ（Work機能）',
     badge: 'Plus 月約3,000円〜推奨・ChatGPTの延長',
     desc: '普段のChatGPTアカウントのままステップアップ可能。上位モデルが使える Plus 以上で、普段の会話画面（Work機能）からフォルダ参照や調査・資料づくりまで進められます。',
     url: 'https://chatgpt.com/',
-    cardId: '#tool-chatgpt'
+    cardId: '#tool-chatgpt',
+    setupUrl: 'setup.html#chatgpt'
   },
   antigravity: {
     name: 'Google Antigravity',
     badge: '月約3,000円〜推奨・同時調査＆HTML制作に強い',
     desc: 'Googleアカウントで始められ、複数の調べものや別視点レビューを同時進行で回してHTML/配布資料を作るのに最適です（お試し枠あり）。',
     url: 'https://antigravity.google/',
-    cardId: '#tool-antigravity'
+    cardId: '#tool-antigravity',
+    setupUrl: 'setup.html#others'
   }
 };
 
@@ -2220,9 +2328,9 @@ function showResult(key) {
   extLink.textContent = '公式サイトを開く ↗';
 
   const startLink = document.createElement('a');
-  startLink.href = '#outro';
+  startLink.href = r.setupUrl || 'setup.html';
   startLink.style.cssText = 'font-weight:700;font-size:13.2px;color:#059669;';
-  startLink.textContent = '15分お試し手順へ進む →';
+  startLink.textContent = 'このツールの導入手順を見る →';
 
   actions.append(detailLink, extLink, startLink);
   box.append(badgeEl, nameEl, descEl, actions);

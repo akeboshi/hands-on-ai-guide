@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>実践リファレンス｜コピペ一言集・フォルダひな型・Q&amp;A｜手を動かすAI 実践ガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font: 'BIZ UDPGothic', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+  --bg: #F5F7FB;
+  --surface: #FFFFFF;
+  --surface-alt: #F8FAFC;
+  --ink: #1E293B;
+  --muted: #475569;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --primary: #1D4ED8;
+  --primary-dark: #1E3A8A;
+  --primary-soft: #EFF6FF;
+  --accent: #059669;
+  --accent-soft: #ECFDF5;
+  --warn: #D97706;
+  --warn-soft: #FFFBEB;
+  --shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  margin: 0; overflow-x: clip; font-family: var(--font);
+  background: var(--bg); color: var(--ink);
+  font-size: 15.5px; line-height: 1.78; -webkit-font-smoothing: antialiased;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.progress-track { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 100; }
+.progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #2563EB, #10B981); transition: width 0.1s linear; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 80;
+  background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft); padding: 10px 16px;
+}
+.topbar-inner {
+  max-width: 980px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
+}
+.brand { font-weight: 700; font-size: 14px; color: var(--primary); text-decoration: none; }
+.site-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.site-tabs a {
+  font-size: 12.5px; font-weight: 700; text-decoration: none;
+  padding: 5px 12px; border-radius: 999px;
+  color: var(--muted); background: #F1F5F9; border: 1px solid var(--border-soft);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.site-tabs a:hover { background: var(--primary-soft); color: var(--primary); border-color: #BFDBFE; }
+.site-tabs a.current { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+
+.subnav { background: #FFFFFF; border-bottom: 1px solid var(--border-soft); padding: 8px 16px; }
+.subnav-inner { max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.subnav-label { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.subnav a {
+  font-size: 12px; color: var(--muted); text-decoration: none;
+  padding: 3px 10px; border-radius: 999px; background: #F8FAFC; border: 1px solid var(--border-soft);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.subnav a:hover { background: var(--primary-soft); color: var(--primary); border-color: #93C5FD; }
+.subnav a.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2.5px solid #2563EB; outline-offset: 2px; }
+
+.wrap { max-width: 980px; width: 100%; margin: 0 auto; padding: 24px 18px 72px; }
+
+.hero {
+  background: linear-gradient(135deg, #1E293B 0%, #334155 55%, #1D4ED8 100%);
+  color: #FFFFFF; border-radius: 18px; padding: 34px 32px 26px; margin-bottom: 24px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+}
+.hero-badge {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  background: rgba(255,255,255,0.16); color: #E0E7FF;
+  padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.32; }
+.hero-sub { margin: 0 0 14px; font-size: 15.5px; color: #DBEAFE; }
+.hero-meta {
+  font-size: 12.2px; color: #BFDBFE; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 14px;
+}
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-cta {
+  display: inline-block; font-size: 13px; font-weight: 700; text-decoration: none;
+  padding: 7px 14px; border-radius: 999px;
+  color: #FFFFFF; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.38);
+}
+.hero-cta:hover { background: rgba(255,255,255,0.28); }
+.hero-cta.primary { background: #FFFFFF; color: #1E3A8A; border-color: #FFFFFF; }
+
+.section {
+  background: var(--surface); border: 1px solid var(--border-soft); border-radius: 16px;
+  padding: 28px 30px; margin-bottom: 24px; box-shadow: var(--shadow);
+  scroll-margin-top: 84px;
+}
+.sec-kicker {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--primary); background: var(--primary-soft);
+  padding: 3px 11px; border-radius: 999px; margin-bottom: 8px;
+}
+.sec-kicker.green { color: #065F46; background: var(--accent-soft); }
+.sec-title { margin: 0 0 8px; font-size: 22px; line-height: 1.35; color: #0F172A; }
+.sec-lead {
+  font-size: 15px; color: var(--muted); margin: 0 0 16px;
+  border-left: 3px solid var(--border); padding-left: 12px;
+}
+p { margin: 0 0 12px; }
+a { color: var(--primary); }
+code { background: #F1F5F9; padding: 1px 6px; border-radius: 5px; font-size: 0.92em; color: #0F172A; }
+
+/* Placeholder highlight inside prompts */
+.ph {
+  background: #FEF3C7;
+  color: #92400E;
+  font-weight: 700;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+/* Search & Filter */
+.search-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px;
+}
+.search-input {
+  flex: 1; min-width: 220px; font-family: inherit; font-size: 13.8px;
+  padding: 8px 12px; border: 1.5px solid var(--border); border-radius: 9px; background: #F8FAFC; color: var(--ink);
+}
+.result-count { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.filter-btn {
+  font-family: inherit; font-size: 12.6px; font-weight: 700;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1.5px solid var(--border); background: #FFFFFF; color: var(--muted); cursor: pointer;
+}
+.filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+.filter-btn.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+
+/* Prompt cards */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.p-card {
+  border: 1px solid var(--border-soft); border-radius: 12px; padding: 15px 16px;
+  background: #FFFFFF; display: flex; flex-direction: column; gap: 8px;
+}
+.p-card[hidden] { display: none; }
+.p-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+.p-title { margin: 0; font-weight: 700; font-size: 14.8px; color: #0F172A; }
+.p-cat {
+  font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  background: var(--primary-soft); color: var(--primary); border: 1px solid #BFDBFE;
+}
+.p-when { font-size: 12.5px; color: var(--muted); }
+.prompt-box {
+  background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 4px solid var(--primary);
+  border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-top: auto;
+}
+.prompt-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 11.5px; font-weight: 700; color: var(--primary); margin-bottom: 5px;
+}
+.quote-text { white-space: pre-wrap; color: var(--ink); line-height: 1.62; }
+.btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.copy-btn, .dl-btn {
+  font-family: inherit; font-size: 11.5px; font-weight: 700;
+  border: 1px solid #CBD5E1; background: #FFFFFF; color: var(--ink);
+  border-radius: 6px; padding: 3px 10px; cursor: pointer;
+}
+.copy-btn:hover { background: var(--primary-soft); color: var(--primary); border-color: #93C5FD; }
+.dl-btn { background: var(--accent-soft); color: #065F46; border-color: #6EE7B7; }
+.dl-btn:hover { background: #059669; color: #FFFFFF; border-color: #059669; }
+
+/* Diagrams */
+.diagram-card {
+  background: #FAFBFD; border: 1px solid var(--border-soft); border-radius: 14px;
+  padding: 16px 16px 12px; margin: 14px 0 18px;
+}
+.diagram-cap {
+  font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 10px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+}
+.diagram-tag { font-size: 11px; background: #E2E8F0; color: #334155; padding: 2px 8px; border-radius: 999px; }
+.diagram-card svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+.svg-scroll { width: 100%; }
+.mobile-scroll-hint {
+  display: none; font-size: 11px; font-weight: 700;
+  color: var(--primary); background: var(--primary-soft); padding: 2px 8px; border-radius: 999px;
+}
+
+/* Template cards */
+.tpl-card {
+  border: 1px solid var(--border-soft); border-radius: 12px; padding: 16px 18px;
+  background: #FFFFFF; margin-bottom: 14px;
+}
+.tpl-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.tpl-title { margin: 0; font-weight: 700; font-size: 15.5px; color: #0F172A; }
+.tpl-sub { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+
+/* QA cards */
+.qa-card {
+  border: 1px solid var(--border-soft); border-left: 4px solid var(--warn);
+  border-radius: 10px; padding: 14px 16px; background: #FFFFFF; margin-bottom: 12px;
+}
+.qa-q { font-weight: 700; font-size: 14.8px; color: #0F172A; margin-bottom: 6px; }
+.qa-a { font-size: 13.6px; color: #334155; margin: 0; }
+
+.next-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+.next-card {
+  display: block; text-decoration: none; background: #FFFFFF;
+  border: 1.5px solid var(--border-soft); border-radius: 14px; padding: 18px 20px; color: var(--ink);
+}
+.next-card:hover { border-color: var(--primary); box-shadow: 0 6px 18px rgba(29,78,216,0.08); }
+.next-label { font-size: 11.5px; font-weight: 700; color: var(--primary); display: block; margin-bottom: 4px; }
+.next-title { font-size: 16px; font-weight: 700; color: #0F172A; }
+
+footer { text-align: center; font-size: 12.5px; color: var(--muted); padding: 8px 16px 36px; }
+
+@media (max-width: 760px) {
+  .topbar { padding: 8px 12px; }
+  .site-tabs {
+    width: 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .site-tabs::-webkit-scrollbar { display: none; }
+  .site-tabs a { flex-shrink: 0; }
+  .subnav-inner { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .subnav-inner::-webkit-scrollbar { display: none; }
+  .subnav a, .subnav-label { flex-shrink: 0; }
+  .grid-2, .next-nav { grid-template-columns: 1fr; }
+  .wrap { padding: 14px 12px 48px; }
+  .section { padding: 18px 14px; scroll-margin-top: 120px; }
+  .hero { padding: 22px 16px; }
+  .hero h1 { font-size: 21px; }
+  .sec-title { font-size: 19px; }
+  .svg-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .svg-scroll svg { min-width: 660px; }
+  .mobile-scroll-hint { display: inline-block; }
+}
+@media print {
+  .topbar, .subnav, .progress-track, .hero-ctas, .search-row, .filter-bar, .btn-group, .copy-btn, .dl-btn, .next-nav, .mobile-scroll-hint { display: none !important; }
+  body { background: #FFFFFF !important; color: #000000 !important; font-size: 10pt; }
+  .wrap { max-width: 100%; padding: 0; }
+  .hero { background: #FFFFFF !important; color: #000000 !important; border: 2px solid #000000; box-shadow: none; }
+  .hero h1, .hero-sub, .hero-meta, .hero-badge { color: #000000 !important; }
+  .hero-badge { background: #FFFFFF !important; border: 1px solid #333333; }
+  .section { box-shadow: none; border: none; padding: 0; margin-bottom: 18px; }
+  .p-card[hidden] { display: flex !important; }
+  .svg-scroll { overflow: visible !important; }
+  .svg-scroll svg { min-width: 0 !important; width: 100% !important; }
+  .p-card, .tpl-card, .qa-card, .diagram-card { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+<div class="sr-only" id="liveAnnounce" aria-live="polite"></div>
+
+<nav class="topbar" aria-label="サイト全体ナビゲーション">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">図解：手を動かすAI 実践ガイド</a>
+    <div class="site-tabs">
+      <a href="index.html">1. 本編ガイド</a>
+      <a href="setup.html">2. 導入ガイド</a>
+      <a href="reference.html" class="current" aria-current="page">3. 実践リファレンス</a>
+    </div>
+  </div>
+</nav>
+
+<nav class="subnav" aria-label="このページの目次">
+  <div class="subnav-inner">
+    <span class="subnav-label">このページ：</span>
+    <a href="#prompts">① シーン別コピペ一言集</a>
+    <a href="#templates">② 背景フォルダひな型（保存可）</a>
+    <a href="#qa">③ 運用中のつまずき対策 Q&amp;A</a>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+<header class="hero">
+  <div class="hero-badge">保存版・実践リファレンス</div>
+  <h1>手を動かすときに開く「コピペ一言集・ひな型・Q&amp;A」</h1>
+  <p class="hero-sub">使い始めたあとにそのまま貼り付けて使える定番フレーズ14選、ワンクリックで保存できる背景フォルダのひな型4種、運用中のトラブル解決集をまとめました。</p>
+  <div class="hero-meta">
+    <span>収録：コピペ一言14選 ／ フォルダひな型4種 ／ 運用Q&amp;A 8問</span>
+    <span>実務で困ったときに辞書として開けます</span>
+  </div>
+  <div class="hero-ctas">
+    <a class="hero-cta primary" href="#prompts">コピペ一言集（14選） ↓</a>
+    <a class="hero-cta" href="#templates">フォルダひな型を保存 ↓</a>
+    <a class="hero-cta" href="#qa">困ったときの Q&amp;A ↓</a>
+  </div>
+</header>
+
+<!-- SECTION 1: PROMPT LIBRARY -->
+<section class="section" id="prompts">
+  <span class="sec-kicker">① プロンプトライブラリ</span>
+  <h2 class="sec-title">シーン別・そのまま使える「コピペ一言集」（14選）</h2>
+  <p class="sec-lead">黄色く色が付いた <span class="ph">【 】</span> の中だけ自分の案件に合わせて書き換えて使ってください。<br><small>※ブラウザ型ツール（Manus 等）でファイルを添付して使う場合は、「このフォルダの」を「添付した」に変えてもそのままでも通じます。</small></p>
+
+  <div class="search-row">
+    <label for="promptSearch" class="sr-only">一言集をキーワードで絞り込む</label>
+    <input id="promptSearch" class="search-input" type="search" placeholder="キーワードで探す（例：スライド、見積、メール、問題集、HTML）" oninput="applyPromptFilter()">
+    <span class="result-count" id="resultCount" aria-live="polite">14件表示中</span>
+  </div>
+
+  <div class="filter-bar" role="group" aria-label="一言集のカテゴリ絞り込み">
+    <button type="button" class="filter-btn active" aria-pressed="true" data-cat="all" onclick="selectCategory('all', this)">すべて（14）</button>
+    <button type="button" class="filter-btn" aria-pressed="false" data-cat="basic" onclick="selectCategory('basic', this)">基本の段取り（3）</button>
+    <button type="button" class="filter-btn" aria-pressed="false" data-cat="sales" onclick="selectCategory('sales', this)">企画・営業（2）</button>
+    <button type="button" class="filter-btn" aria-pressed="false" data-cat="admin" onclick="selectCategory('admin', this)">管理職・事務（4）</button>
+    <button type="button" class="filter-btn" aria-pressed="false" data-cat="edu" onclick="selectCategory('edu', this)">教育・個別指導（2）</button>
+    <button type="button" class="filter-btn" aria-pressed="false" data-cat="finish" onclick="selectCategory('finish', this)">裏取り・仕上げ（3）</button>
+  </div>
+
+  <div class="grid-2" id="promptGrid">
+    <!-- 1 -->
+    <div class="p-card" data-cat="basic">
+      <div class="p-head"><h3 class="p-title">1. 最初の逆質問（方向ズレ防止）</h3><span class="p-cat">基本の段取り</span></div>
+      <div class="p-when">使いどころ：あらゆる資料づくり・調査の1通目</div>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのままコピー</span><button type="button" class="copy-btn" aria-label="1.最初の逆質問をコピー" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">このフォルダの資料をもとに<span class="ph">【作りたい資料】</span>を作りたいです。いきなり作り始めないでください。まず、誰に・何を・どのくらいの分量で届けるべきか、判断に必要な質問を私に1つずつ聞いてください。方針が揃ってから作成に入りましょう。</div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="p-card" data-cat="basic">
+      <div class="p-head"><h3 class="p-title">2. 目次とステップ案だけ先に作る</h3><span class="p-cat">基本の段取り</span></div>
+      <div class="p-when">使いどころ：Claude Cowork の上限節約・Manus のポイント節約</div>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのままコピー</span><button type="button" class="copy-btn" aria-label="2.目次とステップ案をコピー" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">まだ本文や完成ファイルは作らないでください。まず「全体の目次案（見出しと各パートの要点）」と「作業ステップ案」だけ出して、私と合意してから作成に進んでください。</div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="p-card" data-cat="basic">
+      <div class="p-head"><h3 class="p-title">3. 良い見本（お手本ファイル）を真似して作る</h3><span class="p-cat">基本の段取り</span></div>
+      <div class="p-when">使いどころ：以前好評だった資料の構成・トーンを再現したいとき</div>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのままコピー</span><button type="button" class="copy-btn" aria-label="3.お手本ファイル参照をコピー" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">フォルダ内の<span class="ph">【お手本資料.docx】</span>の構成・見出しの付け方・丁寧なトーンを参考にしながら、今回の材料で新しい<span class="ph">【提案書／報告書】</span>を作ってください。</div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="p-card" data-cat="sales">
+      <div class="p-head"><h3 class="p-title">4. 上役・役員向け5枚スライド＆想定問答</h3><span class="p-cat">企画・営業</span></div>
+      <div class="p-when">使いどころ：決裁プレゼン・月次報告・予算相談</div>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのままコピー</span><button type="button" class="copy-btn" aria-label="4.上役向けスライドをコピー" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">フォルダ内の経緯メモと数値データをもとに、<span class="ph">【部長／役員】</span>向けの結論ファースト5枚スライド（PowerPoint <code>.pptx</code> の下書き）を作ってください。あわせて、この相手から飛んできそうな厳しい質問5つと、数字の根拠を添えた回答案を別メモにまとめてください。</div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="p-card" data-cat="sales">
+      <div class="p-head"><h3 class="p-title">5. 特定顧客に合わせた提案書ドラフト</h3><span class="p-cat">企画・営業</span></div>
+      <div class="p-when">使いどころ：商談メモ＋料金表の背景フォルダから提案するとき</div>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのままコピー</span><button type="button" class="copy-btn" aria-label="5.特定顧客向け提案書をコピー" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">フォルダ内の過去の商談議事録と顧客課題メモを読み込み、相手が一番気にしている<span class="ph">【コスト／導入の手間】</span>に正面から答える提案書の下書きを作ってください。専門用語は避け、導入後のビフォー／アフターが1目で分かる比較表を入れてください。</div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="p-card" data-cat="admin">
+      <div class="p-head"><h3 class="p-title">6. 複数社の見積り・提案書の比較評価表</h3><span class="p-cat">管理職・事務</span></div>
+      <div class="p-when">使いどころ：相見積もり比較（※GmailやGoogleドライブ等の連携を使わず、この案件だけの専用フォルダ＆新しいチャットで実行／<a href="index.html#ch6">本編・第6章</a>）</div>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのままコピー</span><button type="button" class="copy-btn" aria-label="6.見積比較表をコピー" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">フォルダ内の各社見積と当社の選定条件をもとに、条件を揃えた比較表（Excel）を作ってください。単純な総額だけでなく「A社には含まれるがB社は別途費用になりそうな隠れコスト」と、各社へ確認すべき質問リストも抽出してください。不明な項目は推測せず「記載なし」と明記してください。</div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="p-card" data-cat="admin">
+      <div class="p-head"><h3 class="p-title">7. 複数回の議事録から「宿題・未決定」抽出</h3><span class="p-cat">管理職・事務</span></div>
+      <div class="p-when">使いどころ：定例会議の抜け漏れ防止・引き継ぎ準備</div>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのままコピー</span><button type="button" class="copy-btn" aria-label="7.議事録の宿題抽出をコピー" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">フォルダ内の直近<span class="ph">【3回分】</span>の議事録を読み比べ、①決定済み事項、②誰が・いつまでにやる宿題一覧、③議論したまま結論が出ていない未決定事項、の3つを一覧表に整理してください。担当者や期限が曖昧な項目には「要確認」マークを付けてください。</div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="p-card" data-cat="admin">
+      <div class="p-head"><h3 class="p-title">8. 新人研修・社内マニュアルの迷わない刷新</h3><span class="p-cat">管理職・事務</span></div>
+      <div class="p-when">使いどころ：古い手順書と過去質問ログを1本に統合するとき</div>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのままコピー</span><button type="button" class="copy-btn" aria-label="8.新人マニュアル刷新をコピー" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">現行の手順書と「過去の新人からの質問メモ」を統合し、入社1週目の人が迷わない順番に並べ替えたガイドを作ってください。よくあるミスは目立つ注意点ボックスにし、最後に「初週チェックリスト」を付けてください。</div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="p-card" data-cat="admin">
+      <div class="p-head"><h3 class="p-title">9. 社内案内・取引先メールの下書き＆トーン調整</h3><span class="p-cat">管理職・事務</span></div>
+      <div class="p-when">使いどころ：要点メモから角の立たない案内文や返信メールを作るとき</div>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのままコピー</span><button type="button" class="copy-btn" aria-label="9.案内メール下書きをコピー" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">フォルダ内の経緯メモをもとに、<span class="ph">【社内全体／取引先の担当者】</span>向けの案内メール下書きを作ってください。件名・結論・期日・問い合わせ先が30秒で伝わる構成にし、「やや丁寧め」と「簡潔め」の2パターンを出してください。</div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="p-card" data-cat="edu">
+      <div class="p-head"><h3 class="p-title">10. 特定の一人向け「15分・弱点克服問題集」</h3><span class="p-cat">教育・個別指導</span></div>
+      <div class="p-when">使いどころ：過去回答・性格・好きな話題のフォルダから教材を作るとき</div>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのままコピー</span><button type="button" class="copy-btn" aria-label="10.弱点克服問題集をコピー" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">フォルダ内のプロフィールと過去の回答傾向を読み込み、Aさんが特につまずいている<span class="ph">【単元・パターン】</span>に絞った15分ミニ問題集（全6問＋丁寧な解説）を作ってください。最初2問は自信がつく易しめから始め、Aさんの好きな<span class="ph">【野球／料理など】</span>を例え話に取り入れてください。</div>
+      </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="p-card" data-cat="edu">
+      <div class="p-head"><h3 class="p-title">11. 前回の結果をフォルダに足して次回を更新</h3><span class="p-cat">教育・個別指導</span></div>
+      <div class="p-when">使いどころ：背景フォルダを「育てる」2回目以降のサイクル（営業フォローにも応用可）</div>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのままコピー</span><button type="button" class="copy-btn" aria-label="11.次回プラン更新をコピー" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">今回の結果メモをフォルダに新しく追加しました。前回の記録と読み比べて、①できるようになったこと（褒めるポイント）、②まだ残っている課題、を整理したうえで、次回の<span class="ph">【問題集／フォロー提案】</span>とフォルダ用の最新版まとめ（別名保存）を作ってください。</div>
+      </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="p-card" data-cat="finish">
+      <div class="p-head"><h3 class="p-title">12. 公式サイトなど大元情報の裏取り＆数字点検</h3><span class="p-cat">裏取り・仕上げ</span></div>
+      <div class="p-when">使いどころ：社外・上長へ出す前のファクトチェック</div>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのままコピー</span><button type="button" class="copy-btn" aria-label="12.公式情報の裏取りをコピー" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">この資料の中の料金・日付・制度・URLについて、公式サイトなど大元の情報源と照合してください。確認できなかった点は推測で補わず「未確認」と印を付け、資料内の数字や表記に矛盾がないか一覧で報告してください。</div>
+      </div>
+    </div>
+
+    <!-- 13 -->
+    <div class="p-card" data-cat="finish">
+      <div class="p-head"><h3 class="p-title">13. 別チャットでの「2視点ダメ出し審査」</h3><span class="p-cat">裏取り・仕上げ</span></div>
+      <div class="p-when">使いどころ：必ず<strong>新しいチャット</strong>を開き、対象ファイルを添えて渡す</div>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのままコピー（新しいチャットで）</span><button type="button" class="copy-btn" aria-label="13.別チャット審査をコピー" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">この資料は<span class="ph">【対象：〇〇／目的：〇〇／制約：〇〇】</span>に向けて作ったものです。①この分野に詳しい厳しめの専門家、②初めてこのテーマを読む忙しい非エンジニア、の2人の立場から遠慮なくダメ出しし、優先度（高・中・低）付きで具体的な直し方を出してください。</div>
+      </div>
+    </div>
+
+    <!-- 14 -->
+    <div class="p-card" data-cat="finish">
+      <div class="p-head"><h3 class="p-title">14. そのまま綺麗に配れる「印刷用HTML」化</h3><span class="p-cat">裏取り・仕上げ</span></div>
+      <div class="p-when">使いどころ：配布マニュアル・問題集・チラシを崩れず仕上げたいとき（保存後に <code>Ctrl+P</code> / <code>⌘+P</code> → PDF保存）</div>
+      <div class="prompt-box">
+        <div class="prompt-top"><span>そのままコピー</span><button type="button" class="copy-btn" aria-label="14.印刷用HTML化をコピー" onclick="copyPrompt(this)">コピー</button></div>
+        <div class="quote-text">この内容を、画像やデザインも1ファイルにまとまった印刷用HTMLファイルにしてください。A4縦・白背景・くっきりした黒文字をベースにし、表や見出しがページの途中で変に切れないように整えてください（印刷時にブラウザで「PDFに保存」する前提です）。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: FOLDER TEMPLATES -->
+<section class="section" id="templates">
+  <span class="sec-kicker green">② 背景資料フォルダひな型（ワンクリック保存）</span>
+  <h2 class="sec-title">そのままフォルダに入れられる「背景メモ」テンプレート4種</h2>
+  <p class="sec-lead">緑の<strong>「ファイル保存 ↓」</strong>を押すと自動で「ダウンロード」フォルダに <code>.txt</code> として保存されます。<strong>ダブルクリックするとメモ帳（Macはテキストエディット）で開く</strong>ので、実名や社外秘は「X社」「生徒A」などのダミー名に書き換えて上書き保存し、案件フォルダへ入れてください。</p>
+
+  <div class="diagram-card">
+    <div class="diagram-cap"><span>図R1：背景資料フォルダ内の理想の並び方（最新版だけ中、旧版は外）</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">フォルダ構造</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 820 148" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="背景資料フォルダ内に最新版ファイルだけを置き、旧版は別フォルダへ退避する構成図">
+      <rect x="8" y="8" width="494" height="132" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+      <text x="24" y="30" font-size="12.5" font-weight="700" fill="#065F46">📁 AIに見せる作業フォルダ（コピーのみ・最新版3〜10個）</text>
+      <rect x="24" y="42" width="222" height="36" rx="6" fill="#FFFFFF" stroke="#6EE7B7"/>
+      <text x="34" y="58" font-size="11" font-weight="700" fill="#1E3A8A">00_このフォルダの見方.txt</text>
+      <text x="34" y="72" font-size="9.8" fill="#475569">（増えてきたら先頭に3行案内）</text>
+      <rect x="258" y="42" width="228" height="36" rx="6" fill="#FFFFFF" stroke="#6EE7B7"/>
+      <text x="268" y="58" font-size="11" font-weight="700" fill="#065F46">00_相手プロフィールメモ.txt</text>
+      <text x="268" y="72" font-size="9.8" fill="#475569">（下のひな型1〜3を保存して編集）</text>
+      <rect x="24" y="88" width="462" height="38" rx="6" fill="#FFFFFF" stroke="#A7F3D0"/>
+      <text x="36" y="106" font-size="11" fill="#1E293B">01_最新データ.csv ／ 02_直近議事録.docx ／ 03_お手本資料.docx</text>
+      <text x="36" y="120" font-size="9.8" fill="#047857">→ これだけ揃えれば、AIが迷わず一発で精度高く動きます</text>
+
+      <rect x="524" y="8" width="288" height="132" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5,3"/>
+      <text x="540" y="30" font-size="12" font-weight="700" fill="#475569">📦 退避フォルダ（AIに見せない）</text>
+      <text x="540" y="56" font-size="11" fill="#64748B">・過去のボツ案、去年の旧版</text>
+      <text x="540" y="76" font-size="11" fill="#64748B">・原本ファイル（必ずここ）</text>
+      <text x="540" y="96" font-size="11" fill="#64748B">・重すぎるスキャン画像PDF</text>
+      <text x="540" y="122" font-size="10.4" font-weight="700" fill="#B45309">※古い数字が混ざるのを防ぐコツ！</text>
+    </svg>
+    </div>
+  </div>
+
+  <div class="tpl-card">
+    <div class="tpl-head">
+      <h3 class="tpl-title">ひな型1（企画・営業）：<code>00_X社_顧客課題メモ.txt</code></h3>
+    </div>
+    <div class="tpl-sub">提案書・商談フォローメール・役員報告の土台になる背景ファイルです。</div>
+    <div class="prompt-box">
+      <div class="prompt-top">
+        <span>00_X社_顧客課題メモ.txt</span>
+        <div class="btn-group">
+          <button type="button" class="dl-btn" aria-label="00_X社_顧客課題メモ.txtを保存" onclick="downloadSample('00_X社_顧客課題メモ.txt', this)">ファイル保存 ↓</button>
+          <button type="button" class="copy-btn" aria-label="ひな型1をコピー" onclick="copyPrompt(this)">コピー</button>
+        </div>
+      </div>
+      <div class="quote-text">【顧客（ダミー名）】X社（業種：〇〇／従業員規模：約〇〇名）
+【決裁者・担当者の関心事】
+・担当者：現場の入力作業の手間を減らしたい
+・決裁者：初期費用と半年以内の回収見込みを重視
+【これまでの経緯（日付順）】
+・2026/10/10 初回ヒアリング：現行Excel管理のミスが月3件発生
+・2026/11/05 デモ実施：操作画面は好評、データ移行の工数を懸念
+【今回のゴール】次回提案で「移行サポート込みの安心感」を伝える5枚資料を作る
+【NG・注意点】専門用語は避ける／他社名を出さない</div>
+    </div>
+  </div>
+
+  <div class="tpl-card">
+    <div class="tpl-head">
+      <h3 class="tpl-title">ひな型2（管理職・事務）：<code>00_課内方針と定例メモ.txt</code></h3>
+    </div>
+    <div class="tpl-sub">週報まとめ・新人研修資料・業務引き継ぎ書をブレずに作る土台です。</div>
+    <div class="prompt-box">
+      <div class="prompt-top">
+        <span>00_課内方針と定例メモ.txt</span>
+        <div class="btn-group">
+          <button type="button" class="dl-btn" aria-label="00_課内方針と定例メモ.txtを保存" onclick="downloadSample('00_課内方針と定例メモ.txt', this)">ファイル保存 ↓</button>
+          <button type="button" class="copy-btn" aria-label="ひな型2をコピー" onclick="copyPrompt(this)">コピー</button>
+        </div>
+      </div>
+      <div class="quote-text">【チーム概要】〇〇課（メンバー〇名／うち今年度新人〇名）
+【今期の重点テーマ】
+1. 問い合わせ対応の属人化解消（FAQ整備）
+2. 月末締め作業のミス削減
+【資料のトーン・社内ルール】
+・結論を最初に1行で書く（箇条書き中心）
+・専門用語には必ずカッコで簡単な言い換えを添える
+【よく詰まるポイント】経費精算の領収書ルール、顧客登録の二重チェック手順</div>
+    </div>
+  </div>
+
+  <div class="tpl-card">
+    <div class="tpl-head">
+      <h3 class="tpl-title">ひな型3（教育・個別指導）：<code>00_生徒A_プロフィール特性メモ.txt</code></h3>
+    </div>
+    <div class="tpl-sub">特定の一人の得意・苦手・性格に合わせた問題集や声かけを作る土台です。</div>
+    <div class="prompt-box">
+      <div class="prompt-top">
+        <span>00_生徒A_プロフィール特性メモ.txt</span>
+        <div class="btn-group">
+          <button type="button" class="dl-btn" aria-label="00_生徒A_プロフィール特性メモ.txtを保存" onclick="downloadSample('00_生徒A_プロフィール特性メモ.txt', this)">ファイル保存 ↓</button>
+          <button type="button" class="copy-btn" aria-label="ひな型3をコピー" onclick="copyPrompt(this)">コピー</button>
+        </div>
+      </div>
+      <div class="quote-text">【対象（ダミー名）】生徒A（学年・段階：中学2年／目標：次の定期テストで75点以上）
+【性格・モチベーションが上がるツボ】
+・最初の1〜2問が解けると一気に乗ってくる。難問から入ると手が止まりやすい
+・野球と料理が好き（例え話に使うと理解が速い）
+【得意なこと】単純計算、図を見てイメージすること
+【苦手なこと・よくあるミス】
+・文章題から式を立てるステップ
+・移項するときのプラス／マイナス符号ミス
+【指導メモ（更新履歴）】
+・2026/11/20：ステップを2段階に分けると正答率が上がった</div>
+    </div>
+  </div>
+
+  <div class="tpl-card" style="background:#F8FAFC;">
+    <div class="tpl-head">
+      <h3 class="tpl-title">ひな型4（慣れてきたら・応用）：<code>00_このフォルダの見方.txt</code></h3>
+    </div>
+    <div class="tpl-sub">ファイルが5〜10個に増えたときに先頭へ置く3行案内メモです。AIが古い数字を拾う事故を防ぎます（※最初から無理に作らなくてOK）。</div>
+    <div class="prompt-box">
+      <div class="prompt-top">
+        <span>00_このフォルダの見方.txt</span>
+        <div class="btn-group">
+          <button type="button" class="dl-btn" aria-label="00_このフォルダの見方.txtを保存" onclick="downloadSample('00_このフォルダの見方.txt', this)">ファイル保存 ↓</button>
+          <button type="button" class="copy-btn" aria-label="ひな型4をコピー" onclick="copyPrompt(this)">コピー</button>
+        </div>
+      </div>
+      <div class="quote-text">【最新版（最優先で参照）】01_2026年12月_最新見積条件.csv、00_X社_顧客課題メモ.txt
+【参考のみ（数字は古い可能性あり）】old_昨年提案書.docx
+【出力の好み】です・ます調／専門用語控えめ／表は3〜4列以内でスッキリ</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: OPERATIONAL Q&A -->
+<section class="section" id="qa">
+  <span class="sec-kicker">③ 運用中のトラブル解決</span>
+  <h2 class="sec-title">使い始めてからよくある「つまずき対策 Q&amp;A」（8選）</h2>
+  <p class="sec-lead">実際に業務や学習で使い込むと必ず一度はぶつかる困りごとと、すぐ効く対処法です。</p>
+
+  <div class="qa-card">
+    <div class="qa-q">Q1. 作業の途中で「利用上限に達しました」と止まってしまった！</div>
+    <p class="qa-a"><strong>対処法：</strong>まず、それまでにできたファイルは手元フォルダにそのまま残っているので安心してください。次回から上限を長持ちさせるには、① いきなり長文を作らず「まず目次案だけ」と区切る、② 重いスキャンPDFを毎回丸ごと読ませず最初にAIへ「要点をテキストでまとめて」と頼んで <code>.txt</code> メモにしておく、の2つが一番効きます。</p>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q2. 同じチャットで10回以上修正していたら、AIが前のボツ案を混ぜてきた…</div>
+    <p class="qa-a"><strong>対処法：</strong>会話が長くなりすぎてAIの頭が混乱する定番現象です。今できている最新版をフォルダに保存したうえで、<strong>新しいチャットを開き</strong>「フォルダ内の最新版ファイルを読んで、〇〇だけ直してください」と引き継ぐと一瞬でスッキリします。</p>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q3. Word / Excel / PowerPoint を直接作らせたらレイアウトが崩れた！</div>
+    <p class="qa-a"><strong>対処法：</strong>① あとで自分で微調整したい Office 資料は、変換環境が整っている <strong>Claude Cowork / ChatGPT（Work） / Manus</strong> を使い、「見出しと骨子」をAI、最後の微調整1〜2割を人間で分担します。② そのまま綺麗に配りたいマニュアル・問題集・チラシは、最初から<strong>印刷用HTML → ブラウザでPDF保存</strong>に切り替えるほうが圧倒的に綺麗です（<a href="index.html#fig11">本編・図11の指差しガイド</a>）。</p>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q4. AIがもっともらしい嘘の数字や、開けないURLを混ぜてきた！</div>
+    <p class="qa-a"><strong>対処法：</strong>AIは情報が足りないときに「それっぽく補完」するクセがあります。上の「一言集12（大元情報の裏取り）」を使って「確認できない点は『未確認』と明記」と指示したうえで、<strong>社外や上長に出す重要な金額・日付・公式URLだけは最後に人間がクリック・元資料突合</strong>してください。</p>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q5. フォルダにファイルが増えてきて、昔の古い数字を拾ってしまう…</div>
+    <p class="qa-a"><strong>対処法：</strong>旧版やボツ案は「作業フォルダの外（別の保管フォルダ）」へ退避させ、AIに見せるフォルダは常に<strong>最新版の数個〜10数ファイル</strong>に絞ります。増えたら上の「ひな型4（<code>00_このフォルダの見方.txt</code>）」を先頭に置くと確実です。</p>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q6. Manus のポイントが一気に減ってしまった！節約のコツは？</div>
+    <p class="qa-a"><strong>対処法：</strong>① 曖昧な丸投げをせず「まず調査範囲とステップ案だけ出して」と確認してから走らせる、② 普段の作業は重い Max モードではなく標準モードを使う、③ ちょっとした文章の手直しや壁打ちは通常のチャット（Claude / ChatGPT）で行い、Manus は「広いWeb調査〜初稿づくり」に絞る、の3点で消費を大きく抑えられます。</p>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q7. HTMLをブラウザ印刷でPDFにしたら、上下に自分のPCの本名フォルダが印字された！</div>
+    <p class="qa-a"><strong>対処法：</strong>HTMLを Chrome または Edge で開き <code>Ctrl+P</code>（Macは <code>⌘+P</code>）→ 送信先を「<strong>PDFに保存</strong>」→「詳細設定」を開いて<strong>「ヘッダーとフッター」を OFF</strong>、<strong>「背景のグラフィック」を ON</strong> にして再保存すれば消えます（<a href="index.html#fig11">本編・図11</a>）。</p>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q8. 実際の仕事データを入れていいか迷ったときの判断ラインは？</div>
+    <p class="qa-a"><strong>対処法：</strong>迷ったら<strong>「個人名・社名・原価・非公開数字をダミー名（生徒A・X社）に置き換え、メモ帳（<code>.txt</code>）に本文だけ貼る」</strong>のが一番安全です（Wordの履歴やExcelの非表示シートがうっかり混ざるのも防げます）。ダミー化できない社外秘・個人情報は個人プランに入れず、必ず会社の法人契約ツール＋上長・IT担当の確認のもとで使います（<a href="index.html#ch6">本編・第6章ルール2</a>）。</p>
+  </div>
+
+  <p style="font-size:13.5px;color:var(--muted);margin-top:12px;">※アプリのインストールや初期設定時のつまずき（Coworkが出ない・英語ポップアップ・ブロックされた等）は <a href="setup.html#first-trouble"><strong>導入ガイドの初回あるあるQ&amp;A（5選）→</strong></a> をご覧ください。</p>
+
+  <div class="next-nav">
+    <a class="next-card" href="setup.html">
+      <span class="next-label">← 導入手順を見直す</span>
+      <div class="next-title">2. 導入ガイド（初期設定＆最初の15分）</div>
+    </a>
+    <a class="next-card" href="index.html">
+      <span class="next-label">全体像・ツール比較へ戻る →</span>
+      <div class="next-title">1. 本編ガイド（ツール比較・進め方・安全6箇条）</div>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  非エンジニアのための「手を動かすAI」実践ガイド（保存版・実践リファレンス） ／ 情報基準：2026年12月時点
+</footer>
+
+<script>
+const progressBarEl = document.getElementById('progressBar');
+const liveAnnounceEl = document.getElementById('liveAnnounce');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const denom = h.scrollHeight - h.clientHeight;
+  const pct = denom > 0 ? (h.scrollTop / denom) * 100 : 0;
+  progressBarEl.style.width = Math.min(100, Math.max(0, pct)) + '%';
+}, { passive: true });
+
+const subLinks = Array.from(document.querySelectorAll('.subnav a'));
+const secEls = subLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if ('IntersectionObserver' in window && secEls.length) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = '#' + entry.target.id;
+        subLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+      }
+    });
+  }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+  secEls.forEach(sec => io.observe(sec));
+}
+
+let activeCategory = 'all';
+function selectCategory(cat, btn) {
+  activeCategory = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    const isAct = (b === btn);
+    b.classList.toggle('active', isAct);
+    b.setAttribute('aria-pressed', String(isAct));
+  });
+  applyPromptFilter();
+}
+
+function applyPromptFilter() {
+  const q = (document.getElementById('promptSearch')?.value || '').trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll('#promptGrid .p-card').forEach(card => {
+    const catOk = (activeCategory === 'all' || card.dataset.cat === activeCategory);
+    const textOk = !q || card.innerText.toLowerCase().includes(q);
+    const visible = catOk && textOk;
+    card.hidden = !visible;
+    if (visible) shown++;
+  });
+  const counter = document.getElementById('resultCount');
+  if (counter) counter.textContent = shown + '件表示中';
+}
+
+function showCopyFeedback(btn, okText, duration) {
+  if (!btn.dataset.defaultLabel) btn.dataset.defaultLabel = btn.textContent;
+  if (btn._copyTimer) clearTimeout(btn._copyTimer);
+  btn.textContent = okText;
+  if (liveAnnounceEl) liveAnnounceEl.textContent = okText;
+  btn._copyTimer = setTimeout(() => {
+    btn.textContent = btn.dataset.defaultLabel;
+    btn._copyTimer = null;
+  }, duration);
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-9999px';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function copyPrompt(btn) {
+  const quote = btn.closest('.prompt-box')?.querySelector('.quote-text');
+  if (!quote) return;
+  const text = quote.innerText.trim();
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    navigator.clipboard.writeText(text).then(() => {
+      showCopyFeedback(btn, 'コピー済み ✓', 1500);
+    }).catch(() => {
+      const ok = fallbackCopy(text);
+      showCopyFeedback(btn, ok ? 'コピー済み ✓' : '手動コピーしてください', 1800);
+    });
+  } else {
+    const ok = fallbackCopy(text);
+    showCopyFeedback(btn, ok ? 'コピー済み ✓' : '手動コピーしてください', 1800);
+  }
+}
+
+function downloadSample(filename, btn) {
+  const quote = btn.closest('.prompt-box')?.querySelector('.quote-text');
+  if (!quote) return;
+  const text = quote.innerText.trim().replace(/\r?\n/g, '\r\n') + '\r\n';
+  try {
+    const blob = new Blob(['\uFEFF', text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    showCopyFeedback(btn, '保存しました ✓', 1800);
+  } catch (e) {
+    showCopyFeedback(btn, '保存失敗（コピーをお使いください）', 2200);
+  }
+}
+</script>
+</body>
+</html>

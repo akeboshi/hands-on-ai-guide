@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>導入ガイド｜ゼロから始める初期設定＆最初の15分｜手を動かすAI 実践ガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font: 'BIZ UDPGothic', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+  --bg: #F5F7FB;
+  --surface: #FFFFFF;
+  --surface-alt: #F8FAFC;
+  --ink: #1E293B;
+  --muted: #475569;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --primary: #1D4ED8;
+  --primary-dark: #1E3A8A;
+  --primary-soft: #EFF6FF;
+  --accent: #059669;
+  --accent-soft: #ECFDF5;
+  --warn: #D97706;
+  --warn-soft: #FFFBEB;
+  --danger: #DC2626;
+  --danger-soft: #FEF2F2;
+  --shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.78;
+  -webkit-font-smoothing: antialiased;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.progress-track {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; background: transparent; z-index: 100;
+}
+.progress-bar {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #2563EB, #10B981);
+  transition: width 0.1s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 80;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 10px 16px;
+}
+.topbar-inner {
+  max-width: 980px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
+}
+.brand {
+  font-weight: 700; font-size: 14px; color: var(--primary); text-decoration: none;
+}
+.site-tabs {
+  display: flex; gap: 6px; flex-wrap: wrap;
+}
+.site-tabs a {
+  font-size: 12.5px; font-weight: 700; text-decoration: none;
+  padding: 5px 12px; border-radius: 999px;
+  color: var(--muted); background: #F1F5F9; border: 1px solid var(--border-soft);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.site-tabs a:hover { background: var(--primary-soft); color: var(--primary); border-color: #BFDBFE; }
+.site-tabs a.current { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+.subnav {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border-soft);
+  padding: 8px 16px;
+}
+.subnav-inner {
+  max-width: 980px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+}
+.subnav-label { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.subnav a {
+  font-size: 12px; color: var(--muted); text-decoration: none;
+  padding: 3px 10px; border-radius: 999px; background: #F8FAFC; border: 1px solid var(--border-soft);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.subnav a:hover { background: var(--primary-soft); color: var(--primary); border-color: #93C5FD; }
+.subnav a.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+a:focus-visible, button:focus-visible { outline: 2.5px solid #2563EB; outline-offset: 2px; }
+
+.wrap { max-width: 980px; width: 100%; margin: 0 auto; padding: 24px 18px 72px; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #064E3B 0%, #047857 52%, #0F766E 100%);
+  color: #FFFFFF; border-radius: 18px; padding: 34px 32px 26px; margin-bottom: 24px;
+  box-shadow: 0 12px 32px rgba(6, 78, 59, 0.18);
+}
+.hero-badge {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  background: rgba(255,255,255,0.18); color: #D1FAE5;
+  padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.32; }
+.hero-sub { margin: 0 0 16px; font-size: 15.5px; color: #D1FAE5; }
+.hero-meta {
+  font-size: 12.2px; color: #A7F3D0; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 14px;
+}
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-cta {
+  display: inline-block; font-size: 13px; font-weight: 700; text-decoration: none;
+  padding: 7px 14px; border-radius: 999px;
+  color: #FFFFFF; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.38);
+}
+.hero-cta:hover { background: rgba(255,255,255,0.28); }
+.hero-cta.primary { background: #FFFFFF; color: #065F46; border-color: #FFFFFF; }
+.hero-cta.primary:hover { background: #ECFDF5; }
+
+/* Sections */
+.section {
+  background: var(--surface); border: 1px solid var(--border-soft); border-radius: 16px;
+  padding: 28px 30px; margin-bottom: 24px; box-shadow: var(--shadow);
+  scroll-margin-top: 84px;
+}
+.sec-kicker {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--primary); background: var(--primary-soft);
+  padding: 3px 11px; border-radius: 999px; margin-bottom: 8px;
+}
+.sec-kicker.green { color: #065F46; background: var(--accent-soft); }
+.sec-title { margin: 0 0 8px; font-size: 22px; line-height: 1.35; color: #0F172A; }
+.sec-lead {
+  font-size: 15px; color: var(--muted); margin: 0 0 18px;
+  border-left: 3px solid var(--border); padding-left: 12px;
+}
+h3 {
+  margin: 24px 0 10px; font-size: 17px; color: #0F172A;
+  display: flex; align-items: center; gap: 8px;
+}
+h3::before {
+  content: ""; display: inline-block; width: 5px; height: 18px; border-radius: 3px;
+  background: var(--primary); flex-shrink: 0;
+}
+p { margin: 0 0 12px; }
+a { color: var(--primary); }
+code {
+  background: #F1F5F9; padding: 1px 6px; border-radius: 5px; font-size: 0.92em; color: #0F172A;
+}
+
+/* Route branch selector */
+.route-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 6px; }
+.route-card {
+  display: block; text-decoration: none; color: var(--ink);
+  border: 1.5px solid var(--border-soft); border-radius: 12px; padding: 14px 15px;
+  background: #FFFFFF; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.route-card:hover { border-color: var(--primary); box-shadow: 0 6px 16px rgba(29,78,216,0.08); }
+.route-card.best { border-color: var(--primary); background: #F8FAFF; }
+.route-tag {
+  display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+  border-radius: 999px; background: var(--primary-soft); color: var(--primary); margin-bottom: 5px;
+}
+.route-card.best .route-tag { background: var(--primary); color: #FFFFFF; }
+.route-card.green .route-tag { background: var(--accent-soft); color: #065F46; }
+.route-name { font-weight: 700; font-size: 15px; color: #0F172A; margin-bottom: 3px; }
+.route-desc { font-size: 12.6px; color: var(--muted); line-height: 1.55; }
+
+/* Step cards */
+.step-list { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0; }
+.step-item {
+  display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: start;
+  border: 1px solid var(--border-soft); border-radius: 12px; padding: 15px 16px; background: #FFFFFF;
+}
+.step-num {
+  background: var(--primary); color: #FFFFFF; font-size: 12px; font-weight: 700;
+  text-align: center; padding: 5px 8px; border-radius: 8px;
+}
+.step-num.green { background: var(--accent); }
+.step-num.warn { background: var(--warn); }
+.step-body h3 {
+  margin: 0 0 5px; font-size: 15.2px; color: #0F172A; display: block;
+}
+.step-body h3::before { display: none; }
+.step-body p { margin: 0 0 6px; font-size: 13.8px; color: #334155; }
+.step-body p:last-child { margin-bottom: 0; }
+.click-path {
+  display: inline-block; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 7px;
+  padding: 4px 10px; font-size: 13px; font-weight: 700; color: #0F172A; margin: 4px 0;
+}
+
+/* Diagrams */
+.diagram-card {
+  background: #FAFBFD; border: 1px solid var(--border-soft); border-radius: 14px;
+  padding: 16px 16px 12px; margin: 16px 0 18px;
+}
+.diagram-cap {
+  font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 10px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+}
+.diagram-tag {
+  font-size: 11px; background: #E2E8F0; color: #334155; padding: 2px 8px; border-radius: 999px;
+}
+.diagram-card svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+.svg-scroll { width: 100%; }
+.mobile-scroll-hint {
+  display: none; font-size: 11px; font-weight: 700;
+  color: var(--primary); background: var(--primary-soft); padding: 2px 8px; border-radius: 999px;
+}
+
+/* Grids, callouts, sample files */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.mini-card {
+  background: var(--surface-alt); border: 1px solid var(--border-soft);
+  border-radius: 12px; padding: 14px 16px;
+}
+.mini-card h3 { margin: 0 0 6px; font-size: 14.8px; color: #0F172A; display: block; }
+.mini-card h3::before { display: none; }
+.mini-card p, .mini-card ul { margin: 0; font-size: 13.5px; color: var(--muted); }
+.mini-card ul { padding-left: 18px; }
+.mini-card li { margin-bottom: 4px; }
+
+.callout {
+  background: var(--primary-soft); border: 1px solid #BFDBFE; border-left: 4px solid var(--primary);
+  border-radius: 10px; padding: 13px 16px; margin: 14px 0; font-size: 13.8px;
+}
+.callout.green { background: var(--accent-soft); border-color: #A7F3D0; border-left-color: var(--accent); }
+.callout.warn { background: var(--warn-soft); border-color: #FDE68A; border-left-color: var(--warn); }
+
+.prompt-box {
+  background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 4px solid var(--primary);
+  border-radius: 8px; padding: 11px 14px; margin: 12px 0; font-size: 13.5px;
+}
+.prompt-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 6px;
+}
+.quote-text { white-space: pre-wrap; color: var(--ink); line-height: 1.65; }
+.btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.copy-btn, .dl-btn {
+  font-family: inherit; font-size: 11.8px; font-weight: 700;
+  border: 1px solid #CBD5E1; background: #FFFFFF; color: var(--ink);
+  border-radius: 6px; padding: 4px 10px; cursor: pointer;
+}
+.copy-btn:hover { background: var(--primary-soft); color: var(--primary); border-color: #93C5FD; }
+.dl-btn { background: var(--accent-soft); color: #065F46; border-color: #6EE7B7; }
+.dl-btn:hover { background: #059669; color: #FFFFFF; border-color: #059669; }
+
+/* QA cards */
+.qa-card {
+  border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px 16px;
+  background: #FFFFFF; margin-bottom: 12px;
+}
+.qa-q { font-weight: 700; font-size: 14.8px; color: #0F172A; margin-bottom: 6px; }
+.qa-a { font-size: 13.6px; color: #334155; margin: 0; }
+
+/* Page footer nav */
+.next-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+.next-card {
+  display: block; text-decoration: none; background: #FFFFFF;
+  border: 1.5px solid var(--border-soft); border-radius: 14px; padding: 18px 20px;
+  color: var(--ink); transition: border-color 0.15s, box-shadow 0.15s;
+}
+.next-card:hover { border-color: var(--primary); box-shadow: 0 6px 18px rgba(29,78,216,0.08); }
+.next-label { font-size: 11.5px; font-weight: 700; color: var(--primary); display: block; margin-bottom: 4px; }
+.next-title { font-size: 16px; font-weight: 700; color: #0F172A; }
+
+footer { text-align: center; font-size: 12.5px; color: var(--muted); padding: 8px 16px 36px; }
+
+@media (max-width: 760px) {
+  .topbar { padding: 8px 12px; }
+  .site-tabs {
+    width: 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .site-tabs::-webkit-scrollbar { display: none; }
+  .site-tabs a { flex-shrink: 0; }
+  .subnav-inner { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .subnav-inner::-webkit-scrollbar { display: none; }
+  .subnav a, .subnav-label { flex-shrink: 0; }
+  .grid-2, .route-grid, .next-nav { grid-template-columns: 1fr; }
+  .step-item { grid-template-columns: 1fr; gap: 8px; }
+  .step-num { justify-self: start; }
+  .wrap { padding: 14px 12px 48px; }
+  .section { padding: 18px 14px; scroll-margin-top: 120px; }
+  .hero { padding: 22px 16px; }
+  .hero h1 { font-size: 21px; }
+  .sec-title { font-size: 19px; }
+  .diagram-card { padding: 12px 10px; }
+  .svg-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .svg-scroll svg { min-width: 660px; }
+  .mobile-scroll-hint { display: inline-block; }
+}
+@media print {
+  .topbar, .subnav, .progress-track, .hero-ctas, .btn-group, .copy-btn, .dl-btn, .next-nav, .mobile-scroll-hint { display: none !important; }
+  body { background: #FFFFFF !important; color: #000000 !important; font-size: 10pt; }
+  .wrap { max-width: 100%; padding: 0; }
+  .hero { background: #FFFFFF !important; color: #000000 !important; border: 2px solid #000000; box-shadow: none; }
+  .hero h1, .hero-sub, .hero-meta, .hero-badge { color: #000000 !important; }
+  .hero-badge { background: #FFFFFF !important; border: 1px solid #333333; }
+  .section { box-shadow: none; border: none; padding: 0; margin-bottom: 18px; }
+  .svg-scroll { overflow: visible !important; }
+  .svg-scroll svg { min-width: 0 !important; width: 100% !important; }
+  .diagram-card, .step-item, .mini-card, .qa-card, .callout, .prompt-box, .route-card { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+<div class="sr-only" id="liveAnnounce" aria-live="polite"></div>
+
+<nav class="topbar" aria-label="サイト全体ナビゲーション">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">図解：手を動かすAI 実践ガイド</a>
+    <div class="site-tabs">
+      <a href="index.html">1. 本編ガイド</a>
+      <a href="setup.html" class="current" aria-current="page">2. 導入ガイド</a>
+      <a href="reference.html">3. 実践リファレンス</a>
+    </div>
+  </div>
+</nav>
+
+<nav class="subnav" aria-label="このページの目次">
+  <div class="subnav-inner">
+    <span class="subnav-label">このページ：</span>
+    <a href="#step0">共通準備（練習フォルダ）</a>
+    <a href="#cowork">① Claude Cowork</a>
+    <a href="#manus">② Manus（ブラウザ）</a>
+    <a href="#chatgpt">③ ChatGPT（Work）</a>
+    <a href="#others">＋α NotebookLM / Antigravity</a>
+    <a href="#first-trouble">初回あるあるQ&amp;A</a>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+<header class="hero">
+  <div class="hero-badge">保存版・導入ガイド（2026年12月時点の公式手順）</div>
+  <h1>ゼロから始める！初期設定 ＆ 最初の15分スタートガイド</h1>
+  <p class="hero-sub">「良さそうなのは分かった。で、パソコンを開いて最初に何をクリックすればいいの？」を、画面イメージと練習用ファイル付きで迷わず乗り越えるページです。</p>
+  <div class="hero-meta">
+    <span>所要目安：共通準備2分 ＋ 選んだ1ルート15分</span>
+    <span>対応OS：Windows / Mac ＆ ブラウザ完結</span>
+  </div>
+  <div class="hero-ctas">
+    <a class="hero-cta primary" href="#step0">まず共通準備（2分）へ ↓</a>
+    <a class="hero-cta" href="#cowork">① 一押し Claude Cowork ↓</a>
+    <a class="hero-cta" href="#manus">② アプリ不要 Manus ↓</a>
+    <a class="hero-cta" href="#chatgpt">③ ChatGPT（Work） ↓</a>
+  </div>
+</header>
+
+<!-- STEP 0: COMMON PREP -->
+<section class="section" id="step0">
+  <span class="sec-kicker green">共通準備：所要2分（全ツール共通）</span>
+  <h2 class="sec-title">STEP 0：最初に「安全な練習フォルダ」と材料2つを用意しよう</h2>
+  <p class="sec-lead">いきなり仕事の本番ファイルを入れる必要はありません。まずは架空メモだけの専用フォルダを1つ作っておくと、どのツールでも安全に「手を動かしてくれる体験」を15分で完走できます。</p>
+
+  <div class="diagram-card">
+    <div class="diagram-cap"><span>図S1：Windows / Mac どこに練習フォルダを作れば安全？</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">フォルダ準備</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 820 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WindowsとMacで安全な練習用サブフォルダを作る場所の図解">
+      <!-- Windows -->
+      <rect x="8" y="8" width="392" height="182" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+      <rect x="8" y="8" width="392" height="32" rx="12" fill="#1D4ED8"/>
+      <text x="204" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Windows の場合（エクスプローラー）</text>
+      <text x="24" y="61" font-size="11.2" fill="#334155">まずは「ダウンロード」の中に作ればOK（自動バックアップ外）</text>
+      <rect x="24" y="72" width="360" height="68" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+      <text x="36" y="94" font-size="11.5" font-weight="700" fill="#1E3A8A">📁 AI練習_旅行案内/  ← この1フォルダだけAIに渡す</text>
+      <text x="54" y="114" font-size="11.2" fill="#334155">📄 01_行きたい場所メモ.txt</text>
+      <text x="54" y="131" font-size="11.2" fill="#334155">📄 02_持ち物と予算メモ.txt</text>
+      <text x="24" y="162" font-size="11" font-weight="700" fill="#DC2626">×「デスクトップ」や「ダウンロード」丸ごとは選ばない！</text>
+      <text x="24" y="179" font-size="10.4" fill="#475569">（空白を右クリック →「新規作成」→「フォルダー」で作成）</text>
+
+      <!-- Mac -->
+      <rect x="420" y="8" width="392" height="182" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+      <rect x="420" y="8" width="392" height="32" rx="12" fill="#059669"/>
+      <text x="616" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Mac の場合（Finder）</text>
+      <text x="436" y="61" font-size="11.2" fill="#334155">まずは「ダウンロード」の中に作ればOK（iCloud同期外）</text>
+      <rect x="436" y="72" width="360" height="68" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+      <text x="448" y="94" font-size="11.5" font-weight="700" fill="#065F46">📁 AI練習_旅行案内/  ← この1フォルダだけAIに渡す</text>
+      <text x="466" y="114" font-size="11.2" fill="#334155">📄 01_行きたい場所メモ.txt</text>
+      <text x="466" y="131" font-size="11.2" fill="#334155">📄 02_持ち物と予算メモ.txt</text>
+      <text x="436" y="162" font-size="11" font-weight="700" fill="#DC2626">×「デスクトップ」や「書類」全体は選ばない！</text>
+      <text x="436" y="179" font-size="10.4" fill="#475569">（上部メニュー「ファイル」→「新規フォルダ」で作成）</text>
+    </svg>
+    </div>
+  </div>
+
+  <h3>今すぐ使える「お試し用ファイル」2つ（ワンクリック保存OK）</h3>
+  <p style="font-size:13.8px;color:var(--muted);">① 下の緑ボタン<strong>「ファイル保存 ↓」</strong>を2つとも押すと、自動でパソコンの<strong>「ダウンロード」フォルダ</strong>に保存されます。<br>② ダウンロードフォルダを開き、保存された2つの <code>.txt</code> ファイルを、いま作った <code>AI練習_旅行案内</code> フォルダの上に<strong>ドラッグ＆ドロップ</strong>で入れてください。</p>
+
+  <div class="grid-2">
+    <div class="prompt-box" style="margin:0;">
+      <div class="prompt-top">
+        <span>01_行きたい場所メモ.txt</span>
+        <div class="btn-group">
+          <button type="button" class="dl-btn" aria-label="01_行きたい場所メモ.txtを保存" onclick="downloadSample('01_行きたい場所メモ.txt', this)">ファイル保存 ↓</button>
+          <button type="button" class="copy-btn" aria-label="01_行きたい場所メモをコピー" onclick="copyPrompt(this)">コピー</button>
+        </div>
+      </div>
+      <div class="quote-text">【1泊2日・秋の金沢 週末旅行メモ】
+参加者：友人3人（全員30〜40代、歩くのは好きだが早朝すぎるのは苦手）
+絶対行きたい場所：
+・兼六園（朝9時ごろが空いていて良さそう）
+・近江町市場（海鮮丼を食べたい、現金が必要な店もあるらしい）
+・21世紀美術館（事前予約が必要か要確認）
+・ひがし茶屋街（抹茶スイーツ）
+希望：詰め込みすぎず、雨の日の代替案も1つ入れてほしい。</div>
+    </div>
+
+    <div class="prompt-box" style="margin:0;">
+      <div class="prompt-top">
+        <span>02_持ち物と予算メモ.txt</span>
+        <div class="btn-group">
+          <button type="button" class="dl-btn" aria-label="02_持ち物と予算メモ.txtを保存" onclick="downloadSample('02_持ち物と予算メモ.txt', this)">ファイル保存 ↓</button>
+          <button type="button" class="copy-btn" aria-label="02_持ち物と予算メモをコピー" onclick="copyPrompt(this)">コピー</button>
+        </div>
+      </div>
+      <div class="quote-text">【予算と持ち物メモ】
+1人あたり予算上限：交通費別で 35,000円くらい
+・ホテル代：約15,000円（金沢駅ちかく想定）
+・食費・カフェ：約12,000円
+・入場料・市内バス・お土産：約8,000円
+持ち物で忘れがちなもの：
+・折りたたみ傘（金沢は急に雨が降りやすい）
+・モバイルバッテリー、歩きやすい靴、少しの現金</div>
+    </div>
+  </div>
+
+  <div class="prompt-box" style="border-left-color:var(--accent);background:#F0FDF4;margin-top:16px;">
+    <div class="prompt-top" style="color:#065F46;">
+      <span>全ツール共通・最初にAIへ送る「最初の一言」</span>
+      <button type="button" class="copy-btn" aria-label="最初の一言をコピー" onclick="copyPrompt(this)">コピー</button>
+    </div>
+    <div class="quote-text">この2つのメモをもとに、友人3人にそのまま配れる「1泊2日の旅行しおり（画像やデザインも1ファイルにまとまった印刷用HTML）」を作りたいです。いきなり作り始めず、まず確認したいことを3つだけ日本語で質問してください。</div>
+  </div>
+
+  <div class="callout" style="margin-top:16px;">
+    <strong>アプリを入れるときの「OSの確認画面」で驚かないための3行メモ</strong><br>
+    ・<strong>Windows</strong>：落とした <code>.exe</code> をダブルクリック。公式サイトから入手したものなら「デバイスに変更を加えることを許可しますか？」は <strong>「はい」</strong> でOK。<br>
+    ・<strong>Mac</strong>：落とした <code>.dmg</code> を開き、アプリアイコンを <strong>Applications</strong> フォルダへドラッグ。初回起動の「開いてもよろしいですか？」は <strong>「開く」</strong> でOK。<br>
+    ・<strong>フォルダ許可のポップアップ（重要）</strong>：Mac 等で初回に OS から「"Claude" がダウンロードフォルダ内のファイルにアクセスしようとしています」と出た場合は、自分で選んだフォルダを開くための許可なので <strong>「許可」</strong> を押します（※作業中に AI から出る英語の確認画面とは別物です）。
+  </div>
+
+  <h3>ここからは3択！自分に合う「1ルートだけ」進めればOK</h3>
+  <div class="route-grid">
+    <a class="route-card best" href="#cowork">
+      <span class="route-tag">★ 非エンジニア一押し</span>
+      <div class="route-name">① Claude Cowork</div>
+      <div class="route-desc">PCにアプリを入れられ、日本語・Officeの安定感を最優先する人（Pro 月約3,000円〜）</div>
+    </a>
+    <a class="route-card green" href="#manus">
+      <span class="route-tag">アプリ不要の本命</span>
+      <div class="route-name">② Manus（2.0）</div>
+      <div class="route-desc">会社PCにソフトを入れられず、ブラウザだけで試したい人（まずお試し枠で1回体験可）</div>
+    </a>
+    <a class="route-card" href="#chatgpt">
+      <span class="route-tag">既存ユーザー向け</span>
+      <div class="route-name">③ ChatGPT（Work）</div>
+      <div class="route-desc">すでに ChatGPT Plus を契約しており、追加費用ゼロで始めたい人</div>
+    </a>
+  </div>
+</section>
+
+<!-- ROUTE 1: CLAUDE COWORK -->
+<section class="section" id="cowork">
+  <span class="sec-kicker">ルート①：非エンジニア一押し（本命）</span>
+  <h2 class="sec-title">Claude Cowork：導入から最初の1ファイル生成まで（5ステップ）</h2>
+  <p class="sec-lead">日本語の自然さとOffice・HTML処理の安定感が最も高く、英語エラーで止まりにくい王道ルートです。必要なもの：パソコン（Mac / Windows）と Pro プラン（月約3,000円）。</p>
+
+  <div class="callout warn">
+    <strong>最初にハマりやすい注意点2つ</strong><br>
+    ① <strong>Webブラウザ版だけでは Cowork は使えません</strong>（パソコン用デスクトップアプリが必須です）。<br>
+    ② 有料契約（Pro 月20ドル≒約3,000円）は、スマホアプリ内課金だと手数料で割高になりやすいため、<strong>必ずパソコンのブラウザから公式サイトで契約</strong>します。
+  </div>
+
+  <div class="step-list">
+    <div class="step-item">
+      <div class="step-num">STEP 1</div>
+      <div class="step-body">
+        <h3>公式サイトでアカウント作成＆Proプラン契約（Webから）</h3>
+        <p>ブラウザで <a href="https://claude.com/product/cowork" target="_blank" rel="noopener noreferrer">Claude Cowork 公式ページ ↗</a> を開き、アカウント作成（Googleアカウント連携でもOK）をして Pro プランを契約します。</p>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">STEP 2</div>
+      <div class="step-body">
+        <h3>デスクトップアプリをダウンロードしてサインイン</h3>
+        <p><a href="https://claude.com/download" target="_blank" rel="noopener noreferrer">公式ダウンロードページ（claude.com/download）↗</a> から Mac または Windows 版を入れて起動し、STEP 1 のアカウントでサインインします。</p>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num warn">STEP 3</div>
+      <div class="step-body">
+        <h3>【最初の1分】学習オフ設定と Cowork の有効化</h3>
+        <p>画面<strong>左下の自分の名前／イニシャルアイコン</strong>を押し、設定画面からまずプライバシー設定をオフにします（※項目名はアップデートで多少変わることがあります）。</p>
+        <div class="click-path">左下の名前アイコン ＞ Settings（設定） ＞ Privacy（プライバシー） ＞「Help improve Claude」を OFF</div>
+        <p>続けて、画面上部（または左サイドバー）で <strong>Cowork モード</strong> に切り替えます。見当たらない場合は <code>Settings ＞ Features</code> で <strong>Cowork</strong> をオンにします（初回のみ準備に1〜2分かかります）。</p>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">STEP 4</div>
+      <div class="step-body">
+        <h3>練習フォルダ「1つだけ」を許可して指定する</h3>
+        <p>Cowork の作業画面でフォルダ選択ボタンを押し、STEP 0 で作った <code>AI練習_旅行案内</code> だけを選びます（初回に OS からフォルダアクセス許可が出たら<strong>「許可」</strong>を押します）。<strong>※デスクトップ全体は絶対に選ばないでください。</strong>モデルは標準の上位モデルでOK（Thinking／深く考えるスイッチがあればON）。</p>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num green">STEP 5</div>
+      <div class="step-body">
+        <h3>「最初の一言」を送信 → できた HTML をダブルクリック！</h3>
+        <p>STEP 0 の「最初の一言」を貼って送信します。AIから3つ質問が返ってきたら日本語で答え、作成スタート。完了したら <code>AI練習_旅行案内</code> フォルダの中にできた <code>.html</code> ファイルをダブルクリックすると Chrome / Edge / Safari などのブラウザで旅行しおりが開きます！</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visual Mockup S2: Claude Cowork -->
+  <div class="diagram-card">
+    <div class="diagram-cap"><span>図S2：Claude デスクトップアプリで最初に押す場所（指差しイメージ）</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">画面ガイド</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 820 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Claudeデスクトップアプリの初期設定とフォルダ指定の画面イメージ">
+      <!-- Left: Settings Screen -->
+      <rect x="8" y="8" width="384" height="216" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+      <rect x="8" y="8" width="384" height="30" rx="12" fill="#E2E8F0"/>
+      <text x="200" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">① 最初の設定画面（左下の名前 → Settings）</text>
+
+      <rect x="20" y="48" width="104" height="162" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="30" y="70" font-size="11" fill="#64748B">General</text>
+      <rect x="26" y="80" width="92" height="24" rx="5" fill="#EFF6FF" stroke="#2563EB"/>
+      <text x="34" y="96" font-size="11" font-weight="700" fill="#1D4ED8">Privacy</text>
+      <text x="30" y="124" font-size="11" fill="#334155">Features</text>
+      <text x="30" y="146" font-size="11" fill="#64748B">Billing</text>
+
+      <rect x="134" y="48" width="246" height="80" rx="8" fill="#FFFBEB" stroke="#F59E0B"/>
+      <text x="146" y="68" font-size="11.5" font-weight="700" fill="#92400E">Help improve Claude</text>
+      <text x="146" y="85" font-size="10.2" fill="#78350F">（学習・改善に協力する）</text>
+      <rect x="316" y="94" width="52" height="22" rx="11" fill="#CBD5E1"/>
+      <circle cx="328" cy="105" r="8" fill="#FFFFFF"/>
+      <text x="146" y="110" font-size="11" font-weight="700" fill="#DC2626">→ 左へ切り替えて OFF！</text>
+
+      <rect x="134" y="138" width="246" height="72" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+      <text x="146" y="158" font-size="11.5" font-weight="700" fill="#1E3A8A">Features ＞ Cowork</text>
+      <text x="146" y="176" font-size="10.2" fill="#334155">見当たらないときここをON</text>
+      <rect x="316" y="178" width="52" height="20" rx="10" fill="#1D4ED8"/>
+      <circle cx="358" cy="188" r="7.5" fill="#FFFFFF"/>
+
+      <!-- Right: Cowork Task Screen -->
+      <rect x="410" y="8" width="402" height="216" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+      <rect x="410" y="8" width="402" height="30" rx="12" fill="#1D4ED8"/>
+      <text x="611" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">② 上部/左メニューで「Cowork」へ切替</text>
+
+      <rect x="424" y="48" width="374" height="36" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+      <text x="436" y="70" font-size="11.2" font-weight="700" fill="#065F46">📁 作業フォルダ：AI練習_旅行案内 ← 1つだけ選ぶ！</text>
+
+      <rect x="424" y="94" width="374" height="66" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="436" y="113" font-size="10.8" fill="#1E293B">1. STEP 0 の「最初の一言」を貼り付けて送信</text>
+      <text x="436" y="131" font-size="10.8" fill="#1E293B">2. AIの逆質問3つに答える → 作成スタート</text>
+      <text x="436" y="149" font-size="10.6" font-weight="700" fill="#059669">3. フォルダに旅行しおり.htmlが完成（アプリは開いたまま）</text>
+
+      <rect x="424" y="170" width="374" height="42" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+      <text x="436" y="188" font-size="10.6" font-weight="700" fill="#1E3A8A">ヒント：AIから英語の操作確認が出たら中身を見て判断。</text>
+      <text x="436" y="203" font-size="10.2" fill="#334155">迷ったらキャンセルして「日本語で説明して」でOK！</text>
+    </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTE 2: MANUS -->
+<section class="section" id="manus">
+  <span class="sec-kicker green">ルート②：会社PCにアプリを入れられない人向け</span>
+  <h2 class="sec-title">Manus（2.0）：ブラウザだけで最初の1ファイルを作る（4ステップ）</h2>
+  <p class="sec-lead">インストール一切不要。ブラウザを開いて2つのメモをドラッグ＆ドロップするだけで、クラウド上の仮想パソコンが調査からHTML作成まで進めてくれます。</p>
+
+  <div class="step-list">
+    <div class="step-item">
+      <div class="step-num green">STEP 1</div>
+      <div class="step-body">
+        <h3>ブラウザで Manus 公式を開いてログイン</h3>
+        <p>Chrome / Edge / Safari で <a href="https://manus.im/" target="_blank" rel="noopener noreferrer">Manus 公式サイト（manus.im）↗</a> を開き、Googleアカウント等でログインします。今回の旅行しおり練習1回ならまずお試し枠で体験でき、仕事で本格利用するなら Pro（月約3,000円）が安心です。<br><small style="color:var(--muted);">※会話データは個人でも原則AI学習対象外ですが、社外秘は入れず、スレッドの公開・共有リンクを不用意に発行しないよう注意します。</small></p>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num green">STEP 2</div>
+      <div class="step-body">
+        <h3>入力欄に中身の「.txt ファイル2つ」をドラッグ＆ドロップ</h3>
+        <p><strong>※フォルダごとではなく、中身の <code>01_行きたい場所メモ.txt</code> と <code>02_持ち物と予算メモ.txt</code> の2ファイルを選んで</strong>、チャット欄の <code>+</code> ボタンまたはドラッグ＆ドロップで添付します。モードは標準の <strong>Manus 2.0</strong> のままでOK（Max にするとポイント消費が早くなります）。</p>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num green">STEP 3</div>
+      <div class="step-body">
+        <h3>「最初の一言」を送って右画面の進捗を見守る</h3>
+        <p>STEP 0 の「最初の一言」を送信し、3つの逆質問に答えます。Manus は画面の右側で仮想パソコンやファイル作成の様子をリアルタイム表示してくれます。途中でズレていたらチャットから「〇〇に変更して」と割り込み修正できます。</p>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num warn">STEP 4</div>
+      <div class="step-body">
+        <h3>完成したファイルを「すぐPCにダウンロード」して開く</h3>
+        <p>完成した <code>.html</code> ファイルはスレッド上または <strong>ライブラリ</strong> からダウンロードし、ダブルクリックで確認します。<strong>※無操作7日（有料は14〜21日目安）で作業環境がリセットされるため、残したい成果物は必ずその場でPCへ保存します。</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visual Mockup S3: Manus -->
+  <div class="diagram-card">
+    <div class="diagram-cap"><span>図S3：Manus（ブラウザ版）の画面イメージと押さえるべき3点</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">画面ガイド</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 820 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Manusのブラウザ2画面構成とアップロード・ダウンロード手順の図解">
+      <rect x="8" y="8" width="804" height="182" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+      <rect x="8" y="8" width="804" height="30" rx="12" fill="#059669"/>
+      <text x="410" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Chrome / Edge / Safari で manus.im を開くだけ（インストール不要）</text>
+
+      <!-- Left pane -->
+      <rect x="22" y="48" width="376" height="130" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="36" y="68" font-size="11.5" font-weight="700" fill="#0F172A">左側：チャット＆ファイル添付</text>
+      <rect x="36" y="78" width="348" height="38" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+      <text x="48" y="95" font-size="10.8" font-weight="700" fill="#065F46">① + ボタン／D&amp;Dで .txt 2つを添付（フォルダごとNG）</text>
+      <text x="48" y="109" font-size="10.2" fill="#047857">② モードは標準「Manus 2.0」のまま＋最初の一言を送信</text>
+      <rect x="36" y="124" width="348" height="44" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="48" y="142" font-size="10.6" fill="#334155">・途中で方向がズレたら普通にチャットで修正指示OK</text>
+      <text x="48" y="158" font-size="10.4" fill="#B45309" font-weight="700">・スレッドの公開/共有リンクは不用意に押さない</text>
+
+      <!-- Right pane -->
+      <rect x="414" y="48" width="384" height="130" rx="8" fill="#F0FDF4" stroke="#6EE7B7"/>
+      <text x="428" y="68" font-size="11.5" font-weight="700" fill="#065F46">右側：クラウドの仮想PC（自動作業をリアルタイム表示）</text>
+      <rect x="428" y="78" width="356" height="44" rx="6" fill="#FFFFFF" stroke="#A7F3D0"/>
+      <text x="440" y="96" font-size="10.6" fill="#1E293B">Web調査 → 構成作成 → 旅行しおり.html 生成まで自走</text>
+      <text x="440" y="112" font-size="10.2" fill="#475569">（タブを閉じて放置しても裏側で進みます）</text>
+      <rect x="428" y="130" width="356" height="38" rx="6" fill="#FFFBEB" stroke="#F59E0B"/>
+      <text x="440" y="147" font-size="10.8" font-weight="700" fill="#92400E">③ 完成したら「ダウンロード」で即PCへ保存！</text>
+      <text x="440" y="161" font-size="10" fill="#78350F">（無操作7日〜で消えるため放置厳禁）</text>
+    </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTE 3: CHATGPT WORK -->
+<section class="section" id="chatgpt">
+  <span class="sec-kicker">ルート③：すでに ChatGPT Plus を契約している人向け</span>
+  <h2 class="sec-title">ChatGPTアプリ（Work機能）：追加課金ゼロで始める（4ステップ）</h2>
+  <p class="sec-lead">普段ブラウザで使っている ChatGPT を「デスクトップアプリ」に変えるだけで、手元ファイルやフォルダを絡めた作業へスムーズに広げられます。</p>
+
+  <div class="step-list">
+    <div class="step-item">
+      <div class="step-num">STEP 1</div>
+      <div class="step-body">
+        <h3>公式デスクトップアプリを入れてサインイン</h3>
+        <p><a href="https://chatgpt.com/download/" target="_blank" rel="noopener noreferrer">ChatGPT 公式ダウンロードページ ↗</a>（Windows は Microsoft Store からも可）からアプリを入れて、普段のアカウントでログインします。<br><small style="color:var(--muted);">※Mac版は Apple Silicon 推奨（確認方法：画面左上の  ＞「このMacについて」のチップ欄が「Apple M1〜M4」等ならOK。Intel Mac は2027年1月サポート終了予定）。</small></p>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num warn">STEP 2</div>
+      <div class="step-body">
+        <h3>【最初の1分】学習オフ設定を確認（全デバイス同期）</h3>
+        <p>画面左下のプロフィール名から以下を開き、オフにします（1回オフにすればスマホ・Web版にも自動で反映されます）。</p>
+        <div class="click-path">左下の名前 ＞ 設定（Settings） ＞ データコントロール ＞「すべての人のためにモデルを改善する」を OFF</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">STEP 3</div>
+      <div class="step-body">
+        <h3>通常の会話画面（Work / Projects）で上位モデル＆材料を指定</h3>
+        <p>左メニューに <code>Codex</code> という開発者向け画面もありますが、<strong>非エンジニアの方は無理に触らず、普段の会話画面（Work機能・Projects）を使います</strong>。画面上部のモデル選択で <strong>Plus の上位・深く考えるモード（Thinking 等）</strong> を選び、練習メモ2つ（またはフォルダ）を添付します。</p>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num green">STEP 4</div>
+      <div class="step-body">
+        <h3>「最初の一言」を送信 → 成果物をダウンロードして開く</h3>
+        <p>STEP 0 の「最初の一言」を送信し、3つの逆質問に答えてHTMLを作成。生成されたダウンロードリンク（または出力ファイル）を保存してダブルクリックで確認します！<br><small style="color:var(--muted);">※もしチャット画面に英語のHTMLコードだけが表示された場合は、続けて「ダウンロードできる .html ファイルとして書き出してください」と送ればファイルで出てきます。</small></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visual Mockup S4: ChatGPT Desktop -->
+  <div class="diagram-card">
+    <div class="diagram-cap"><span>図S4：ChatGPT デスクトップアプリで迷わない3つのポイント</span><span><span class="mobile-scroll-hint">← 横スワイプで拡大 →</span> <span class="diagram-tag">画面ガイド</span></span></div>
+    <div class="svg-scroll">
+    <svg viewBox="0 0 820 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ChatGPTデスクトップアプリのWork画面・モデル選択・学習オフ設定の図解">
+      <rect x="8" y="8" width="804" height="182" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+      <rect x="8" y="8" width="804" height="30" rx="12" fill="#1E293B"/>
+      <text x="410" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">ChatGPT デスクトップアプリ（いつもの画面の延長でOK）</text>
+
+      <!-- Left sidebar -->
+      <rect x="20" y="48" width="216" height="130" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <rect x="30" y="58" width="196" height="28" rx="6" fill="#EFF6FF" stroke="#2563EB"/>
+      <text x="40" y="76" font-size="11" font-weight="700" fill="#1D4ED8">◎ 通常の会話 / Projects</text>
+      <rect x="30" y="94" width="196" height="32" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-dasharray="3,2"/>
+      <text x="40" y="109" font-size="10.5" fill="#64748B">Codex（開発者向け）</text>
+      <text x="40" y="121" font-size="9.6" fill="#64748B">← 無理に触らなくてOK！</text>
+      <rect x="30" y="136" width="196" height="34" rx="6" fill="#FFFBEB" stroke="#F59E0B"/>
+      <text x="40" y="151" font-size="10.5" font-weight="700" fill="#92400E">① 左下の名前 → 設定</text>
+      <text x="40" y="164" font-size="9.6" fill="#78350F">データコントロールで学習OFF</text>
+
+      <!-- Right main area -->
+      <rect x="248" y="48" width="550" height="130" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <rect x="262" y="58" width="522" height="30" rx="6" fill="#ECFDF5" stroke="#059669"/>
+      <text x="274" y="77" font-size="11" font-weight="700" fill="#065F46">② 上部のモデル選択：Plusの上位・深く考えるモード（Thinking等）を選択 ▾</text>
+
+      <rect x="262" y="96" width="522" height="72" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="274" y="116" font-size="11" font-weight="700" fill="#0F172A">③ クリップ/＋ボタンで2ファイル（またはフォルダ）を添付して送信</text>
+      <text x="274" y="135" font-size="10.6" fill="#334155">・逆質問3つに答える → 完成した .html のダウンロードリンクを保存</text>
+      <text x="274" y="154" font-size="10.4" fill="#1D4ED8" font-weight="700">・英語コードだけ出たときは「.htmlファイルとして書き出して」と返せばOK！</text>
+    </svg>
+    </div>
+  </div>
+</section>
+
+<!-- PLUS ALPHA: NOTEBOOKLM & ANTIGRAVITY -->
+<section class="section" id="others">
+  <span class="sec-kicker">＋α の入口：当てはまる方はこちら</span>
+  <h2 class="sec-title">NotebookLM（大量PDF読解）＆ Google Antigravity の始め方</h2>
+
+  <div class="grid-2">
+    <div class="mini-card" style="background:#F0FDF4;border-color:#A7F3D0;">
+      <h3 style="color:#065F46;">NotebookLM（無料から全員におすすめ）</h3>
+      <ul>
+        <li><a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer">NotebookLM ↗</a> をGoogleアカウントで開く（個人でもアップロード資料は原則学習対象外）。</li>
+        <li><strong>「新規作成」</strong>→ STEP 0 の練習メモ2つや手元PDF（最大50個）をドラッグ＆ドロップ。</li>
+        <li>「この規程で交通費申請の手順を3行で教えて」「確認クイズを5問作って」と聞くだけ。<strong>入れた資料だけ</strong>を根拠に答えるので嘘が混ざりにくく最強の入口です。</li>
+      </ul>
+    </div>
+
+    <div class="mini-card">
+      <h3>Google Antigravity（HTML制作・伴走あり向け）</h3>
+      <ul>
+        <li><a href="https://antigravity.google/download/" target="_blank" rel="noopener noreferrer">公式ダウンロードページ ↗</a> からアプリを入れてGoogleアカウントでログイン。</li>
+        <li><strong>2段階の学習オフ設定</strong>：① 右上設定 ＞ <code>Advanced Settings</code> ＞ <code>Account</code> ＞ <code>Enable Telemetry</code>（利用データの自動送信）をOFF ／ ② <a href="https://myactivity.google.com/product/gemini" target="_blank" rel="noopener noreferrer">Gemini アプリ アクティビティ ↗</a> をOFF。</li>
+        <li>「Open Folder」で <code>AI練習_旅行案内</code> だけを開き、右側のチャット欄に「最初の一言」を送信（※コマンドの自動許可 <code>Always Allow</code> 等はONにしない）。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FIRST-TIME TROUBLESHOOTING -->
+<section class="section" id="first-trouble">
+  <span class="sec-kicker">つまずき即効解消</span>
+  <h2 class="sec-title">初回に必ずぶつかる「あるある5選」と解決策</h2>
+
+  <div class="qa-card">
+    <div class="qa-q">Q1. Claude を入れたのに「Cowork」が見つからない！</div>
+    <p class="qa-a"><strong>確認ポイント3つ：</strong>① Webブラウザではなく<strong>パソコン用デスクトップアプリ</strong>を開いていますか？ ② 無料プランではなく <strong>Pro 以上の有料プラン</strong>になっていますか？ ③ 左下の名前 → <code>Settings ＞ Features</code> で Cowork がオフになっていませんか？</p>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q2. 途中で確認画面（許可しますか？／Permission）が出て固まった…</div>
+    <p class="qa-a"><strong>2種類の見分け方：</strong>① 初回に <strong>Mac / Windows のOS自体</strong>から「ダウンロードフォルダへのアクセスを許可しますか？」と出た場合は、自分で選んだフォルダを開くための許可なので<strong>「許可」</strong>でOK（誤って拒否したら Mac は <code>システム設定 ＞ プライバシーとセキュリティ ＞ ファイルとフォルダ</code> でONに戻せます）。② 作業中に <strong>AIから英語の操作確認（Permission / Allow）</strong>が出た場合は、迷ったら<strong>「Cancel / Deny（拒否）」</strong>を押してOK。会話もファイルも消えないので「日本語で説明して」と聞き返してください（<a href="index.html#ch6">本編・第6章ルール4</a>）。</p>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q3. できた <code>.html</code> ファイルをダブルクリックしても開かない／見当たらない</div>
+    <p class="qa-a">デスクトップアプリ版は指定した練習フォルダの中、ブラウザ版（Manus 等）はダウンロード後に「ダウンロード」フォルダに保存されます。ダブルクリックで別のソフトが開いてしまう場合は、<strong>ファイルを右クリック →「プログラムから開く」→ Chrome / Edge / Safari</strong> を選んでください。</p>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q4. 有料プランにしたのに、なんだか回答が浅い・薄い気がする…</div>
+    <p class="qa-a">画面上部や入力欄付近の<strong>モデル選択が「速い軽量モード」のまま</strong>になっているケースがよくあります。構成決めや資料づくりでは<strong>上位モデル／深く考えるモード（Thinking 等）</strong>に切り替え、さらに「いきなり作らず、まず3つ質問して」を付けると劇的に変わります。</p>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q5. 会社パソコンでアプリのインストールが管理者にブロックされた！</div>
+    <p class="qa-a">無理に回避しようとせず、ブラウザ完結の <strong>Manus</strong> や <strong>NotebookLM</strong> でまず公開情報・架空メモの練習をしてみてください。業務データを入れる前には必ず上長・IT担当へ利用可否を確認します。</p>
+  </div>
+
+  <p style="font-size:13.5px;color:var(--muted);margin-top:12px;">※使い始めたあとのトラブル（上限到達・Word/Excel崩れ・PDF印刷の本名印字など）は <a href="reference.html#qa"><strong>実践リファレンスの運用Q&amp;A（8選）→</strong></a> にまとめています。</p>
+
+  <div class="next-nav">
+    <a class="next-card" href="index.html">
+      <span class="next-label">← 前のページへ戻る</span>
+      <div class="next-title">1. 本編ガイド（全体像・ツール比較・安全6箇条）</div>
+    </a>
+    <a class="next-card" href="reference.html" style="border-color:#93C5FD;background:#F8FAFF;">
+      <span class="next-label">次のページへ進む →</span>
+      <div class="next-title">3. 実践リファレンス（コピペ一言集・フォルダひな型・Q&amp;A）</div>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  非エンジニアのための「手を動かすAI」実践ガイド（保存版・導入ガイド） ／ 情報基準：2026年12月時点
+</footer>
+
+<script>
+const progressBarEl = document.getElementById('progressBar');
+const liveAnnounceEl = document.getElementById('liveAnnounce');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const denom = h.scrollHeight - h.clientHeight;
+  const pct = denom > 0 ? (h.scrollTop / denom) * 100 : 0;
+  progressBarEl.style.width = Math.min(100, Math.max(0, pct)) + '%';
+}, { passive: true });
+
+const subLinks = Array.from(document.querySelectorAll('.subnav a'));
+const secEls = subLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if ('IntersectionObserver' in window && secEls.length) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = '#' + entry.target.id;
+        subLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+      }
+    });
+  }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+  secEls.forEach(sec => io.observe(sec));
+}
+
+function showCopyFeedback(btn, okText, duration) {
+  if (!btn.dataset.defaultLabel) btn.dataset.defaultLabel = btn.textContent;
+  if (btn._copyTimer) clearTimeout(btn._copyTimer);
+  btn.textContent = okText;
+  if (liveAnnounceEl) liveAnnounceEl.textContent = okText;
+  btn._copyTimer = setTimeout(() => {
+    btn.textContent = btn.dataset.defaultLabel;
+    btn._copyTimer = null;
+  }, duration);
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-9999px';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function copyPrompt(btn) {
+  const quote = btn.closest('.prompt-box')?.querySelector('.quote-text');
+  if (!quote) return;
+  const text = quote.innerText.trim();
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    navigator.clipboard.writeText(text).then(() => {
+      showCopyFeedback(btn, 'コピー済み ✓', 1500);
+    }).catch(() => {
+      const ok = fallbackCopy(text);
+      showCopyFeedback(btn, ok ? 'コピー済み ✓' : '手動コピーしてください', 1800);
+    });
+  } else {
+    const ok = fallbackCopy(text);
+    showCopyFeedback(btn, ok ? 'コピー済み ✓' : '手動コピーしてください', 1800);
+  }
+}
+
+function downloadSample(filename, btn) {
+  const quote = btn.closest('.prompt-box')?.querySelector('.quote-text');
+  if (!quote) return;
+  const text = quote.innerText.trim().replace(/\r?\n/g, '\r\n') + '\r\n';
+  try {
+    const blob = new Blob(['\uFEFF', text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    showCopyFeedback(btn, '保存しました ✓', 1800);
+  } catch (e) {
+    showCopyFeedback(btn, '保存失敗（コピーをお使いください）', 2200);
+  }
+}
+</script>
+</body>
+</html>
